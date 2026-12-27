@@ -2,7 +2,7 @@
   "name": "skill-evals",
   "private": true,
   "type": "module",
-  "description": "plugincheck (uinaf/agent-plugin-stuff) and the upstream skill sync",
+  "description": "Checks for the ffss plugin and its skills",
   "scripts": {
     "lint": "plugincheck --root ../.. && node --test \"*.test.ts\"",
     "audit": "npm audit --audit-level=high"

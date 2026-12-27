@@ -45,15 +45,11 @@ Invoke the others by name.
 | Agent development | [slopskills](skills/slopskills/), [slopaudit](skills/slopaudit/) |
 | Maintenance | [sync-howdy-skill](skills/sync-howdy-skill/), [sync-fleet-skill](skills/sync-fleet-skill/), [sync-verify-skill](skills/sync-verify-skill/) |
 
-Edit each package in [skills](skills/), except `grilling`. It matches its
-[pinned revision](tools/skill-evals/mattpocock.rev); CI fails on local edits.
-The [weekly sync](.github/workflows/skills.yml) updates it and stops for license
-or file list changes. To accept a reviewed file list change,
-set the pin to the new revision and run `node tools/skill-evals/upstream.ts --import`.
+Edit each skill directly in [skills](skills/).
 
 ## License
 
 MIT; see [LICENSE](LICENSE).
 
-`grilling` comes from [Matt Pocock's skills](https://github.com/mattpocock/skills)
-under [his MIT license](licenses/mattpocock.txt).
+Matt Pocock wrote the original [grilling skill](https://github.com/mattpocock/skills/tree/349eb107553f051004ac8fb48323ba4e0e804193/skills/productivity/grilling).
+We maintain [our copy](skills/grilling/) under [his MIT license](skills/grilling/LICENSE).
