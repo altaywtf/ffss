@@ -9,7 +9,7 @@
     {
       "name": "ffss",
       "source": "./",
-      "description": "My coding agent workflows for planning, independent reviews, delivery and verification.",
+      "description": "My coding agent workflows for planning, engineering, design, writing, review, delivery and verification.",
       "category": "workflow"
     }
   ]

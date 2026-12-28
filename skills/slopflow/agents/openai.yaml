@@ -1,7 +1,7 @@
 interface:
   display_name: "slopflow"
-  short_description: "Plan projects, prototype choices and coordinate execution"
-  default_prompt: "Use $slopflow to plan this project with me. Coordinate execution when requested."
+  short_description: "Interview me, plan a project or coordinate execution"
+  default_prompt: "Use $slopflow for the requested interview, plan or execution. For an interview alone, stop at decisions."
 
 policy:
   allow_implicit_invocation: false

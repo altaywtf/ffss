@@ -60,8 +60,6 @@ Prefer deleting instructions and wiring existing checks over adding new ones.
 Delete raw log excerpts from scratch. Save a report or file follow-ups only
 when the user explicitly requests it.
 
-## Apply
-
-Once the user approves a finding, apply it in its owning repo with that
-repo's gates and delivery, then re-sync installed copies. A new check must
-fail on a real past instance of its mistake.
+Stop at findings. Agreement with a finding grants no permission to edit.
+Only an explicit implementation request starts a separate change under
+the owning repo's gates. Prove a new check fails on a real past mistake.

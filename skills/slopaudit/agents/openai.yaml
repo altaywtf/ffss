@@ -1,7 +1,7 @@
 interface:
   display_name: "slopaudit"
-  short_description: "Audit an agent setup, repos, or CI"
-  default_prompt: "Use $slopaudit to audit my agent setup, my repos, or my CI, then rank what to prune, fix, or add."
+  short_description: "Review an artifact, agent setup, repository or CI"
+  default_prompt: "Use $slopaudit to review the requested artifact or system. Rank findings with evidence and stop before edits."
 
 policy:
   allow_implicit_invocation: false

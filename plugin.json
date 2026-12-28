@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ffss",
-  "description": "My coding agent workflows for planning, independent reviews, delivery and verification.",
+  "description": "My coding agent workflows for planning, engineering, design, writing, review, delivery and verification.",
   "author": {
     "name": "altaywtf",
     "url": "https://github.com/altaywtf"

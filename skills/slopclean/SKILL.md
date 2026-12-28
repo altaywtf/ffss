@@ -10,7 +10,7 @@ For a new draft or a rewrite, start with [writing](references/writing.md).
 Identify who will read it and what they need to do. Return a draft unless
 the user requested an edit. Writing never authorizes sending.
 
-Clean the artifact in place. Prose and code take one pass; a suite prune
+For requested edits, clean the artifact in place. Prose and code take one pass; a suite prune
 follows [its steps](references/tests.md#pruning-a-suite). Keep meaning, facts, behavior, and
 public API; house style wins.
 

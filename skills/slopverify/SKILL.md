@@ -7,6 +7,7 @@ disable-model-invocation: true
 # Slopverify
 
 For **Verify**, use the repository’s existing `verify-<area>` procedure.
+Stop after reporting. Only an explicit guide-writing request selects Create or Update.
 If absent, trace the user promise, choose a safe fixture and exercise the real
 path. Check the result against independent evidence. Run a negative control.
 Report the revision, commands, outcome, limits and skipped checks. Stop if
@@ -75,8 +76,10 @@ Every check you write or update follows these:
   that scope only.
 - **Tight rerun.** One command, a pinned tool version, fast enough for every
   relevant change.
-- **Stable.** Fix a flaky check's root cause, or delete it and record the
-  reason in the skill. Keep retries, sleeps, and skips out.
+- **Stable.** Fix the root cause of flakiness. Before retiring a check,
+  demonstrate a remaining test fails for each broken behavior and boundary
+  it covered. Without that proof keep the original. Name any removed or
+  skipped check and explain why. Keep retries and sleeps out.
 - **Synced at.** Record covered files and the commit where the check last
   matched the code. Move that commit only after a pass with a fresh red-first
   proof against it.

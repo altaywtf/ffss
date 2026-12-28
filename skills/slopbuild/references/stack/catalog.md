@@ -45,7 +45,7 @@ Effect ships its agent guide in the package; install no repo skill. Evidence:
 the TypeScript `effect` dependency or imports. React effects and Swift side
 effects do not qualify.
 
-When `node_modules/effect/AGENTS.md` exists, step 5 adds this pointer:
+When `node_modules/effect/AGENTS.md` exists, add this pointer during [installation](installation.md):
 
 ```md
 - Effect code: `node_modules/effect/AGENTS.md`; uncovered APIs in `node_modules/effect/src`.

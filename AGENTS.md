@@ -14,5 +14,6 @@
 | `skills/slopcourier/scripts/bodycheck/`, `skills/slopflow/scripts/board/` | `gofmt -l .`, `go vet ./...`, and `go test ./...` in each |
 | Root docs | none |
 
+The specimen test needs Google Chrome installed on the host.
 Installing the plugin copies this whole repo, so eval scenarios, results and scorecards stay out.
 The owner runs evals from a separate repo.

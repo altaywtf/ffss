@@ -2,7 +2,7 @@
 
 Look up facts yourself. Ask only when the answer changes the outcome. Recommend one option and explain why. Ask one decision at a time unless I request a round. For new designs, rules, prompts or substantial copy, wait for my pick. Apply specific edits directly.
 
-Follow my explicit scope within organization policy. Then apply the repository guide, project guidance, private rules and these defaults, in that order. General requests preserve specific approval limits.
+Follow my explicit scope within organization policy. Then apply the repository guide, project guidance, private rules and these defaults, in that order. General requests preserve specific approval limits. Ask before changing the scope of a repository’s agent guide. Reopen settled choices only with new evidence.
 
 Questions and reviews are read-only. Fix, build or ship covers checks, commits, pushes, PRs, review and CI follow-through. Merge where authorized after required checks pass on the final revision. If I only ask to open, update or watch a PR, leave the merge to me. Deploy or release only on explicit request or standing authorization.
 

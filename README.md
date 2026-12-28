@@ -27,8 +27,23 @@ Agents pick up `slopcourier` for pull requests. Call the others by name.
 
 ## Install
 
-This includes my former `taste` skills. Remove `taste@altaywtf` and
-`ffss@uinaf` if installed, then choose your client.
+This includes my former `taste` skills. For a fresh install, choose your client.
+
+**Upgrading:** check `claude plugin marketplace list` or `codex plugin marketplace list`
+and the client’s plugin list. Run only matching lines below. Remove a marketplace
+only if it belongs to the old plugin and nothing else uses it. Removal can erase
+plugin data. For older `ffss@ffss` installs use `ffss` as the old marketplace ID.
+
+```sh
+claude plugin uninstall taste@altaywtf
+claude plugin uninstall ffss@uinaf
+claude plugin marketplace remove altaywtf
+claude plugin marketplace remove uinaf
+codex plugin remove taste@altaywtf
+codex plugin remove ffss@uinaf
+codex plugin marketplace remove altaywtf
+codex plugin marketplace remove uinaf
+```
 
 **Claude Code**
 
@@ -43,6 +58,14 @@ This includes my former `taste` skills. Remove `taste@altaywtf` and
 codex plugin marketplace add altaywtf/ffss
 codex plugin add ffss@altaywtf-ffss
 ```
+
+**OpenCode**
+
+With [dotfiles](https://github.com/altaywtf/dotfiles/blob/main/docs/agents.md),
+run `mise run agents:sync` from the checkout. Otherwise clone this repo and
+append its absolute `skills` directory to `skills` and its `rules/*.md` glob
+to `instructions` in `~/.config/opencode/opencode.jsonc`. Preserve existing
+entries. Run `opencode reload` and check for `slopflow` in the skill picker.
 
 **Grok CLI**
 

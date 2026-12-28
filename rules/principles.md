@@ -8,7 +8,7 @@ Keep the product recognizable. Preserve behavior outside the request. Follow the
 
 Turn recurring mistakes into checks near the code. Edit the source and regenerate outputs. Keep setup reproducible from a clean checkout. Comment only on constraints the code can’t show. Preserve directives, safety notes, API docs and required notices.
 
-Exercise the user’s path. If event order matters, test different orders. Show the check fails when the behavior breaks. Without that control, report an observation.
+Exercise the user’s path. Trace shared changes through their consumers. Derive expected results independently. If event order matters, test different orders with a controlled clock or bounded waits. Show the check fails when the behavior breaks. Without that control, report an observation.
 
 When a test fails, fix the code unless the contract changed intentionally or the test pins implementation. Explain test changes. Before removing or merging tests, show which remaining test fails when each required behavior or boundary case breaks. Keep the original if you can’t show that. Name each removed or skipped test and say why.
 
