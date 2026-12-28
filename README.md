@@ -1,36 +1,43 @@
-![ffss — the flipflopslopstack.](https://uinaf.dev/og/banner/ffss.png)
+<p align="center">
+  <img src="assets/icon.png" width="160" alt="A skeleton in flip-flops working on a laptop">
+</p>
 
-# uinaf/ffss
+<h1 align="center">ffss</h1>
 
-**ffss**, the flipflopslopstack. A multi-model council, and skills so the
-agent finishes the job.
-Ships slop; checks receipts.
+<p align="center">
+  The flipflopslopstack. My rules and skills for coding agents.
+  <br>
+  <a href="rules/"><b>Rules</b></a> · <a href="#skills">Skills</a> · <a href="#installation">Install</a>
+</p>
+
+I use these skills to plan work, get independent reviews from different
+models and follow a change through CI. Pick the parts that work for you.
 
 ## Installation
 
-Choose your client.
+Choose your client. The marketplace ID is still `uinaf` for existing installs.
 
 **Claude Code**
 
 ```text
-/plugin marketplace add uinaf/ffss
+/plugin marketplace add altaywtf/ffss
 /plugin install ffss@uinaf
 ```
 
 **Codex CLI**
 
 ```sh
-codex plugin marketplace add uinaf/ffss
+codex plugin marketplace add altaywtf/ffss
 codex plugin add ffss@uinaf
 ```
 
 **Grok CLI**
 
 ```sh
-grok plugin install uinaf/ffss --trust
+grok plugin install altaywtf/ffss --trust
 ```
 
-Installed as `ffss@ffss`? Follow [the steps to switch](https://github.com/uinaf/ffss/pull/398).
+Installed as `ffss@ffss`? Follow [the steps to switch](https://github.com/altaywtf/ffss/pull/398).
 
 ## Skills
 
