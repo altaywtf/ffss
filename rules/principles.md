@@ -2,6 +2,8 @@
 
 I want the next change to be easy to understand. Start where the behavior already lives. Extend it before adding a layer. Keep things separate when they change for different reasons.
 
+Keep product choices with the caller, test fixtures in the lab and authorization with the trusted owner. Before calling a mechanism reusable, show a materially different caller using the same code. Keep a single-purpose tool simple until a real need for variation appears.
+
 Name the concepts people use. Make impossible states hard to express. Validate external data at each trust boundary. Preserve the cause of a failure and say what succeeded. Retry only transient failures of idempotent operations, with cancellation and a limit.
 
 Keep the product recognizable. Preserve behavior outside the request. Follow the platform and the repository’s conventions.

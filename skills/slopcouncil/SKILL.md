@@ -9,6 +9,11 @@ disable-model-invocation: true
 Convene independent models on one topic, verify
 their claims against real evidence, and synthesize consensus and dissent.
 
+Keep each invocation scoped to its question. A saved roster selects seats
+for an authorized review. It creates no recurring obligation. Routine PRs
+and follow-up commits need a council only when requested or required by
+an existing gate.
+
 ## Steps
 
 1. **Resolve the roster.**
@@ -43,6 +48,9 @@ their claims against real evidence, and synthesize consensus and dissent.
      before launch. A command alone gives these seats nothing to inspect.
    - Objective, constraints, and non-goals, stated neutrally without your own
      conclusion or preferred answer.
+   - For design and code reviews, first ask which assumptions the evidence
+     challenges. For shared code, ask what a different caller would have
+     to edit and whether the tests would catch misplaced policy.
    - Seat rules: read-only, edit no files, spawn no nested subagents, cite
      concrete file/line or primary-source evidence, and report every suspected
      issue or tradeoff regardless of severity (leave filtering to the host).

@@ -18,6 +18,10 @@ Start from an idea, existing artifact or backlog. For planning, start a
 user. As decisions settle, link each one to the work it implies.
 Once work is filed, the tracker holds progress and the artifact links to it.
 
+For shared systems, identify who owns each policy and what an additional
+caller should be able to change independently. At a milestone, check that
+claim against the delivered code before expanding the rollout.
+
 When new work spans several epics or will run unattended, plan it in
 [rounds](references/rounds.md): grill, write, attack, repeat. File nothing
 until the user confirms the finish line, fallbacks and limits.
@@ -38,6 +42,11 @@ Interviews, plans, handoffs and status never start workers or lane reviewers.
 For requested execution, resume from the agreed plan or groom the backlog
 directly. Reuse settled decisions. For a status request, go straight to
 [Coordinate](#coordinate).
+
+Use councils for agreed milestones, substantial design decisions and explicit
+requests. Routine PRs, fixes and CI reruns do not trigger a council. Honor
+existing gates and configured lane reviewers. Get explicit approval before
+making a temporary practice permanent in a guide, issue or workflow.
 
 A coordinator runs a backlog as epics, one lane per epic. A lane owns its
 epic's files, issues, and cleanup.

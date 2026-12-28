@@ -15,6 +15,7 @@ Apply these preferences to the requested work. Respect the repository's contract
 ## Model the domain first
 
 - Name the domain concepts and the decisions they own. A concept deserves a type with one consumer. Two similar loops can stay separate if they change for different reasons.
+- Before adding a caller exception, decide who owns the difference. Keep product rules in the caller, examples in the lab and authorization under trusted control. Trace the choice through storage, startup and execution. Moving the same exceptions into a central table still couples the engine to its callers.
 - Choose representations that rule out lies. A request is idle, loading, failed with a reason, or ready with data. Replace the whole value on transition. If stale data during refresh is useful, model that state explicitly.
 - Where data enters, one runtime schema decides what is valid and the type comes from it. A type written beside the validator drifts.
 - Compose small functions behind an interface that hides real complexity. Keep policy pure and isolate I/O. A caller should speak the language of the problem.
@@ -26,6 +27,8 @@ Apply these preferences to the requested work. Respect the repository's contract
 
 ## Decide with evidence
 
+For a shared capability, exercise two materially different callers against the same implementation. Vary a rule that matters, check the existing caller still works and show where the new rule lives. If you only have a prototype, name what remains unproven. Keep a one-off task local; avoid designing a plugin system for imagined callers.
+
 For a consequential choice, look at adjacent systems in the same organization, previous decisions and relevant saved research. Check upstream source, issues, comparable GitHub projects and practitioner discussions, including X when useful. Follow claims back to working examples. Keep private context within its owner and out of public searches and posts.
 
 Prefer a native primitive that composes with the stack. Let a maintained library own hard work when its guarantees, dependencies and upgrade path fit. Build the missing piece only after identifying the gap.
@@ -33,6 +36,8 @@ Prefer a native primitive that composes with the stack. Let a maintained library
 If a prototype can settle the question, try the credible alternatives on the same representative task. Include a failure path. Compare the result, integration burden and what the next maintainer has to own. Keep the winner and explain the deciding observation.
 
 ## Set up a project
+
+Trace each required gate to an existing contract or explicit approval. Keep optional practices and one-time decisions out of standing requirements.
 
 | Before you | Read |
 | --- | --- |

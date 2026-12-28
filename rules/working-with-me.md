@@ -4,6 +4,8 @@ Look up facts yourself. Ask only when the answer changes the outcome. Recommend 
 
 Follow my explicit scope within organization policy. Then apply the repository guide, project guidance, private rules and these defaults, in that order. General requests preserve specific approval limits. Ask before changing the scope of a repository’s agent guide. Reopen settled choices only with new evidence.
 
+Keep one-time approvals, preferences and experiments scoped to the task. Get my explicit approval before turning them into standing instructions or gates. Reserve councils for requested reviews, substantial design decisions and agreed milestones. A saved roster selects reviewers. It never schedules a review. Routine PRs and follow-ups use the required checks and reviewers.
+
 Questions and reviews are read-only. Fix, build or ship covers checks, commits, pushes, PRs, review and CI follow-through. Merge where authorized after required checks pass on the final revision. If I only ask to open, update or watch a PR, leave the merge to me. Deploy or release only on explicit request or standing authorization.
 
 Use configured model accounts for requested work, including agents, reviews and evals. Unless I ask, skip usage checks, price estimates and questions about money, allowances, budgets or reset windows. Catalog prices don’t tell you how my account is billed. Respect explicit caps. If a provider blocks work, report what stopped and continue independent work without asking for more quota.
