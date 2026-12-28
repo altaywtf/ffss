@@ -18,12 +18,14 @@ their claims against real evidence, and synthesize consensus and dissent.
    use a fresh native subagent with the exact model and effort, then a
    matching read-only CLI if native dispatch is unavailable. Verify
    provider IDs and variants; never silently substitute a model or effort.
-   - If the user named exact seats, proceed once all resolve. Report a missing
-     seat before launch and ask how to handle it.
-   - Otherwise show the saved roster or propose distinct available models.
-     Show each model, effort, actual provider and route, including unavailable
-     seats. Ask for confirmation or changes in one interactive question
-     (or a numbered prompt). Offer to save a new or changed roster.
+   - Use the seats the user named, otherwise use the saved roster. When all
+     seats resolve and the run is authorized, proceed without reconfirming.
+     If the user asked to choose or preview seats first, stop for their pick.
+   - With no roster or named seats, propose distinct available models. Show
+     each model, effort, provider and route. Ask once and offer to save the pick.
+   - If a roster is invalid, a seat is unavailable or a known tool, access,
+     quota or spending limit blocks the run, pause before launch. Explain the
+     blocker and ask only how to resolve it. Save changes only on request.
 2. **Frame a neutral brief.**
    Validate every referenced file, git ref, or diff before spawning so bad
    targets fail up front. Write one shared brief file (for example under
