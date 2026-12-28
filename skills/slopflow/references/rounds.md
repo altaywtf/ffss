@@ -25,7 +25,7 @@ The user confirms these in one reply:
 - **Finish line:** results a stranger could check, and what is out of scope.
 - **Fallback:** for each risky bet, the observation that ends it and what
   replaces it.
-- **Limits:** merge rule, spend, hosts, council seats, and what only the user
+- **Limits:** merge rule, hosts, council seats, and what only the user
   may do.
 
 The first epic is the lab, and it blocks every feature epic. One local command

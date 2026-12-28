@@ -41,7 +41,7 @@ For example, `/scratch/w1/billing` linked to `~/projects/app` tries
 `w1/billing`, `w1`, `app/billing`, `app`, in order. `/scratch` never wins.
 
 Before dispatch show the target, matched key or default, role, provider,
-model, effort, harness, limits and blockers in the private session. Keep
+model, effort, harness and actual blockers in the private session. Keep
 private paths out of trackers. “Show routing” stops here without running
 custom commands; mark unverified routes. Otherwise continue when authorized.
-Routing grants no delegation, data sharing, spending, host or merge permission.
+Routing grants no delegation, data sharing, purchase, host or merge permission.

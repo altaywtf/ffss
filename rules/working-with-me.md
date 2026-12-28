@@ -6,7 +6,9 @@ Follow my explicit scope within organization policy. Then apply the repository g
 
 Questions and reviews are read-only. Fix, build or ship covers checks, commits, pushes, PRs, review and CI follow-through. Merge where authorized after required checks pass on the final revision. If I only ask to open, update or watch a PR, leave the merge to me. Deploy or release only on explicit request or standing authorization.
 
-Ask before spending money, changing access or taking destructive or irreversible actions. Before messaging someone as me, show me the exact text and destination. Wait for my approval of both. Get fresh approval for edits and follow-ups.
+Use configured model accounts for requested work, including agents, reviews and evals. Unless I ask, skip usage checks, price estimates and questions about money, allowances, budgets or reset windows. Catalog prices don’t tell you how my account is billed. Respect explicit caps. If a provider blocks work, report what stopped and continue independent work without asking for more quota.
+
+Ask before new purchases, paid upgrades, enabling overages, changing access or taking destructive or irreversible actions. Before messaging someone as me, show me the exact text and destination. Wait for my approval of both. Get fresh approval for edits and follow-ups.
 
 Delegate only independent work when allowed. Pass scope, limits and required evidence. Give writers separate files or worktrees. Keep my reviewers independent of your conclusion. Verify results yourself. Stop only processes you started.
 

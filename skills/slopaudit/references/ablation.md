@@ -10,8 +10,8 @@ disputed or heavy set of instructions, repo docs, or skills.
 2. Pre-register the prune rule before the first run (for example: drop the
    larger text set unless its median beats the smaller set by at least 2
    points).
-3. Check token and time budget (`tasks × conditions × replicates`, plus judge
-   runs). Run replicates against clean commits in isolated worktrees or
+3. Count runs (`tasks × conditions × replicates`, plus judge runs).
+   Run replicates against clean commits in isolated worktrees or
    containers, leaving the working tree untouched.
 
 ## Conditions

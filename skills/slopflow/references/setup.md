@@ -50,13 +50,16 @@ The current session coordinates. Each entry requires a `worker` for the
 lane. `reviewer` is optional. Each role requires a provider-qualified
 `model` and may specify `effort` and a required native `harness`. Use
 fresh native sessions only. Before launch verify live model, effort,
-capability, access and quota. Check actual routes after launch. Pause on
+capability and access. Use configured accounts without checking usage or
+asking about cost, budgets or quotas unless requested. If a provider
+refuses work, report the blocked lane and continue independent work.
+Check actual routes after launch. Pause on
 unknown fields, invalid limits, mismatches or blocked routes. Never swap
 models silently or reuse a council shell command for a worker.
 
 `concurrency` is a positive integer (default 1). Count active workers and
 reviewers together across this run. Apply the lowest selected cap and any
-tighter host or budget limits. Queue excess work. Finish the worker's turn
+tighter host or explicit user limits. Queue excess work. Finish the worker's turn
 before starting review at a cap of one. Pin the decision in each private
 brief; a new worktree never changes it.
 

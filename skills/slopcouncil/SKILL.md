@@ -25,9 +25,14 @@ their claims against real evidence, and synthesize consensus and dissent.
      If the user asked to choose or preview seats first, stop for their pick.
    - With no roster or named seats, propose distinct available models. Show
      each model, effort, provider and route. Ask once and offer to save the pick.
-   - If a roster is invalid, a seat is unavailable or a known tool, access,
-     quota or spending limit blocks the run, pause before launch. Explain the
-     blocker and ask only how to resolve it. Save changes only on request.
+   - Use configured accounts without checking remaining usage or asking
+     about prices, allowances, budgets or reset windows unless requested.
+     Catalog prices alone never block a seat. Honor explicit caps. If a
+     provider has already refused a seat, report the blocker without asking
+     for quota or substituting a route. Before dispatch hold the affected
+     roster; after dispatch continue with surviving seats.
+   - For an invalid roster, missing tool or access problem, pause before
+     launch and ask only for the missing decision. Save changes only on request.
 2. **Frame a neutral brief.**
    Validate every referenced file, git ref, or diff before spawning so bad
    targets fail up front. Write one shared brief file (for example under
