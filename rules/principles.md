@@ -10,6 +10,6 @@ Turn recurring mistakes into checks near the code. Edit the source and regenerat
 
 Exercise the user’s path. If event order matters, test different orders. Show the check fails when the behavior breaks. Without that control, report an observation.
 
-When a test fails, fix the code unless the contract changed intentionally or the test pins implementation. Explain any test change. Preserve coverage of the promise.
+When a test fails, fix the code unless the contract changed intentionally or the test pins implementation. Explain test changes. Before removing or merging tests, show which remaining test fails when each required behavior or boundary case breaks. Keep the original if you can’t show that. Name each removed or skipped test and say why.
 
 Store secrets encrypted. Keep values out of logs, commits and global exports. Give credentials only to the command that needs them. In new release pipelines, build without secrets. Sign and publish in a separate job that runs no repository code.
