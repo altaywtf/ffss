@@ -30,7 +30,49 @@ affected epic and lane brief.
 Ask the merge rule once: whether lanes merge clear change requests themselves
 or hold them for the user, and which repositories differ.
 
+## Workers
+
+For authorized execution or a routing preview, check the optional user file
+`$XDG_CONFIG_HOME/ffss/slopflow.yaml` (default `~/.config/ffss/slopflow.yaml`).
+Use [project routing](../../slopcouncil/references/scopes.md) per lane before
+dispatch. Only `overrides` is allowed at the top level. No match preserves
+the existing lane workflow. Keep small direct tasks in this session.
+
+```yaml
+overrides:
+  ~/projects/example:
+    worker: { model: ollama-cloud/deepseek-v4.1-flash:1214, effort: high }
+    reviewer: { model: claude-agent/opus, effort: medium }
+    concurrency: 2
+```
+
+The current session coordinates. Each entry requires a `worker` for the
+lane. `reviewer` is optional. Each role requires a provider-qualified
+`model` and may specify `effort` and a required native `harness`. Use
+fresh native sessions only. Before launch verify live model, effort,
+capability, access and quota. Check actual routes after launch. Pause on
+unknown fields, invalid limits, mismatches or blocked routes. Never swap
+models silently or reuse a council shell command for a worker.
+
+`concurrency` is a positive integer (default 1). Count active workers and
+reviewers together across this run. Apply the lowest selected cap and any
+tighter host or budget limits. Queue excess work. Finish the worker's turn
+before starting review at a cap of one. Pin the decision in each private
+brief; a new worktree never changes it.
+
+When configured, review is required before integration or closeout. Have
+the worker stop at a tested head. Give a fresh read-only reviewer the goal,
+base and exact head, without the worker's conclusions. Require evidence,
+no edits and no delegation. The coordinator checks findings and proof,
+returns fixes to the owner and reviews each changed head with a fresh
+reviewer. Hold on unavailable or incomplete review. Release the reviewed
+head only under the agreed merge rule and repository gates.
+
 ## Dispatch
+
+Resolve [workers](#workers) first. The coordinator owns integration and
+verifies each lane's evidence. Workers stay inside their briefs and never
+dispatch more workers.
 
 Split lanes so no two own the same file. A file two epics need goes to one
 lane; the other takes its change through the coordinator or waits on that

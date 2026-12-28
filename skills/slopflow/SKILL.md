@@ -32,6 +32,9 @@ execution is requested.
 
 ## Execute
 
+For “show routing”, preview [workers](references/setup.md#workers) and stop.
+Interviews, plans, handoffs and status never start workers or lane reviewers.
+
 For requested execution, resume from the agreed plan or groom the backlog
 directly. Reuse settled decisions. For a status request, go straight to
 [Coordinate](#coordinate).
@@ -43,6 +46,7 @@ epic's files, issues, and cleanup.
 | --- | --- | --- |
 | Coordinator | this session | grooms, writes briefs, relays between lanes, carries the user's decisions |
 | Lane | one agent session per epic | works the epic's issues |
+| Reviewer | fresh read-only session when configured | checks the final diff independently |
 | Epic | a tracker issue | the lane's [Ledger](references/formats.md#ledger) |
 
 The tracker owns execution state. Only the coordinator changes its
@@ -52,6 +56,7 @@ issues' state and proposes structural changes on its epic.
 | Phase | Reference |
 | --- | --- |
 | Groom, Kickoff, Dispatch, Host limits | [setup.md](references/setup.md) |
+| Project worker and reviewer selection | [Workers](references/setup.md#workers) |
 | Board, Interview, Ledger formats | [formats.md](references/formats.md) |
 
 ## Coordinate

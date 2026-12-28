@@ -25,6 +25,13 @@ Agents pick up `slopcourier` for pull requests. Call the others by name.
 | [slopcouncil](skills/slopcouncil/SKILL.md) | Get independent opinions from several models and check their claims. |
 | [slopcourier](skills/slopcourier/SKILL.md) | Open a PR, handle feedback and follow it through CI. |
 
+## Project routing
+
+Ask either skill to “show routing” for a directory before dispatch.
+Keep [council rosters](skills/slopcouncil/references/harnesses.md#config)
+and [flow workers](skills/slopflow/references/setup.md#workers) in separate
+user files. Both use the same [directory lookup](skills/slopcouncil/references/scopes.md).
+
 ## Install
 
 This includes my former `taste` skills. For a fresh install, choose your client.

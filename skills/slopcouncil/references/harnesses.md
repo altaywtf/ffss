@@ -20,8 +20,17 @@ roster:
   - model: opus
     harness: claude
     effort: high
+
+overrides:
+  ~/projects/example:
+    roster:
+      - { model: openai/gpt-6.3-astra, effort: medium }
+      - { model: claude-agent/opus, effort: medium }
 ```
 
+- Each [project override](scopes.md) supplies a complete nonempty `roster`.
+  Never combine lists. Keep command definitions at the top level. When
+  saving, confirm whether the user means the default or a specific path.
 - `harnesses:` is optional; built-in harnesses (`claude`, `codex`,
   `opencode`) work without entries. Each custom entry defines a read-only headless
   `command` (`{brief}` is the brief file path; omit optional `[...]` segments

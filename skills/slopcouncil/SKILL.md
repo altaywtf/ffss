@@ -13,6 +13,8 @@ their claims against real evidence, and synthesize consensus and dissent.
 
 1. **Resolve the roster.**
    Read the [saved roster and routing rules](references/harnesses.md#config).
+   Resolve [project overrides](references/scopes.md) before choosing seats.
+   For “show routing”, explain the match and stop before dispatch.
    Check the host's live model list and subagent capabilities first. For each
    seat, honor a required harness or try its preferred route first. By default,
    use a fresh native subagent with the exact model and effort, then a
