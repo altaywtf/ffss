@@ -1,0 +1,7 @@
+interface:
+  display_name: "slopbuild"
+  short_description: "Apply personal engineering and systems preferences"
+  default_prompt: "Use $slopbuild to evaluate the design and choose evidence for the riskiest behavior."
+
+policy:
+  allow_implicit_invocation: false

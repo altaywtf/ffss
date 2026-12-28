@@ -1,10 +1,14 @@
 ---
 name: slopclean
-description: "Remove AI tells, prune redundant tests, repair stale docs, and write or clean agent guides, rules, skills and prompts."
+description: "Draft or edit messages, copy, docs and agent instructions. Clean code and prune redundant tests."
 disable-model-invocation: true
 ---
 
 # Slopclean
+
+For a new draft or a rewrite, start with [writing](references/writing.md).
+Identify who will read it and what they need to do. Return a draft unless
+the user requested an edit. Writing never authorizes sending.
 
 Clean the artifact in place. Prose and code take one pass; a suite prune
 follows [its steps](references/tests.md#pruning-a-suite). Keep meaning, facts, behavior, and

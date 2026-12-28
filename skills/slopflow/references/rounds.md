@@ -6,7 +6,7 @@ the project [artifact](artifact.md).
 ## A round
 
 1. **Grill** the user on the open decisions, as in
-   [grilling](../../grilling/SKILL.md). Test the riskiest bet in a disposable
+   [grilling](grilling.md). Test the riskiest bet in a disposable
    sandbox before the user confirms the plan.
 2. **Write** each settled decision into the spec with its reason. List each
    open question with a proposed answer.

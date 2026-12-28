@@ -1,10 +1,15 @@
 ---
 name: slopflow
-description: "Plan a project, prototype choices, or coordinate execution across parallel lanes."
+description: "Grill an idea, start a project, prototype choices or coordinate parallel work."
 disable-model-invocation: true
 ---
 
 # Slopflow
+
+For “grill me”, use the [interview](references/grilling.md) alone. Stop at decisions.
+For a new project, agree on behavior, architecture and the first real check.
+Confirm owner, name and visibility before creating a repository. Use its own
+setup instructions and tracker. A request for a plan stops before creation.
 
 ## Plan
 

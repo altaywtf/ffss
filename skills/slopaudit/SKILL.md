@@ -1,10 +1,13 @@
 ---
 name: slopaudit
-description: "Audit agent friction, repository maintenance and CI waste. Rank what to change."
+description: "Review an artifact or diff, or audit agent friction, repository maintenance and CI waste. Read-only."
 disable-model-invocation: true
 ---
 
 # Slopaudit
+
+For a specific design, text, task or diff, follow [artifact review](references/artifact.md)
+and stop. Use the wider audit below only when requested.
 
 Find what to prune, fix, or add so the user can tell agents less and trust
 them more. The audit changes nothing in what it reads and ends in a
@@ -54,9 +57,8 @@ End with the user's decisions as a short numbered list.
 
 Prefer deleting instructions and wiring existing checks over adding new ones.
 
-Save the report and each area's baseline where the user keeps knowledge, next
-to earlier runs. File the follow-ups the user picks in their tracker. Delete
-raw log excerpts from scratch.
+Delete raw log excerpts from scratch. Save a report or file follow-ups only
+when the user explicitly requests it.
 
 ## Apply
 

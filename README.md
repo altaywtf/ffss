@@ -12,37 +12,36 @@
 
 ## Skills
 
-Agents pick up `grilling` and `slopcourier` from your request. Call the others by name.
+Agents pick up `slopcourier` for pull requests. Call the others by name.
 
 | Skill | When to use it |
 | --- | --- |
-| [grilling](skills/grilling/SKILL.md) | Stress-test an idea before committing to it. |
-| [slopflow](skills/slopflow/SKILL.md) | Plan a project, prototype choices or split work across agents. |
+| [slopflow](skills/slopflow/SKILL.md) | Stress-test an idea, plan a project or split work across agents. |
+| [slopbuild](skills/slopbuild/SKILL.md) | Design APIs, choose a stack or set up tests and benchmarks. |
+| [slopdesign](skills/slopdesign/SKILL.md) | Design or critique a screen, flow or diagram. |
+| [slopclean](skills/slopclean/SKILL.md) | Write or edit copy, docs, code, tests and agent instructions. |
+| [slopaudit](skills/slopaudit/SKILL.md) | Review an artifact or find repeated mistakes in agent sessions, repositories and CI. |
+| [slopverify](skills/slopverify/SKILL.md) | Verify a user journey or maintain a project’s verification guide. |
 | [slopcouncil](skills/slopcouncil/SKILL.md) | Get independent opinions from several models and check their claims. |
 | [slopcourier](skills/slopcourier/SKILL.md) | Open a PR, handle feedback and follow it through CI. |
-| [slopclean](skills/slopclean/SKILL.md) | Edit prose, code, tests or agent instructions. |
-| [slopaudit](skills/slopaudit/SKILL.md) | Find repeated mistakes in agent sessions, repositories or CI. |
-| [slopskills](skills/slopskills/SKILL.md) | Choose and install skills for a repository’s stack. |
-| [sync-verify-skill](skills/sync-verify-skill/SKILL.md) | Teach an agent how to verify a change in a particular project. |
-| [sync-fleet-skill](skills/sync-fleet-skill/SKILL.md) | Create or update a private machine maintenance guide. |
-| [sync-howdy-skill](skills/sync-howdy-skill/SKILL.md) | Set up personal briefings from mail, calendars and project trackers. |
 
 ## Install
 
-Choose your client. The marketplace ID is still `uinaf` for existing installs.
+This includes my former `taste` skills. Remove `taste@altaywtf` and
+`ffss@uinaf` if installed, then choose your client.
 
 **Claude Code**
 
 ```text
 /plugin marketplace add altaywtf/ffss
-/plugin install ffss@uinaf
+/plugin install ffss@altaywtf-ffss
 ```
 
 **Codex CLI**
 
 ```sh
 codex plugin marketplace add altaywtf/ffss
-codex plugin add ffss@uinaf
+codex plugin add ffss@altaywtf-ffss
 ```
 
 **Grok CLI**
@@ -51,11 +50,13 @@ codex plugin add ffss@uinaf
 grok plugin install altaywtf/ffss --trust
 ```
 
-Installed as `ffss@ffss`? Follow [the steps to switch](https://github.com/altaywtf/ffss/pull/398).
+For my defaults, include the [rules](rules/) in your client’s instructions
+if your setup doesn’t already load them.
 
 ## License
 
 MIT; see [LICENSE](LICENSE).
 
 Matt Pocock wrote the original [grilling skill](https://github.com/mattpocock/skills/tree/349eb107553f051004ac8fb48323ba4e0e804193/skills/productivity/grilling).
-We maintain [our copy](skills/grilling/) under [his MIT license](skills/grilling/LICENSE).
+I maintain [the interview](skills/slopflow/references/grilling.md) under
+[his MIT license](skills/slopflow/references/grilling.LICENSE).

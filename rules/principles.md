@@ -1,0 +1,15 @@
+# How I build
+
+I want the next change to be easy to understand. Start where the behavior already lives. Extend it before adding a layer. Keep things separate when they change for different reasons.
+
+Name the concepts people use. Make impossible states hard to express. Validate external data at each trust boundary. Preserve the cause of a failure and say what succeeded. Retry only transient failures of idempotent operations, with cancellation and a limit.
+
+Keep the product recognizable. Preserve behavior outside the request. Follow the platform and the repository’s conventions.
+
+Turn recurring mistakes into checks near the code. Edit the source and regenerate outputs. Keep setup reproducible from a clean checkout. Comment only on constraints the code can’t show. Preserve directives, safety notes, API docs and required notices.
+
+Exercise the user’s path. If event order matters, test different orders. Show the check fails when the behavior breaks. Without that control, report an observation.
+
+When a test fails, fix the code unless the contract changed intentionally or the test pins implementation. Explain any test change. Preserve coverage of the promise.
+
+Store secrets encrypted. Keep values out of logs, commits and global exports. Give credentials only to the command that needs them. In new release pipelines, build without secrets. Sign and publish in a separate job that runs no repository code.
