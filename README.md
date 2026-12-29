@@ -5,7 +5,7 @@
 <h1 align="center">ffss</h1>
 
 <p align="center">
-  The flipflopslopstack. Ten skills and optional rules for coding agents.
+  The flipflopslopstack. Eleven skills and optional rules for coding agents.
   <br />
   <a href="rules/"><b>Rules</b></a> · <a href="#skills">Skills</a> · <a href="#install">Install</a>
 </p>
@@ -23,6 +23,7 @@ The request determines where to stop. Asking for a review never authorizes a mer
 | [write](skills/write/SKILL.md) | Write or edit copy, docs and prompts. |
 | [clean](skills/clean/SKILL.md) | Simplify code, tests, configuration and agent instructions. |
 | [audit](skills/audit/SKILL.md) | Review work or investigate recurring failures. |
+| [papercuts](skills/papercuts/SKILL.md) | Record tool failures, stale guides or flaky checks privately. |
 | [verify](skills/verify/SKILL.md) | Check that a change works end to end. |
 | [swarm](skills/swarm/SKILL.md) | Split research or implementation across agents. |
 | [council](skills/council/SKILL.md) | Get independent takes on the same question or change. |
@@ -41,8 +42,8 @@ or `council` alongside other skill packs with those names.
 
 ## Papercuts
 
-When a tool, guide or flaky check gets in the way, follow the
-[papercuts playbook](playbooks/papercuts.md). Reporting is opt-in.
+Use `@papercuts`, `/ffss:papercuts` or `$ffss:papercuts` to
+[configure private reporting](skills/papercuts/SKILL.md#configure). Reporting is opt-in.
 Keep each project's tracker private. Continue unrelated work.
 
 ## Using multiple agents
