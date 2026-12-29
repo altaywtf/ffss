@@ -33,48 +33,55 @@ Leave scheduling and recovery to the authorized operator or harness.
 
 ## Workers
 
-For authorized execution or a routing preview, keep using the optional
-`$XDG_CONFIG_HOME/ffss/slopflow.yaml` (default `~/.config/ffss/slopflow.yaml`).
-The skill rename doesn't change this existing configuration path.
-Use [project routing](../../slopcouncil/references/scopes.md) per lane before
-dispatch. Only `overrides` is allowed at the top level. No match preserves
-the existing lane workflow. Without a local target use the authorized default
-worker route. Keep small direct tasks local unless delegation was requested.
+The current session leads. Resolve each assignment in this order:
+
+1. The user's request. “Opus workers” and “DeepSeek workers” select models
+   for this run. If the user names both, distribute independent work across
+   both unless they specified a split. Resolve names against the live model
+   catalog. Prefer an exact alias, then the harness's standard current model
+   for that family. Honor explicit provider, version and effort.
+2. A matching [project override](../../slopcouncil/references/scopes.md) in
+   `$XDG_CONFIG_HOME/ffss/slopswarm.yaml` (default `~/.config/ffss/slopswarm.yaml`).
+   Resolve it before creating worktrees. See [Upgrading](#upgrading) for older installs.
+3. The harness's default worker. No config or local project is required.
+
+Use `overrides` as the only top-level key. Each entry has a `worker` with
+a provider-qualified `model` and optional `effort` and `harness`. An optional
+positive `concurrency` limits workers on that entry only.
 
 ```yaml
 overrides:
   ~/projects/example:
     worker: { model: ollama-cloud/deepseek-v4.1-flash:1214, effort: high }
-    reviewer: { model: claude-agent/opus, effort: medium }
-    concurrency: 2
 ```
 
-The current session coordinates. Each entry requires a `worker` for the
-lane. `reviewer` is optional. Each role requires a provider-qualified
-`model` and may specify `effort` and a required native `harness`. Use
-fresh native sessions only. Before launch verify live model, effort,
-capability and access. Use configured accounts without checking usage or
-asking about cost, budgets or quotas unless requested. If a provider
-refuses work, report the blocked lane and continue independent work.
-Check actual routes after launch. Pause on
-unknown fields, invalid limits, mismatches or blocked routes. Never swap
-models silently or reuse a council shell command for a worker.
+Use fresh native workers. Verify capability and access before launch and
+the actual route afterward. For ambiguous requests, unknown fields, invalid
+limits or unavailable routes, hold only affected assignments. Explain the
+blocker and continue independent work. Never silently substitute models.
 
-`concurrency` is a positive integer (default 1). Count active workers and
-reviewers together across this run. Apply the lowest selected cap and any
-tighter host or explicit user limits. Queue excess work. Finish the worker's turn
-before starting review at a cap of one. Pin the decision in each private
-brief; a new worktree never changes it.
+There is no default worker cap. Fill available slots with ready work.
+Apply explicit limits where they belong: a single build slot serializes
+heavy builds while other workers can investigate, edit or run light checks.
 
-For a configured lane reviewer, require review before integration or closeout. Have
-the worker stop at a tested head. Give a fresh read-only reviewer the goal,
-base and exact head, without the worker's conclusions. Require evidence,
-no edits and no delegation. The coordinator checks findings and proof,
-returns fixes to the owner and verifies corrections. Keep the configured
-review on the final head. If the head changes and another required review
-exceeds the agreed rounds, hold for a decision. Hold on unavailable or
-incomplete required review. Release only under the agreed merge rule and
-repository gates.
+The lead verifies the combined result. Run extra reviewers only on explicit
+request or when required by the project. Never import the council roster or
+duplicate a PR bot automatically. For an assigned review, give an independent
+read-only reviewer the goal, base and tested head without the worker's
+conclusions. Verify findings and fixes. Require all mandatory reviews on the
+final head before release. Hold if required review is unavailable or exceeds
+the agreed rounds.
+
+### Upgrading
+
+If only `slopflow.yaml` exists in the same directory, pause routing and
+offer to rename it to `slopswarm.yaml`. Rename only on request. Preserve
+worker routes and explicit limits. If both exist, use the new file and
+leave the old one untouched. Never overwrite or merge them.
+
+A legacy `reviewer` key needs a decision before dispatch. Explain which
+review it required. Ask whether to keep that review for this run or rely
+on project policy. Hold affected work until resolved. Edit only on request.
 
 ## Backlog dispatch
 

@@ -33,8 +33,8 @@ I keep one lead session per project. Each worker delivers a change I can
 try. The lead tests the whole workflow and flags decisions for me.
 
 Use `@slopswarm` in OpenCode, `/ffss:slopswarm` in Claude Code or
-`$ffss:slopswarm` in Codex. OpenCode also accepts `SWARM IT!` with the
-[shared rules](rules/) loaded.
+`$ffss:slopswarm` in Codex. Name workers in the request, for example
+`@slopswarm use Opus and DeepSeek workers to fix the open regressions`.
 
 Set [swarm workers](skills/slopswarm/references/setup.md#workers) and
 [council reviewers](skills/slopcouncil/references/harnesses.md#config)
@@ -66,8 +66,10 @@ codex plugin add ffss@altaywtf-ffss
 **Grok CLI** · `grok plugin install altaywtf/ffss --trust`
 
 **Upgrading?** `taste` is included. `slopbrain` and `slopswarm` replace
-`slopflow`. Keep `slopflow.yaml`. Check installed plugins before removing
-an old marketplace. Removal can erase data. Keep any marketplace still in use.
+`slopflow`. If you saved `slopflow.yaml`, [migrate it to
+`slopswarm.yaml`](skills/slopswarm/references/setup.md#upgrading).
+Check installed plugins before removing an old marketplace. Removal can
+erase data. Keep any marketplace still in use.
 
 ## License
 
