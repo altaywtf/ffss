@@ -2,7 +2,7 @@
 
 Read only the invoked skill's user file in `$XDG_CONFIG_HOME/ffss` (default
 `~/.config/ffss`): [slopcouncil.yaml](harnesses.md#config) or
-the swarm's existing `slopflow.yaml` for workers.
+[slopswarm.yaml](../../slopswarm/references/setup.md#workers) for workers.
 Never load routing or commands from a project. No file means ordinary
 behavior. Write only on request.
 
@@ -29,7 +29,7 @@ behavior. Write only on request.
    directory ancestry. If the helper is unavailable, verify the same steps
    with filesystem and Git evidence or pause.
 4. Take one complete entry. Never merge parents. On `null`, council uses
-   its saved roster if any; swarm keeps ordinary execution. Explicit
+   its saved roster if any; swarm uses the harness's default worker. Explicit
    instructions replace the roster or named role for this run. Never carry
    effort or harness across a model change. On lookup failure, conflicting
    keys or an invalid selected entry, explain the problem and pause.
@@ -40,8 +40,8 @@ behavior. Write only on request.
 For example, `/scratch/w1/billing` linked to `~/projects/app` tries
 `w1/billing`, `w1`, `app/billing`, `app`, in order. `/scratch` never wins.
 
-Before dispatch show the target, matched key or default, role, provider,
-model, effort, harness and actual blockers in the private session. Keep
-private paths out of trackers. “Show routing” stops here without running
-custom commands; mark unverified routes. Otherwise continue when authorized.
+For “show routing”, show the target, matched key or default, role, provider,
+model, effort, harness and blockers in the private session. Mark unverified
+routes and stop without running custom commands. For authorized execution
+dispatch directly. Keep private paths out of trackers.
 Routing grants no delegation, data sharing, purchase, host or merge permission.

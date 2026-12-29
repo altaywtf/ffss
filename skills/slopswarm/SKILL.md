@@ -13,7 +13,9 @@ Lead with what's ready to try and any decision only the user can make.
 
 ## Choose a strategy
 
-Honor authorized scope, models, worker count and constraints. Keep small
+For an execution request, split the work into independently verifiable
+assignments. Use the requested models and worker count when given.
+Otherwise use the default worker for each ready assignment. Keep small
 tasks local unless asked to delegate.
 
 | Strategy | Brief | Finish |
@@ -40,8 +42,12 @@ only within review authority. No recursive delegation.
    file. Isolate ports, caches, devices and data before serializing scarce
    resources. Respect host limits. Only the authorized owner performs external
    writes. Parallel candidates must not publish competing results.
-4. Check actual routes, changes and proof on assigned revisions. Resolve
-   conflicts and pass revisions to dependents.
+4. Launch all ready assignments in parallel within explicit and host limits.
+   Skip model and headcount questions when defaults apply. If the user answers a routing question
+   for an authorized task, dispatch in that turn. Report who actually
+   started, what each owns and any launch failures.
+5. As each worker returns, verify its route, changes and proof. Pass revisions
+   to dependents and launch newly ready work before waiting for other workers.
 
 ## Steering
 

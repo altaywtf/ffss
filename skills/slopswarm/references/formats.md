@@ -4,9 +4,9 @@
 
 Generate from the issue tree. Lanes are `working`, `waiting on the user`,
 `stopped` or `stalled` (no commit, report or stage change for 2 hours).
-Cap unproven lanes at what the user can review:
+Show a cap only if the user set one:
 
-`WIP 2/3 · landed, not live: #14 40m · oldest in flight 2h · last proven 35m ago`
+`WIP 8 · landed, not live: #14 40m · oldest in flight 2h · last proven 35m ago`
 
 Link the board from the [artifact](../../slopbrain/references/artifact.md). Keep status in one place.
 To export a GitHub snapshot:
