@@ -10,13 +10,15 @@ Show a cap only if the user set one:
 
 Link the board from the [artifact](../../think/references/artifact.md).
 Keep status in one place.
-To export a GitHub snapshot:
+To export a GitHub snapshot with Blood 0.0.26, use absolute output paths:
 
 ```bash
-go run <this skill's dir>/scripts/board/main.go github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <snapshot.json>
+cd "$skill_dir/scripts/board"
+blood pkg fetch
+blood run -- github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <snapshot.json>
 ```
 
-- For other trackers, `go doc` in `scripts/board/` prints the JSON contract.
+- For other trackers, see the [JSON contract](../scripts/board/README.md).
 - For a standalone static snapshot, use `render <board.json> <out.html>`.
 - For a text board, use one row per issue (lane, issue, status, change request, head, proof, unverified).
 - Include heads, proof and gaps beside HTML.

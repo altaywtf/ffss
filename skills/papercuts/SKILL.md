@@ -33,14 +33,15 @@ projects:
 ```
 
 Read the file as data. Reject duplicate keys, unknown fields and invalid types.
-Use exact absolute or `~/` project roots and the [scope helper](../council/scripts/scope.mjs)
+Use exact absolute or `~/` project roots and the [scope helper](../council/scripts/scope.blood)
 to match the current checkout, including linked worktrees:
 
 ```sh
-node /path/to/skills/council/scripts/scope.mjs "$target" "$root1" "$root2"
+(cd /path/to/skills/council/scripts && blood run -- "$target" "$root1" "$root2")
 ```
 
-Pass each configured root as a separate literal argument. Use only the returned key.
+Use Blood 0.0.26, an absolute target and a separate literal argument for each root.
+Use only the returned key.
 An absent file or no match leaves reporting off.
 If the user asked to record a problem, say why it remains unrecorded.
 An invalid configuration or ambiguous project stops reporting for that task.

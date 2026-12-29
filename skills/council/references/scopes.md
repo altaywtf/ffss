@@ -21,10 +21,12 @@
    Skip missing directories on this host.
    Report stale keys.
    Never evaluate shell expressions.
-3. When overrides exist, run the [path helper](../scripts/scope.mjs) with Node, passing the target and each literal key as separate arguments, never interpolating YAML into shell code:
+3. When overrides exist, run the [path helper](../scripts/scope.blood) with Blood 0.0.26.
+   Pass the absolute target and each literal key as separate arguments.
+   Never interpolate YAML into shell code.
 
    ```sh
-   node /path/to/council/scripts/scope.mjs "$target" "$key1" "$key2"
+   (cd /path/to/council/scripts && blood run -- "$target" "$key1" "$key2")
    ```
 
    It prints one JSON key or `null`.

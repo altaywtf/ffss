@@ -1,0 +1,47 @@
+namespace catalog
+
+priv fn feed(cmd: std.sys.Command, body: str) -> std.sys.Output needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
+    std.sys.write_text("${cmd.cwd}/input", body)?
+    let child = std.sys.command("/bin/sh")
+    child.cwd = cmd.cwd.clone()
+    child.args = ["-c", r#"exec "$@" < input"#, "stdin", cmd.program.clone()]
+    for arg in cmd.args { child.args.push(arg.clone()) }
+    std.sys.Process.run_status(child)?
+}
+
+test "built commands work in a different checkout and fail before writing invalid pages" {
+    provide { std.sys.Host } {
+        let bin = std.sys.Env.var_non_empty("FFSS_BIN") ?? fail std.sys.io(.NotFound, "run mise run verify to build the commands")
+        let tmp = std.r#test.TempDir.new()?
+        defer tmp.close()?
+        let dir = std.sys.Fs.resolve(tmp.path())?
+        std.sys.Fs.make_dir_all("$dir/.git")?
+        let cmd = std.sys.command("$bin/bodycheck")
+        cmd.cwd = dir.clone()
+        let cases: Vec<(str, bool, u8, str)> = [("Correct the install command.", false, 0, ""),
+            ("Just words.", true, 1, "no visual aid"), (" \n", false, 1, "empty body"),
+            ("```diff\n+ change\n```", true, 0, "")]
+        for (body, visual, exit, message) in cases {
+            cmd.args = if visual { ["-require-visual", "-"] } else { ["-"] }
+            let result = feed(cmd, body)?
+            assert result.status == (std.sys.Exit.Code { code: exit }) && result.stdout.contains(message)
+        }
+        cmd.args = ["missing.md"]
+        let missing = std.sys.Process.run_status(cmd)?
+        assert missing.status is .Code { code: 2 } && missing.stderr.contains("missing.md")
+        std.sys.write_text("$dir/PULL_REQUEST_TEMPLATE.md", "## Required\n")?
+        cmd.args = ["-"]
+        let required = feed(cmd, "Text")?
+        assert required.status is .Code { code: 1 } && required.stdout.contains("missing template heading")
+        cmd.program = "$bin/board"
+        cmd.args = ["render", "-", "out.html"]
+        assert feed(cmd, std.sys.Fs.read_text("../skills/swarm/scripts/board/testdata/board.json")?)?.status is .Code { code: 0 }
+        assert std.sys.Fs.read_text("$dir/out.html")?.contains("class=\"flow\"")
+        cmd.args = ["render", "-", "bad.html"]
+        for bad in std.json.decode<Vec<std.json.Value>>(std.sys.Fs.read_text("../skills/swarm/scripts/board/testdata/invalid.json")?)? {
+            let rejected = feed(cmd, bad.get("input")?.as_str() ?? "")?
+            assert rejected.status is .Code { code: 2 } && rejected.stderr.contains(bad.get("want")?.as_str() ?? "missing")
+            assert !std.sys.Fs.exists("$dir/bad.html")?
+        }
+    }
+}

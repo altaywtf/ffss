@@ -42,11 +42,18 @@
 6. **Bodycheck.**
    - Cuts keep every fact: the bug, its cause, and each risk.
    - Apply the [prose checks](../../write/references/prose.md) to `body.md`.
-   - Then, from the target repo, run `go run <this skill's dir>/scripts/bodycheck/main.go -title "<title>" <path-to-body.md>`.
+   - Build [bodycheck](../scripts/bodycheck/main.blood) with Blood 0.0.26 in the private scratch directory.
+   - Run it from the target repo so it finds that repo's template:
+
+     ```sh
+     (cd "$skill_dir/scripts/bodycheck" && blood pkg fetch && blood build -o "$scratch/bodycheck")
+     "$scratch/bodycheck" -title "$title" "$scratch/body.md"
+     ```
+
    - Add `-require-visual` before the path if required by policy or template.
    - See `bodycheck -h` for `-before`, `-template`, and `-footer` flags.
    - Fix what it flags and rerun until it exits 0, or explain why a flag is wrong.
-   - If Go is unavailable, report `bodycheck` as unrun.
+   - If Blood is unavailable, report `bodycheck` as unrun.
 7. **Submit the checked file.**
    - Use the full scratch path in `gh pr create --body-file body.md` or `gh pr edit --body-file body.md`; on GitLab, `glab mr create --description-file body.md` or `glab mr update --description-file body.md`.
    - Read back the published title, body, links and disclosure.
