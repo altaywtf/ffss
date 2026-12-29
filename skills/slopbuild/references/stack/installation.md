@@ -11,10 +11,9 @@
    Name each skill and harness explicitly. Stay at project scope; never use
    `--global` or `--all`. Register lint plugins as dev dependencies in the
    repo's lint config.
-4. Add short task-to-skill pointers to the agent guide without changing its
-   scope or editing installed skill bodies. Check runner support before
-   suggesting `--since-last-run`. Finish with the full suite: module tracking
-   can miss templates, file reads and spawned binaries.
+4. Keep guide changes within the agreed scope. Link tasks to installed
+   skills without editing their bodies. Follow the project's test policy;
+   module tracking can miss templates, file reads and spawned binaries.
 5. Verify source records, paths and companion files. Check one matching and
    one nonmatching task per skill. Prove the lint gate fails on a temporary
    violation and passes after removing it. Report what was reused, installed,
@@ -29,7 +28,8 @@ npx skills add AvdLee/SwiftUI-Agent-Skill --skill swiftui-expert-skill --agent c
 
 TanStack skills: follow Intent's
 [consumer quick start](https://tanstack.com/intent/latest/docs/getting-started/quick-start-consumers)
-with the repo's package manager, hooks included. Intent's `intent-skills` block
+with the repo's package manager. Install hooks only when authorized.
+Intent's `intent-skills` block
 in the agent guide replaces manual pointers for those skills.
 
 - The installer places skills where each harness finds them; keep its

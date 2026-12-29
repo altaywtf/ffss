@@ -20,7 +20,7 @@ Only `slopcourier` loads automatically. Call the others by name.
 | [slopbuild](skills/slopbuild/SKILL.md) | Choose an approach, build a feature or fix a bug. |
 | [slopdesign](skills/slopdesign/SKILL.md) | Design or critique a screen, flow or diagram. |
 | [slopwrite](skills/slopwrite/SKILL.md) | Write or edit copy, docs and prompts. |
-| [slopclean](skills/slopclean/SKILL.md) | Simplify code, tests and config without changing behavior. |
+| [slopclean](skills/slopclean/SKILL.md) | Simplify code, tests, configuration and agent instructions. |
 | [slopaudit](skills/slopaudit/SKILL.md) | Review work or investigate recurring failures. |
 | [slopverify](skills/slopverify/SKILL.md) | Check that a change works end to end. |
 | [slopswarm](skills/slopswarm/SKILL.md) | Coordinate work across agents. |
