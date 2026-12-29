@@ -45,4 +45,5 @@
    `glab mr update --description-file body.md`. Read back the published
    title, body, links and disclosure. Remove only your scratch file.
 
-Report the PR URL and head commit, then continue to [Babysit](babysit.md).
+For a metadata-only edit, report the verified change and stop. When opening
+or pushing code, report the PR URL and head commit and continue to [Babysit](babysit.md).
