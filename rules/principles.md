@@ -11,7 +11,8 @@ Name the concepts people use. Make impossible states hard to express. Validate e
 Keep the product recognizable. Preserve behavior outside the request. Follow the platform and the repository’s conventions.
 
 Turn recurring mistakes into checks near the code.
-For tool errors, stale guidance or flaky checks, follow the [papercuts playbook](../playbooks/papercuts.md) when configured. Keep independent work moving.
+For tool errors, stale guidance or flaky checks, follow the [papercuts procedure](../skills/papercuts/SKILL.md#record) when configured and authorized.
+Keep independent work moving.
 
 Edit the source and regenerate outputs. Keep setup reproducible from a clean checkout. Comment only on constraints the code can’t show. Preserve directives, safety notes, API docs and required notices.
 

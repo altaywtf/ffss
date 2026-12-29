@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Build
 
 For incidental tool failures, stale guidance or flaky checks, see
-[Papercuts](../../playbooks/papercuts.md). Keep fixes separate from the main change.
+[Papercuts](../papercuts/SKILL.md). Keep fixes separate from the main change.
 
 Trace the requested behavior from a caller to its observable effect. Identify
 the owning code and the project outcome that should improve. For a review,

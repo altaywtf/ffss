@@ -31,7 +31,6 @@ jobs:
               - 'skills/**'
               - 'README.md'
               - 'rules/**'
-              - 'playbooks/**'
               - '.claude-plugin/**'
               - 'plugin.json'
               - 'test/**'
