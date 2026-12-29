@@ -19,12 +19,7 @@
    passing baseline, verify a temporary violation fails and restore the
    passing state. Report what was reused, installed, deferred or unverified.
 
-## Example
-
-```sh
-npx skills add AvdLee/SwiftUI-Agent-Skill --list
-npx skills add AvdLee/SwiftUI-Agent-Skill --skill swiftui-expert-skill --agent codex --yes
-```
+## Project setup
 
 TanStack skills: follow Intent's
 [consumer quick start](https://tanstack.com/intent/latest/docs/getting-started/quick-start-consumers)
