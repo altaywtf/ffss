@@ -1,8 +1,7 @@
 # Effect and lifetimes
 
-- Read the installed version's guide and source before choosing APIs.
-- Check the lockfile and the nearest good use in the project.
-- Verify advice for other major versions against the installed one.
+For TypeScript using Effect, follow the [official instructions for the installed package](stack/catalog.md#effect).
+For other stacks, apply the lifecycle checks below using that stack’s own patterns.
 
 ## Model data and failures
 

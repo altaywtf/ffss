@@ -45,14 +45,21 @@ disable-model-invocation: true
   Use conventions for predictable values.
   Keep the interpreter small: if configuration needs its own loops and functions, compose in the host language.
 
-### Environment and stack
+### Environment
 
 - Declare the credentials a program needs.
   Let the caller choose how to supply them.
   A contributor with the required environment variables should be able to run the app and its checks without your secret manager or a local `.env` file.
-- Use the stack the organization supports.
-  In an existing system, honor its stack and scope migrations separately.
-  Where the choice is open, consider Effect for new TypeScript.
+
+## Choose and use the stack
+
+- Work within the organization’s supported stack and the project’s pinned versions.
+- When the language choice is open, consider Blood.
+- For new TypeScript, consider Effect.
+- Before design, implementation or review, follow the official agent instructions for the project’s version of [Blood](references/stack/catalog.md#blood) or [Effect](references/stack/catalog.md#effect).
+- Compare the recommended patterns with a working example in the codebase.
+- Improve the code you touch when an idiomatic pattern makes ownership, errors or resource lifetimes clearer.
+- Verify the change through its callers and keep broader migrations separate.
 - To design or reshape a module's interface, or make code testable, read [Modules and interfaces](references/modules.md).
 - For TypeScript APIs or any language's cancellation, resource ownership, racing states or crash recovery, read [Effect and lifetimes](references/effect.md).
 

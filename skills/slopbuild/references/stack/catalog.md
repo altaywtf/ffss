@@ -1,7 +1,18 @@
-# Recommended skills and lint plugins
+# Stack choices, skills and lint plugins
 
 - Match each row against repository evidence and the task.
-- Sources are install coordinates.
+- Read the official guidance for the stack in use before choosing an API or pattern.
+
+## Blood
+
+- Look for `.blood` sources, `package.blood` or `workspace.blood`.
+- Run `blood --version` in the project to identify its toolchain.
+- Follow the compiler’s bundled `share/skill/SKILL.md` when present.
+- Otherwise read the [official Blood skill](https://github.com/anomalyco/blood/blob/HEAD/skills/blood/SKILL.md) at the matching release tag or compiler revision.
+- Use `blood guide style` for idioms and `blood guide list` to find the relevant language and library guides.
+- Make ownership transfers visible and express required services and failures with `needs` and `fails`.
+- For example, borrow a value for a lookup and clone it when the caller needs an independent copy.
+- Follow the skill’s test and build workflow alongside the repository’s checks.
 
 ## React and Web UI
 
@@ -39,17 +50,20 @@ Run one-off audits such as `play-policy-insights`, `android-intent-security`, an
 
 ## Effect
 
-- Use the guide bundled with Effect directly and skip a separate skill installation.
-- Evidence: the TypeScript `effect` dependency or imports.
-- React effects and Swift side effects do not qualify.
+- Match the TypeScript `effect` package in the affected workspace’s dependencies or imports.
+- Follow the official `AGENTS.md` shipped with that resolved package, usually `node_modules/effect/AGENTS.md`.
+- If the guide is absent or leaves a question open, consult the official documentation and source for that exact version.
+- Follow its patterns for composing effects, providing services, handling typed failures and releasing resources.
+- For example, use the runtime’s scoped resource management when it covers the cleanup a caller needs.
+- Check [Effect and lifetimes](../effect.md) for failure and recovery cases.
 
 When `node_modules/effect/AGENTS.md` exists, add this pointer during [installation](installation.md):
 
 ```md
-- Effect code: `node_modules/effect/AGENTS.md`; uncovered APIs in `node_modules/effect/src`.
+- For Effect code, follow `node_modules/effect/AGENTS.md` and check uncovered APIs in `node_modules/effect/src`.
 ```
 
-- Keep the installed `effect` version.
+- Use the installed `effect` package directly, without adding a separate skill or changing versions.
 - Preserve local guidance.
 - Remove a redundant skill only when removal is authorized and its callers are covered.
 
