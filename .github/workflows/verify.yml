@@ -31,6 +31,7 @@ jobs:
               - 'skills/**'
               - 'README.md'
               - 'rules/**'
+              - 'playbooks/**'
               - '.claude-plugin/**'
               - 'plugin.json'
               - 'test/**'
@@ -60,14 +61,14 @@ jobs:
         working-directory: test
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: skills/slopcourier/scripts/bodycheck/go.mod
+          go-version-file: skills/ship/scripts/bodycheck/go.mod
           cache: false
-      - name: Test the slopcourier body check
+      - name: Test the ship body check
         run: test -z "$(gofmt -l .)" && go vet ./... && go test ./...
-        working-directory: skills/slopcourier/scripts/bodycheck
-      - name: Test the slopswarm board renderer
+        working-directory: skills/ship/scripts/bodycheck
+      - name: Test the swarm board renderer
         run: test -z "$(gofmt -l .)" && go vet ./... && go test ./...
-        working-directory: skills/slopswarm/scripts/board
+        working-directory: skills/swarm/scripts/board
 
   verify:
     if: always()

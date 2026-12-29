@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { scope } from "../skills/slopcouncil/scripts/scope.mjs";
+import { scope } from "../skills/council/scripts/scope.mjs";
 
 test("routing stays inside Git roots and respects explicit worktree scopes", t => {
   const base = mkdtempSync(join(tmpdir(), "ffss-"));

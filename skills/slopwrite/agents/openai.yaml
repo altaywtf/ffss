@@ -1,7 +1,0 @@
-interface:
-  display_name: "slopwrite"
-  short_description: "Draft, explain or edit for a particular reader"
-  default_prompt: "Use $slopwrite to write for the intended reader. Preserve voice and facts. Return a draft unless I asked for an edit."
-
-policy:
-  allow_implicit_invocation: false

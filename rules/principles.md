@@ -31,6 +31,8 @@
 ## Make changes reproducible
 
 - Turn recurring mistakes into checks near the code.
+- For tool errors, stale guidance or flaky checks, follow the [papercuts playbook](../playbooks/papercuts.md) when configured.
+- Keep independent work moving.
 - Edit the source and regenerate outputs.
 - Keep setup reproducible from a clean checkout.
 - Comment on constraints the code can’t show.
