@@ -1,15 +1,18 @@
 # Modules and interfaces
 
-For designing or reshaping a module, or making code testable. The ideas come from John Ousterhout's _A Philosophy of Software Design_ and Michael Feathers' _Working Effectively with Legacy Code_.
-
 An interface is everything a caller must know: types, call order, errors, required configuration and cost.
+These design and testing questions draw on John Ousterhout's _A Philosophy of Software Design_ and Michael Feathers' _Working Effectively with Legacy Code_.
 
 ## Judge a module
 
-- Hide much behind little. A module that is almost as hard to call as to rewrite earns nothing.
-- Imagine deleting it. If the complexity goes away, it only passed calls along, so inline it. If the same logic comes back in several callers, keep it.
-- Test through the interface that callers use. When a test has to reach past it, change the shape of the module.
-- Make a dependency replaceable when two implementations exist. The production one and a test stand-in count.
+- Compare the effort to use the module with the complexity it hides.
+- Imagine deleting it.
+  If the complexity goes away, it only passed calls along, so inline it.
+  If the same logic comes back in several callers, keep it.
+- Test through the interface that callers use.
+  When a test has to reach past it, change the shape of the module.
+- Make a dependency replaceable when two implementations exist.
+  The production one and a test stand-in count.
 - Keep replacements that only the module's own tests need out of its interface.
 
 ## Merge shallow modules
@@ -23,8 +26,13 @@ What the code depends on decides how to test the result:
 | Your own service across a network | Keep the logic in one module and pass the transport in: HTTP in production, memory in tests. |
 | Somebody else's service | Pass it in. Tests use a fake built from recorded behavior. |
 
-Before retiring an old test, break each behavior and boundary case it guards in isolation and show the replacement fails. Keep the old test if proof is incomplete. Name each removal or skip and why.
+- Before retiring an old test, break each behavior and boundary case it guards in isolation and show the replacement fails.
+- Keep the old test if proof is incomplete.
+- Name each removal or skip and why.
 
 ## Design it twice
 
-When many callers will depend on an interface, sketch two that differ in kind, such as the fewest entry points and the simplest common call. For each, show the signature, one real call, its errors and what it hides. Compare what a caller must learn and where the next change would land. Recommend one.
+- When many callers will depend on an interface, sketch two that differ in kind, such as the fewest entry points and the simplest common call.
+- For each, show the signature, one real call, its errors and what it hides.
+- Compare what a caller must learn and where the next change would land.
+- Recommend one.

@@ -6,13 +6,18 @@ disable-model-invocation: true
 
 # Slopbrain
 
-Start with the decision that could change the most work. Who has the problem,
-what happens today, and what would count as better?
+Start with the decision that could change the most work.
+Who has the problem, what happens today, and what would count as better?
 
-Recover goals from the request, approved decisions and the project's own
-evidence. Trace subsystem measures to the outcome someone cares about. Saving
-compute can leave everyone waiting just as long. Separate confirmed priorities
-from inferred preferences and proposed targets. Name what must stay true.
+## Define success
+
+- Recover goals from the request, approved decisions and the project's own evidence.
+- Connect each technical measure to a user outcome.
+  For example, does saving compute actually shorten the wait?
+- Separate confirmed priorities from inferred preferences and proposed targets.
+- Name what must stay true.
+
+## Choose a method
 
 | Request | How to proceed |
 | --- | --- |
@@ -22,15 +27,19 @@ from inferred preferences and proposed targets. Name what must stay true.
 | Grill me | Follow the [interview](playbooks/grilling.md). Stop at decisions. |
 | Plan or hand off | Use the [planning playbook](playbooks/plan.md) and the project's [existing artifact](references/artifact.md). |
 
-Look up facts within existing access. Keep private sources within their owner.
-For a technical fork use [empirical research](../slopbuild/playbooks/research.md).
-When an observation would change the decision and the task permits it, run
-the smallest safe, disposable local experiment. No persistent changes, live
-effects, installs, model trials or delegation on the strength of this skill.
-Respect read-only requests.
+## Test assumptions
 
-Give your recommendation and the deciding evidence. For an uncertain premise,
-name the next comparison, what to measure and which result would change your mind.
-Ask one consequential question if a preference remains. A discussion, plan
-or handoff ends there. Creating a repo needs a request and confirmed owner,
-name and visibility. Filing, building and dispatch need their own authority.
+- Look up facts within existing access.
+- Keep each owner’s private sources within their approved context.
+- To choose between technical approaches, use [empirical research](../slopbuild/playbooks/research.md).
+- When an observation would change the decision and the task permits it, run the smallest safe, disposable local experiment.
+- Persistent changes, live actions, installs, model trials and delegation require separate permission.
+- Respect read-only requests.
+
+## Make a recommendation
+
+- Give your recommendation and the deciding evidence.
+- For an uncertain premise, name the next comparison, what to measure and which result would change your mind.
+- Ask one consequential question if a preference remains.
+- Creating a repo needs a request and confirmed owner, name and visibility.
+- Filing, building and dispatch need their own authority.

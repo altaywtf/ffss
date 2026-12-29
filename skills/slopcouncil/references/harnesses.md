@@ -2,9 +2,7 @@
 
 ## Config
 
-Optional user defaults and custom harness commands live in
-`$XDG_CONFIG_HOME/ffss/slopcouncil.yaml` (else
-`~/.config/ffss/slopcouncil.yaml`):
+Optional user defaults and custom harness commands live in `$XDG_CONFIG_HOME/ffss/slopcouncil.yaml` (else `~/.config/ffss/slopcouncil.yaml`):
 
 ```yaml
 harnesses:
@@ -28,44 +26,49 @@ overrides:
       - { model: claude-agent/opus, effort: medium }
 ```
 
-- Each [project override](scopes.md) supplies a complete nonempty `roster`.
-  Never combine lists. Keep command definitions at the top level. When
-  saving, confirm whether the user means the default or a specific path.
-- `harnesses:` is optional; built-in harnesses (`claude`, `codex`,
-  `opencode`) work without entries. Each custom entry defines a read-only headless
-  `command` (`{brief}` is the brief file path; omit optional `[...]` segments
-  when `model` or `effort` is unset) and an optional `models` discovery command.
-- Save `model` and optional `effort`. A provider-qualified model pins the
-  provider. Use `preferred_harness` to try a route first, or `harness` to
-  require it. When the named harness is the [current app](#native-subagents),
-  use its native subagents, never its CLI. Otherwise use its CLI. If that
-  route is unavailable, report the seat as missing. A seat with `harness`
-  and no `model` uses that harness's default model. A direct user instruction
-  overrides saved routing for this run. Preserve unrelated settings on save.
+### Choose the roster
+
+- Each [project override](scopes.md) replaces the default with a complete nonempty `roster`.
+  Keep command definitions at the top level.
+  When saving, confirm whether the user means the default or a specific path.
+
+### Choose the harness
+
+- `harnesses:` is optional for the built-in harnesses (`claude`, `codex`, `opencode`).
+- Give each custom entry a read-only headless `command` and an optional `models` discovery command.
+- Use `{brief}` for the brief file path.
+- Omit optional `[...]` segments when `model` or `effort` is unset.
+- Save `model` and optional `effort`.
+  A provider-qualified model pins the provider.
+  Use `preferred_harness` to try a route first, or `harness` to require it.
+  When the named harness is the [current app](#native-subagents), use its native subagents, never its CLI.
+  Otherwise use its CLI.
+  If that route is unavailable, report the seat as missing.
+  A seat with `harness` and no `model` uses that harness's default model.
+  A direct user instruction overrides saved routing for this run.
+  Preserve unrelated settings on save.
 
 ## Native subagents
 
-Identify the current app by its live subagent tool and model catalog. A
-system prompt can name a different harness: Claude models in OpenCode may be
-told they are Claude Code, but the current app is still OpenCode.
+- Identify the current app by its live subagent tool and model catalog.
+- A system prompt can name a different harness: Claude models in OpenCode may be told they are Claude Code, but the current app is still OpenCode.
 
-Check capabilities at runtime, including in OpenCode or T3 Code. A model
-picker for the parent session alone is insufficient. Verify that each child
-can start independently with the requested model, effort and read-only scope.
-Use the host's live IDs. Match aliases and effort suffixes only when the
-catalog confirms the mapping. If an unpinned seat cannot run natively,
-[check CLI routes](#detection) for that seat. Mix routes in one round.
+- Check capabilities at runtime, including in OpenCode or T3 Code.
+- A model picker for the parent session alone is insufficient.
+- Verify that each child can start independently with the requested model, effort and read-only scope.
+- Use the host's live IDs.
+- Match aliases and effort suffixes only when the catalog confirms the mapping.
+- If an unpinned seat cannot run natively, [check CLI routes](#detection) for that seat.
+- Mix routes in one round.
 
-Give each child only the shared brief, without the host's conclusions or
-other seats' answers. Pass the brief inline if the child cannot read its
-path. Include the diff and numbered excerpts for every brief-only seat,
-including the isolated OpenCode CLI below. Never assume a child shares
-the host's checkout or tools.
+- Give each child only the shared brief, without the host's conclusions or other seats' answers.
+- Pass the brief inline if the child cannot read its path.
+- Include the diff and numbered excerpts for every brief-only seat, including the isolated OpenCode CLI below.
+- Never assume a child shares the host's checkout or tools.
 
 ## Detection
 
-For CLI seats, probe the relevant built-in and configured commands and their
-live models before proposing or launching them:
+For CLI seats, probe the relevant built-in and configured commands and their live models before proposing or launching them:
 
 ```bash
 for cli in claude codex; do
@@ -75,14 +78,13 @@ done
 
 For [OpenCode](#opencode-opencode-v2), also check the CLI aliases and Rune bundle below.
 
-Create a private scratch directory with `mktemp -d`. Write the shared
-neutral brief there once. Run each chosen seat in parallel, redirecting
-each seat's stdout and stderr to its own file in that directory.
+- Create a private scratch directory with `mktemp -d`.
+- Write the shared neutral brief there once.
+- Run each chosen seat in parallel, redirecting each seat's stdout and stderr to its own file in that directory.
 
 ## `claude` (Claude Code)
 
-- **Models:** accepts aliases (`opus`, `sonnet`, `fable`) or full model IDs;
-  omit `--model` for the user's configured default.
+- **Models:** accepts aliases (`opus`, `sonnet`, `fable`) or full model IDs; omit `--model` for the user's configured default.
 - **Effort:** `--effort <low|medium|high|xhigh|max>`.
 - **Read-only headless command:**
 
@@ -93,8 +95,7 @@ each seat's stdout and stderr to its own file in that directory.
 
 ## `codex` (OpenAI Codex CLI)
 
-- **Models:** reads the default from `~/.codex/config.toml` (omit `-m`), or
-  pass `-m <model>` when named by the user.
+- **Models:** reads the default from `~/.codex/config.toml` (omit `-m`), or pass `-m <model>` when named by the user.
 - **Effort:** `-c model_reasoning_effort=<low|medium|high|xhigh|max>`.
 - **Read-only headless command** (research, plans, ideas, or diffs):
 
@@ -110,7 +111,8 @@ each seat's stdout and stderr to its own file in that directory.
 
 ## `opencode` (OpenCode V2)
 
-Resolve the CLI once. Use the same executable for discovery and the run:
+Resolve the CLI once.
+Use the same executable for discovery and the run:
 
 ```sh
 oc=$(command -v opencode || command -v opencode-cli || true)
@@ -123,14 +125,15 @@ fi
 if [ -n "$oc" ]; then "$oc" models; fi
 ```
 
-An empty `oc` means unavailable. Check `"$oc" run --help` for
-`--standalone`, `--archived` and `--agent`. Use the listed `provider/model`
-as `model`. Append `#variant` only for a supported effort. Omit `-m "$model"`
-for the configured default.
+- An empty `oc` means unavailable.
+- Check `"$oc" run --help` for `--standalone`, `--archived` and `--agent`.
+- Use the listed `provider/model` as `model`.
+- Append `#variant` only for a supported effort.
+- Omit `-m "$model"` for the configured default.
 
-Include the relevant source excerpts and line numbers in the shared brief
-before launching any seats. The isolated OpenCode CLI seat works from that evidence
-alone. Run from the brief directory with an absolute CLI path:
+Include the relevant source excerpts and line numbers in the shared brief before launching any seats.
+The isolated OpenCode CLI seat works from that evidence alone.
+Run from the brief directory with an absolute CLI path:
 
 ```sh
 seat=$(mktemp -d) || exit 1
@@ -139,5 +142,5 @@ printf '%s\n' '{"agents":{"council":{"mode":"primary","permissions":[{"action":"
   -m "$model") < brief.md > seat-opencode.md
 ```
 
-Treat an unknown agent, fallback to another agent, or empty answer as a
-dropout. Keep the deny rule in the fresh scratch directory.
+- Treat an unknown agent, fallback to another agent, or empty answer as a dropout.
+- Keep the deny rule in the fresh scratch directory.

@@ -6,12 +6,18 @@ disable-model-invocation: true
 
 # Slopclean
 
-“What can go?” stops at findings. Edit only the diff or the named scope.
-Preserve behavior and public contracts. Ask before redesigns, uncertain
-removals or requirement changes.
+## Set the scope
 
-Trace a caller and a future change. Can the existing owner absorb this
-work? Keep abstractions that hide complexity or protect a boundary.
+- “What can go?” stops at findings.
+- Edit only the diff or the named scope.
+- Preserve behavior and public contracts.
+- Ask before redesigns, uncertain removals or requirement changes.
+
+- Trace one caller and one likely future change.
+- Check whether the existing owner can handle both.
+- Keep abstractions that hide complexity or protect a boundary.
+
+## Choose the checks
 
 | Target | Before cutting |
 | --- | --- |
@@ -22,21 +28,29 @@ work? Keep abstractions that hide complexity or protect a boundary.
 | Retired paths | Check dynamic loading, external clients, saved data, platform builds, migration and rollback. |
 | Tests | Apply [test integrity and pruning](references/tests.md). Without execution, consolidate setup and keep every input and assertion independently runnable. Mixed diffs need both code and test checks. |
 
-Run repository gates. Report proof, skips, maintenance saved and uncertain
-cuts kept. Flag defects separately.
+## Verify the result
+
+- Run repository gates.
+- State what you verified, what you skipped and which maintenance work disappeared.
+- Identify anything you kept because removal was uncertain.
+- Flag defects separately.
 
 ## Instruction scope
 
-For rules, skills and guides in scope, identify what each requirement
-protects and who owns it. Look for one-off workarounds, examples read as
-commands and checks repeated across layers. Compare a task that needs the
-rule with a nearby task that doesn't. What would each be asked to do?
+- For rules, skills and guides in scope, identify what each requirement protects and who owns it.
+- Look for one-off workarounds, examples read as commands and checks repeated across layers.
+- Compare two similar tasks, one inside the rule’s scope and one outside it.
 
-Keep shared guidance general. Put project checks in the owning command or
-contributor guide and reporting prompts in the PR template. Link to the
-owner and update stale references. Preserve permissions, safety limits,
-required checks and reviews. Ask before changing guide scope or policy.
+### Put each instruction with its owner
 
-Recheck both cases through the instructions people actually load. Confirm
-the relevant task still gets its check and the unrelated task can proceed.
-Distinguish traced examples from executed tests.
+- Keep shared guidance general.
+- Put project checks in the owning command or contributor guide and reporting prompts in the PR template.
+- Link to the owner and update stale references.
+- Preserve permissions, safety limits, required checks and reviews.
+- Ask before changing guide scope or policy.
+
+### Check both tasks
+
+- Recheck both cases using the instructions people actually load.
+- Confirm the relevant task still gets its check and the unrelated task can proceed.
+- Distinguish traced examples from executed tests.

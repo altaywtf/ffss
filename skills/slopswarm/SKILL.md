@@ -6,15 +6,19 @@ disable-model-invocation: true
 
 # Slopswarm
 
-Keep one lead session per project. Previews, plans, handoffs and status
-requests start no agents. For “show routing”, resolve [workers](references/setup.md#workers)
-and stop. For status, check owners and evidence without waking anyone.
-Lead status updates with what's ready to try and any decision only the user can make.
+## Match the request
+
+- Keep one lead session per project.
+- For a preview, plan or handoff, return the requested material and stop before dispatch.
+- For “show routing”, resolve [workers](references/setup.md#workers) and stop.
+- For status, check existing evidence and ownership without waking workers.
+- Lead with what the user can try now and any decision that needs their input.
 
 ## Choose a strategy
 
-Split the work into independently verifiable assignments. Honor requested
-models and counts. Keep small tasks local unless asked to delegate.
+- Split the work into independently verifiable assignments.
+- Honor requested models and counts.
+- Keep small tasks local unless asked to delegate.
 
 | Strategy | Brief | Finish |
 | --- | --- | --- |
@@ -23,62 +27,68 @@ models and counts. Keep small tasks local unless asked to delegate.
 | Arena | Set common criteria, inputs and constraints. Separate outputs. | Compare anonymously where practical. Verify the selected or combined result. |
 | Coordinate | Assign each lane a usable outcome across layers. Map dependencies. | Exercise the combined journey yourself. |
 
-For independent judgments on one question use the [council method](../slopcouncil/SKILL.md)
-only within review authority. No recursive delegation.
+For independent judgments on one question, use the [council method](../slopcouncil/SKILL.md) within review authority.
+The lead handles all delegation.
 
 ## Project kickoff
 
-For a large project, use this structure in the kickoff message, including
-when reporting launches. Open in **bold** with who leads, who implements,
-verified worker models, effort and concurrency. Label proposals.
+For a large project, open the kickoff in **bold** with the lead, implementers, verified models, effort and concurrency.
+Distinguish proposals from actual launches.
 
-- **`## Milestone: <outcome>`** — number the objectives and name what must
-  keep working.
-- **`## Wave 1 — <result>`** — use a Markdown table with **Lane | Assignment |
-  Acceptance criteria**. Number lanes **01**, **02** and onward across waves.
+- **`## Milestone: <outcome>`** — number the objectives and name what must keep working.
+- **`## Wave 1 — <result>`** — use a Markdown table with **Lane | Assignment | Acceptance criteria**.
+  Number lanes **01**, **02** and onward across waves.
   Link issues, give observable checks and explain shared ownership below.
   Show a delivery lifecycle and failure paths in Mermaid when relevant.
-- Give each later wave its own heading and table. For investigation use
-  **Lane | Question** and state what needs approval. Start work as soon as
-  dependencies clear, even while earlier waves run.
+- Give each later wave its own heading and table.
+  For investigation use **Lane | Question** and state what needs approval.
+  Start work as soon as dependencies clear, even while earlier waves run.
 - **`## Wave N — Integration and proof`** — the lead owns combined verification.
   Use **Measure | Baseline | Desired outcome** when measurements exist.
-- **`## Orchestration rules`** — bullets for placement, isolation, integration,
-  tracker, approvals and safety. End with actual launches, blockers and tracker
-  changes. For planning only, recommend the first wave and say what hasn't started.
+- **`## Orchestration rules`** — bullets for placement, isolation, integration, tracker, approvals and safety.
+  End with actual launches, blockers and tracker changes.
+  For planning only, recommend the first wave and say what hasn't started.
 
-When execution is authorized, dispatch in the same turn. Keep lane numbers
-stable and report changes since kickoff in later updates.
+- When execution is authorized, dispatch in the same turn.
+- Keep lane numbers stable and report changes since kickoff in later updates.
 
 ## Dispatch
 
-1. Resolve [routing and resource limits](references/setup.md#workers) before
-   launch. For a backlog use [grooming and kickoff](references/setup.md#groom)
-   and the [board and ledger](references/formats.md). A short research swarm
-   can stay in this conversation. Create no tracker structure without approval.
-2. Give each worker a self-contained brief: intended outcome, relevant decisions,
-   exact target, owned slice, exclusions, authority, dependencies, environment,
-   checks and where to stop. Include applicable guidance the worker won't
-   inherit. Keep private context and review arrangements within approved routes.
-3. Give writers separate worktrees and outputs. One owner edits each shared
-   file. Isolate ports, caches, devices and data before serializing scarce
-   resources. Respect host limits. Only the authorized owner performs external
-   writes. Parallel candidates must not publish competing results.
-4. Launch all ready assignments in parallel within explicit and host limits.
-   Skip model and headcount questions when defaults apply. If the user
-   answers a routing question for an authorized task, dispatch in that turn.
-   Report who actually started, what each owns and any launch failures.
-5. As each worker returns, verify its route, changes and proof. Pass revisions
-   to dependents and launch newly ready work before waiting for other workers.
+### Prepare the assignments
+
+- Resolve [routing and resource limits](references/setup.md#workers).
+- For a backlog use [grooming and kickoff](references/setup.md#groom) and the [board and ledger](references/formats.md).
+- Keep short research in the conversation if that suffices.
+- Get approval before creating tracker structure.
+- Give each worker the intended outcome, prior decisions and exact target.
+- Define ownership, exclusions, authority, dependencies, environment, checks and where to stop.
+- Include guidance the worker won’t inherit.
+- Share private context and review arrangements only through approved routes.
+
+### Isolate the work
+
+- Give writers separate worktrees and outputs.
+- Assign one editor per shared file.
+- Isolate ports, caches, devices and data before serializing scarce resources.
+- Reserve external writes and publication for the authorized owner.
+
+### Launch and verify
+
+1. Use the configured model and worker count when defaults apply.
+2. Launch all ready assignments together within the user’s and host’s limits.
+3. If the user resolves a routing question for authorized work, dispatch in that turn.
+4. Report who started, what each worker owns and any launch failures.
+5. As each worker returns, verify its route, changes and evidence.
+6. Pass revisions to dependents and launch newly ready work before waiting for other workers.
 
 ## Steering
 
-After returns or compaction, recover agreed outcomes and corrections from
-the tracker or conversation. Before waiting, advance every ready lane.
-Name gaps, owners and blockers. Show the working result early: a screenshot,
-recording or reproducible example. For open choices recommend one option,
-ask what matters most and continue independent work.
+- After returns or compaction, recover agreed outcomes and corrections from the tracker or conversation.
+- Before waiting, advance every ready lane.
+- Name gaps, owners and blockers.
+- Show the working result early: a screenshot, recording or reproducible example.
+- For open choices recommend one option, ask what matters most and continue independent work.
 
-For takeover, hold, interruption, a changed plan or final cleanup follow
-[recovery and closeout](playbooks/recovery.md). Preserve work that someone
-else owns. A completed assignment confers no ongoing reporting authority.
+- For takeover, hold, interruption, a changed plan or final cleanup follow [recovery and closeout](playbooks/recovery.md).
+- Preserve work that someone else owns.
+- Reporting authority ends with the assignment.

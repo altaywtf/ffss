@@ -1,8 +1,14 @@
 # Upstreams
 
-Other people's work that shaped this skill. Read this file when adding or revisiting a source; design work doesn't need it.
+Consult this record when adding or revisiting a source that influenced the skill.
 
-Check the license first. Read a source in full, then write any lesson from scratch in the file that uses it. If the license forbids adaptation, link to the source and take nothing.
+## Before adapting material
+
+- Check the license first.
+- Read a source in full, then write any lesson from scratch in the file that uses it.
+- When adaptation is prohibited, provide only a link.
+
+## Sources
 
 | Source | Read | Use |
 | --- | --- | --- |

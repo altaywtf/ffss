@@ -5,60 +5,60 @@ description: "Everything about a pull request (PR, MR): open it, write or tighte
 
 # Slopcourier
 
-For a draft description, use [Open](playbooks/open.md) steps 3–6 and return
-the proposed text. For review alone, report findings. Neither starts a watch
-or authorizes edits. For commands only, stop before acting.
-For forge work find the host from the PR link, else from
-`git remote get-url origin`. GitHub, Enterprise included, uses `gh`. GitLab uses
-`glab`. On any other host, stop: report that host as unsupported, leave the
-branch as it is, and give no commands for another CLI or API. Then check auth
-with `gh auth status --hostname <host>` or `glab auth status --hostname <host>`.
+## Choose the procedure
 
-Start where the request starts, stop where it stops:
+| Request | What to do |
+| --- | --- |
+| Draft a description | Follow [Open](playbooks/open.md) steps 3–6 and return the draft. |
+| Review | Report findings and stop. |
+| Write commands | Return the commands unexecuted. |
+| Edit metadata | [Edit](#edit) the requested fields, verify and stop. |
+| Open, update or ship | [Open](playbooks/open.md) and [watch](playbooks/babysit.md) until `ready`. [Merge](#merge) when authorized. |
+| Watch or address feedback | Follow [Babysit](playbooks/babysit.md). Keep watch-only work read-only. |
+| Merge | Check [readiness](playbooks/babysit.md#ready), then [merge](#merge) and follow the resulting runs. |
+| Follow a merge, push or workflow dispatch | Start at [After merge](#after-merge). |
 
-| Request | Lanes |
-|---|---|
-| edit only the title, description or other metadata | [Edit](#edit), read back the change and stop. |
-| open a PR, update its code or ship it | [Open](playbooks/open.md), [Babysit](playbooks/babysit.md) until `ready`, [Merge](#merge) when authorized, [After merge](#after-merge) |
-| watch or address feedback | [Babysit](playbooks/babysit.md). Observation alone grants no change authority. |
-| merge an existing PR | Check [readiness](playbooks/babysit.md#ready), then [merge](#merge) and follow the resulting runs. |
-| a merged PR, direct push, or dispatched workflow | [After merge](#after-merge) |
+## Connect to the forge
+
+Use the host in the PR link, falling back to `git remote get-url origin`.
+
+- GitHub, including Enterprise: use `gh` and check `gh auth status --hostname <host>`.
+- GitLab: use `glab` and check `glab auth status --hostname <host>`.
+- Other hosts: report the unsupported host and stop with the branch untouched.
+- Keep commands specific to the supported host and CLI.
 
 ## Edit
 
-Read the current fields. Change only the ones requested. For a title alone
-use [Open](playbooks/open.md) step 3 and submit only the title. For a body
-edit use steps 4–7 with the resulting title. Preserve unrelated text, links
-and attribution. Verify the published fields. A metadata edit alone starts
-no branch work, watch or review.
-
-Visual aids follow
-[visual-evidence.md](references/visual-evidence.md), including when posting
-media in issue and review comments. Verify the published embeds after upload.
+- Read the current fields.
+- Change only the ones requested.
+- For a title alone use [Open](playbooks/open.md) step 3 and submit only the title.
+- For a body edit use steps 4–7 with the resulting title.
+- Preserve unrelated text, links and attribution.
+- For media, including issue and review comments, follow [visual evidence](references/visual-evidence.md).
+- Read back the published fields and embeds.
+- For a metadata-only request, stop here.
 
 ## Merge
 
-Recover merge authority from the request, project policy and applicable
-standing permissions. Respect narrower limits on build, fix or ship requests.
-Use existing authorization to queue or merge without asking again.
-An open, update or babysit request alone does not authorize merging.
+### Check authority
 
-Stop at `ready` without merge authority.
-When a fix requires another push, end the plan with verification on the
-resulting revision. All required checks must pass there. Recheck applicable
-approvals and the actual fix before merging that exact revision.
-Merge only when [ready](playbooks/babysit.md#ready) on the latest head,
-with authorization and the repo's merge method (e.g.
-`gh pr merge --match-head-commit <sha>`). For squash merges, check the
-proposed commit subject against the commit rules. Set it explicitly if the
-forge default breaks the format.
-A merge queue only queues the PR:
-wait until it shows merged, and investigate any drop. After a timeout or
-lost acknowledgement, inspect the PR and exact remote revision before retrying.
-Once merged, continue to [After merge](#after-merge).
+- Check the request, project policy and standing permissions.
+- Preserve narrower limits on build, fix and ship requests.
+- For open, update or watch requests alone, stop at `ready`.
+- Use existing merge or queue approval without asking again.
+
+### Verify the final revision
+
+1. After each push, verify the fix and recheck required checks and approvals on the new head.
+2. Confirm [readiness](playbooks/babysit.md#ready) on that exact revision.
+3. For a squash merge, set the subject explicitly if the default would break commit rules.
+4. Use the repository’s merge method and match the verified head, for example `gh pr merge --match-head-commit <sha>`.
+5. If queued, wait for the forge to confirm the merge and investigate any drop.
+6. After a timeout or lost acknowledgement, inspect the PR and remote revision before retrying.
+7. Once the merge is confirmed, follow [After merge](#after-merge).
 
 ## After merge
 
-Follow [the resulting runs](playbooks/follow-through.md) through the
-requested outcome. Check delivery at its destination when promised.
-Deployment, publication and rollback need their own authority.
+- Follow [the resulting runs](playbooks/follow-through.md) through the requested outcome.
+- Check delivery at its destination when promised.
+- Deployment, publication and rollback need their own authority.
