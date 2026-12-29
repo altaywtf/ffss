@@ -16,9 +16,6 @@ Lead status updates with what's ready to try and any decision only the user can 
 Split the work into independently verifiable assignments. Honor requested
 models and counts. Keep small tasks local unless asked to delegate.
 
-For a large project, show the [milestone and waves](references/formats.md#project-kickoff)
-at kickoff. When execution is authorized, launch ready work in the same turn.
-
 | Strategy | Brief | Finish |
 | --- | --- | --- |
 | Partition | Split independent work. Share definitions. | Verify coverage and name gaps. |
@@ -28,6 +25,30 @@ at kickoff. When execution is authorized, launch ready work in the same turn.
 
 For independent judgments on one question use the [council method](../slopcouncil/SKILL.md)
 only within review authority. No recursive delegation.
+
+## Project kickoff
+
+For a large project, use this structure in the kickoff message, including
+when reporting launches. Open in **bold** with who leads, who implements,
+verified worker models, effort and concurrency. Label proposals.
+
+- **`## Milestone: <outcome>`** — number the objectives and name what must
+  keep working.
+- **`## Wave 1 — <result>`** — use a Markdown table with **Lane | Assignment |
+  Acceptance criteria**. Number lanes **01**, **02** and onward across waves.
+  Link issues, give observable checks and explain shared ownership below.
+  Show a delivery lifecycle and failure paths in Mermaid when relevant.
+- Give each later wave its own heading and table. For investigation use
+  **Lane | Question** and state what needs approval. Start work as soon as
+  dependencies clear, even while earlier waves run.
+- **`## Wave N — Integration and proof`** — the lead owns combined verification.
+  Use **Measure | Baseline | Desired outcome** when measurements exist.
+- **`## Orchestration rules`** — bullets for placement, isolation, integration,
+  tracker, approvals and safety. End with actual launches, blockers and tracker
+  changes. For planning only, recommend the first wave and say what hasn't started.
+
+When execution is authorized, dispatch in the same turn. Keep lane numbers
+stable and report changes since kickoff in later updates.
 
 ## Dispatch
 

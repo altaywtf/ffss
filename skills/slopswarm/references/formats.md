@@ -1,38 +1,4 @@
-# Project kickoff, board, interview and ledger
-
-## Project kickoff
-
-Open in bold with who leads and which workers will implement or investigate.
-Give the verified model names, effort and expected concurrency. Label proposals.
-
-### Milestone: \<outcome\>
-
-Number the objectives. State what must keep working.
-
-### Wave 1 — \<first usable result\>
-
-| Lane | Assignment | Acceptance criteria |
-|---|---|---|
-| **01** | Link the issue and name the change. | Give an observable pass condition. |
-
-Number lanes continuously across waves. Name shared owners and dependencies
-below each table. When a delivery lifecycle matters, show it in Mermaid,
-including failure paths. Give later waves their own headings and tables.
-For investigations, use **Lane | Question** and state what requires approval.
-Start later work as soon as its dependencies clear.
-
-### Final wave — Integration and proof
-
-The lead owns combined verification. Where measurements exist, use
-**Measure | Baseline | Desired outcome**. Distinguish observations from targets.
-
-### Orchestration rules
-
-Summarize worker placement, isolation, integration order, tracker, approvals
-and safety constraints in bullets. Include relevant decisions in every brief.
-For planning only, recommend the first wave and state what hasn't started.
-For execution, follow the kickoff with actual starts, blocked lanes and tracker
-changes. Keep lane numbers stable in updates and report changes since kickoff.
+# Board, interview, and ledger
 
 ## Board
 
