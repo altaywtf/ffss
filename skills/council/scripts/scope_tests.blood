@@ -41,6 +41,7 @@ test "project routing respects Git boundaries, aliases and worktree overrides" {
         assert select(file, [scratch.clone(), base.clone()])?.is_none()
         assert select(tree, [repo.clone(), billing.clone()])? == .Some(repo.clone())
         std.sys.Fs.make_dir_all("$tree/new/sub")?
+        assert metadata("$repo/new/sub")?.is_none()
         assert select("$tree/new/sub", [repo.clone()])? == .Some(repo.clone())
         assert select(nested, [repo.clone(), billing.clone()])?.is_none()
         let sibling = "$repo-old"
