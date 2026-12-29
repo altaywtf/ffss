@@ -18,6 +18,8 @@ blood pkg fetch
 blood run -- github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <snapshot.json>
 ```
 
+- On Windows, Blood needs `gh.exe` on `PATH`.
+  If mise provides only a `gh.cmd` shim, use `mise exec -- blood run -- github …` to expose the executable.
 - For other trackers, see the [JSON contract](../scripts/board/README.md).
 - For a standalone static snapshot, use `render <board.json> <out.html>`.
 - For a text board, use one row per issue (lane, issue, status, change request, head, proof, unverified).
