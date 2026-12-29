@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
 
-const root = resolve(import.meta.dirname, "../..");
+const root = resolve(import.meta.dirname, "..");
 
 test("the plugin ships no symlinks", () => {
   const links = execFileSync("git", ["ls-files", "-s"], { cwd: root, encoding: "utf8" })

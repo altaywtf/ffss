@@ -1,10 +1,10 @@
 {
-  "name": "skill-evals",
+  "name": "ffss-tests",
   "private": true,
   "type": "module",
   "description": "Checks for the ffss plugin and its skills",
   "scripts": {
-    "lint": "plugincheck --root ../.. && node --test \"*.test.ts\" \"*.test.mjs\"",
+    "lint": "plugincheck --root .. && node --test \"*.test.ts\" \"*.test.mjs\"",
     "audit": "npm audit --audit-level=high"
   },
   "devDependencies": {

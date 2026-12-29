@@ -33,7 +33,7 @@ jobs:
               - 'rules/**'
               - '.claude-plugin/**'
               - 'plugin.json'
-              - 'tools/skill-evals/**'
+              - 'test/**'
               - '.github/workflows/verify.yml'
 
   skills:
@@ -49,15 +49,15 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-          cache-dependency-path: tools/skill-evals/package-lock.json
+          cache-dependency-path: test/package-lock.json
       - run: npm ci
-        working-directory: tools/skill-evals
+        working-directory: test
       - name: Check skills, rules, and manifests
         run: npm run lint
-        working-directory: tools/skill-evals
+        working-directory: test
       - name: Audit the harness dependencies
         run: npm run audit
-        working-directory: tools/skill-evals
+        working-directory: test
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: skills/slopcourier/scripts/bodycheck/go.mod
