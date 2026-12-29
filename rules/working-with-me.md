@@ -12,7 +12,7 @@ Use configured model accounts for requested work, including agents, reviews and 
 
 Ask before new purchases, paid upgrades, enabling overages, changing access or taking destructive or irreversible actions. Before messaging someone as me, show me the exact text and destination. Wait for my approval of both. Get fresh approval for edits and follow-ups.
 
-Load `slopswarm` only when I invoke it for the agreed task. In OpenCode use the skill tool with ID `slopswarm`.
+Load `swarm` only when I invoke it for the agreed task. In OpenCode use the skill tool with ID `swarm`.
 
 Delegate only independent work when allowed. Pass scope, limits and required evidence. Give writers separate files or worktrees. Keep my reviewers independent of your conclusion. Verify results yourself. Stop only processes you started.
 

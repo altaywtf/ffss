@@ -1,7 +1,0 @@
-interface:
-  display_name: "slopbrain"
-  short_description: "Challenge an idea, settle decisions or plan a project"
-  default_prompt: "Use $slopbrain to recover the goal, challenge assumptions and recommend a direction. Stop at the requested decision or plan."
-
-policy:
-  allow_implicit_invocation: false

@@ -1,7 +1,0 @@
-interface:
-  display_name: "slopdesign"
-  short_description: "Apply personal product and interface preferences"
-  default_prompt: "Use $slopdesign to evaluate the task, interaction and visual hierarchy."
-
-policy:
-  allow_implicit_invocation: false

@@ -14,18 +14,18 @@ test("the plugin ships no symlinks", () => {
 });
 
 test("grilling ships with Matt Pocock's MIT notice", () => {
-  const license = readFileSync(resolve(root, "skills/slopbrain/playbooks/grilling.LICENSE"), "utf8");
+  const license = readFileSync(resolve(root, "skills/think/playbooks/grilling.LICENSE"), "utf8");
   assert.match(license, /Copyright \(c\) 2026 Matt Pocock/);
   assert.match(license, /Permission is hereby granted/);
 });
 
-test("the installed plugin has both defaults and only courier loads implicitly", () => {
+test("the installed plugin has both defaults and only ship loads implicitly", () => {
   assert.deepEqual(readdirSync(resolve(root, "rules")).sort(), ["principles.md", "working-with-me.md"]);
   const skills = readdirSync(resolve(root, "skills")).sort();
-  assert.deepEqual(skills, ["slopaudit", "slopbrain", "slopbuild", "slopclean", "slopcouncil", "slopcourier", "slopdesign", "slopswarm", "slopverify", "slopwrite"]);
+  assert.deepEqual(skills, ["audit", "build", "clean", "council", "design", "ship", "swarm", "think", "verify", "write"]);
   for (const name of skills) {
     const base = resolve(root, "skills", name);
-    const manual = name !== "slopcourier";
+    const manual = name !== "ship";
     const header = readFileSync(resolve(base, "SKILL.md"), "utf8").split("---")[1];
     assert.equal(/^disable-model-invocation: true$/m.test(header), manual, name);
     const agent = readFileSync(resolve(base, "agents/openai.yaml"), "utf8");
