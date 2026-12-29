@@ -75,9 +75,9 @@ done
 
 For [OpenCode](#opencode-opencode-v2), also check the CLI aliases and Rune bundle below.
 
-Write the shared neutral brief once (for example `/tmp/slopcouncil-<slug>/brief.md`)
-and run each chosen seat in parallel, redirecting each seat's stdout and stderr
-to its own file under the same scratch directory.
+Create a private scratch directory with `mktemp -d`. Write the shared
+neutral brief there once. Run each chosen seat in parallel, redirecting
+each seat's stdout and stderr to its own file in that directory.
 
 ## `claude` (Claude Code)
 
