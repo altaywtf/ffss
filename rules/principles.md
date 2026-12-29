@@ -10,7 +10,10 @@ Name the concepts people use. Make impossible states hard to express. Validate e
 
 Keep the product recognizable. Preserve behavior outside the request. Follow the platform and the repository’s conventions.
 
-Turn recurring mistakes into checks near the code. Edit the source and regenerate outputs. Keep setup reproducible from a clean checkout. Comment only on constraints the code can’t show. Preserve directives, safety notes, API docs and required notices.
+Turn recurring mistakes into checks near the code.
+For tool errors, stale guidance or flaky checks, follow the [papercuts playbook](../playbooks/papercuts.md) when configured. Keep independent work moving.
+
+Edit the source and regenerate outputs. Keep setup reproducible from a clean checkout. Comment only on constraints the code can’t show. Preserve directives, safety notes, API docs and required notices.
 
 Exercise the user’s path. Trace shared changes through their consumers. Derive expected results independently. If event order matters, test different orders with a controlled clock or bounded waits. Show the check fails when the behavior breaks. Without that control, report an observation.
 

@@ -1,5 +1,5 @@
 .claude/worktrees/
 .agent-plugin-stuff/
-/skills/slopcourier/scripts/bodycheck/bodycheck
-/skills/slopswarm/scripts/board/board
+/skills/ship/scripts/bodycheck/bodycheck
+/skills/swarm/scripts/board/board
 .worktrees/

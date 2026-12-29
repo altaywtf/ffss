@@ -12,34 +12,52 @@
 
 ## Skills
 
-Only `slopcourier` loads automatically. Call the others by name.
+Only `ship` loads automatically. Call the others by name.
+The request determines where to stop. Asking for a review never authorizes a merge.
 
 | Skill | When to use it |
 | --- | --- |
-| [slopbrain](skills/slopbrain/SKILL.md) | Challenge an idea or plan a project. |
-| [slopbuild](skills/slopbuild/SKILL.md) | [Compare approaches](skills/slopbuild/playbooks/research.md), build a feature or fix a bug. |
-| [slopdesign](skills/slopdesign/SKILL.md) | Design or critique a screen, flow or diagram. |
-| [slopwrite](skills/slopwrite/SKILL.md) | Write or edit copy, docs and prompts. |
-| [slopclean](skills/slopclean/SKILL.md) | Simplify code, tests, configuration and agent instructions. |
-| [slopaudit](skills/slopaudit/SKILL.md) | Review work or investigate recurring failures. |
-| [slopverify](skills/slopverify/SKILL.md) | Check that a change works end to end. |
-| [slopswarm](skills/slopswarm/SKILL.md) | Split research or implementation across agents. |
-| [slopcouncil](skills/slopcouncil/SKILL.md) | Get independent takes on the same question or change. |
-| [slopcourier](skills/slopcourier/SKILL.md) | Handle pull requests, reviews, merges and CI. |
+| [think](skills/think/SKILL.md) | Challenge an idea or plan a project. |
+| [build](skills/build/SKILL.md) | [Compare approaches](skills/build/playbooks/research.md), build a feature or fix a bug. |
+| [design](skills/design/SKILL.md) | Design or critique a screen, flow or diagram. |
+| [write](skills/write/SKILL.md) | Write or edit copy, docs and prompts. |
+| [clean](skills/clean/SKILL.md) | Simplify code, tests, configuration and agent instructions. |
+| [audit](skills/audit/SKILL.md) | Review work or investigate recurring failures. |
+| [verify](skills/verify/SKILL.md) | Check that a change works end to end. |
+| [swarm](skills/swarm/SKILL.md) | Split research or implementation across agents. |
+| [council](skills/council/SKILL.md) | Get independent takes on the same question or change. |
+| [ship](skills/ship/SKILL.md) | Handle pull requests, reviews, merges and CI. |
+
+## Upgrading
+
+Drop `slop` from each skill name, with two exceptions: `slopbrain` becomes
+`think` and `slopcourier` becomes `ship`. Update saved prompts and permissions.
+Existing worker and council settings still work. See [project routing](skills/council/references/scopes.md).
+
+Use `@ship` in OpenCode, `/ffss:ship` in Claude Code and `$ffss:ship` in Codex.
+Claude Code has its own `/ship`, `/design` and `/verify`.
+In clients that select by name alone, check the source before using `swarm`
+or `council` alongside other skill packs with those names.
+
+## Papercuts
+
+When a tool, guide or flaky check gets in the way, follow the
+[papercuts playbook](playbooks/papercuts.md). Reporting is opt-in.
+Keep each project's tracker private. Continue unrelated work.
 
 ## Using multiple agents
 
-Use `@slopswarm` in OpenCode, `/ffss:slopswarm` in Claude Code or
-`$ffss:slopswarm` in Codex. You can name the models in your request:
+Use `@swarm` in OpenCode, `/ffss:swarm` in Claude Code or
+`$ffss:swarm` in Codex. You can name the models in your request:
 
 ```text
-@slopswarm use Opus and DeepSeek workers to fix the open regressions
+@swarm use Opus and DeepSeek workers to fix the open regressions
 ```
 
 One lead session coordinates the project and tests the combined result.
-Set [slopswarm workers](skills/slopswarm/references/setup.md#workers) and
-[slopcouncil reviewers](skills/slopcouncil/references/harnesses.md#config)
-[per project](skills/slopcouncil/references/scopes.md). Ask either skill
+Set [swarm workers](skills/swarm/references/setup.md#workers) and
+[council reviewers](skills/council/references/harnesses.md#config)
+[per project](skills/council/references/scopes.md). Ask either skill
 to `show routing` to preview the selection.
 
 ## Install
@@ -95,5 +113,5 @@ grok plugin install altaywtf/ffss --trust
 
 MIT; see [LICENSE](LICENSE).
 
-[Grilling interview](skills/slopbrain/playbooks/grilling.md) © Matt Pocock
-([MIT](skills/slopbrain/playbooks/grilling.LICENSE)).
+[Grilling interview](skills/think/playbooks/grilling.md) © Matt Pocock
+([MIT](skills/think/playbooks/grilling.LICENSE)).
