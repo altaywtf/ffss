@@ -5,70 +5,49 @@
 <h1 align="center">ffss</h1>
 
 <p align="center">
-  The flipflopslopstack. My rules and skills for coding agents.
+  The flipflopslopstack. Ten skills and optional rules for coding agents.
   <br />
   <a href="rules/"><b>Rules</b></a> · <a href="#skills">Skills</a> · <a href="#install">Install</a>
 </p>
 
 ## Skills
 
-Agents pick up `slopcourier` for pull requests. Call the others by name.
-For `slopswarm`, use `@slopswarm` in OpenCode, `/ffss:slopswarm` in
-Claude Code or `$ffss:slopswarm` in Codex with the plugin installed.
-With the shared rules loaded, OpenCode also understands “SWARM IT!”
-for the agreed task.
+Only `slopcourier` loads automatically. Call the others by name.
 
 | Skill | When to use it |
 | --- | --- |
-| [slopbrain](skills/slopbrain/SKILL.md) | Challenge an idea, settle trade-offs or plan a project. |
-| [slopbuild](skills/slopbuild/SKILL.md) | Design APIs, choose a stack or set up tests and benchmarks. |
+| [slopbrain](skills/slopbrain/SKILL.md) | Challenge an idea or plan a project. |
+| [slopbuild](skills/slopbuild/SKILL.md) | Choose an approach, build a feature or fix a bug. |
 | [slopdesign](skills/slopdesign/SKILL.md) | Design or critique a screen, flow or diagram. |
-| [slopwrite](skills/slopwrite/SKILL.md) | Draft or edit messages, copy, explanations, docs and agent instructions. |
-| [slopclean](skills/slopclean/SKILL.md) | Simplify code, configuration, dependencies and tests while preserving behavior. |
-| [slopaudit](skills/slopaudit/SKILL.md) | Review an artifact or find repeated mistakes in agent sessions, repositories and CI. |
-| [slopverify](skills/slopverify/SKILL.md) | Verify a journey, delivery, performance claim or recovery path. |
-| [slopswarm](skills/slopswarm/SKILL.md) | Partition work, compare attempts or coordinate and recover delegated work. |
-| [slopcouncil](skills/slopcouncil/SKILL.md) | Get independent opinions from several models and check their claims. |
-| [slopcourier](skills/slopcourier/SKILL.md) | Open a PR, handle feedback and follow it through CI. |
+| [slopwrite](skills/slopwrite/SKILL.md) | Write or edit copy, docs and prompts. |
+| [slopclean](skills/slopclean/SKILL.md) | Simplify code, tests and config without changing behavior. |
+| [slopaudit](skills/slopaudit/SKILL.md) | Review work or investigate recurring failures. |
+| [slopverify](skills/slopverify/SKILL.md) | Check that a change works end to end. |
+| [slopswarm](skills/slopswarm/SKILL.md) | Coordinate work across agents. |
+| [slopcouncil](skills/slopcouncil/SKILL.md) | Compare independent reviews from several models. |
+| [slopcourier](skills/slopcourier/SKILL.md) | Handle pull requests, reviews, merges and CI. |
 
 ## Project routing
 
-Keep one lead session for the project. For example:
+I keep one lead session per project. Each worker delivers a change I can
+try. The lead tests the whole workflow and flags decisions for me.
 
-> Use slopswarm for the approved export epic. Show me a file I can open
-> in a spreadsheet before you work through the remaining formats.
+Use `@slopswarm` in OpenCode, `/ffss:slopswarm` in Claude Code or
+`$ffss:slopswarm` in Codex. OpenCode also accepts `SWARM IT!` with the
+[shared rules](rules/) loaded.
 
-Come back to that session and ask **“What needs me?”** The lead shows
-what you can try and recommends a choice if one is open. Give your pick
-there. The lead checks the combined result and keeps the evidence in
-the existing tracker when authorized.
-
-If you used `slopflow`, use `slopbrain` for planning and `slopswarm` for
-execution. Existing worker settings stay in `slopflow.yaml`.
-Ask `slopcouncil` or `slopswarm` to “show routing” for a directory before dispatch.
-Keep [council rosters](skills/slopcouncil/references/harnesses.md#config)
-and [swarm workers](skills/slopswarm/references/setup.md#workers) in separate
-user files. Both use the same [directory lookup](skills/slopcouncil/references/scopes.md).
+Set [swarm workers](skills/slopswarm/references/setup.md#workers) and
+[council reviewers](skills/slopcouncil/references/harnesses.md#config)
+[by project](skills/slopcouncil/references/scopes.md). Ask either skill to
+`show routing` to preview the selection.
 
 ## Install
 
-This includes my former `taste` skills. For a fresh install, choose your client.
-
-**Upgrading:** check `claude plugin marketplace list` or `codex plugin marketplace list`
-and the client’s plugin list. Run only matching lines below. Remove a marketplace
-only if it belongs to the old plugin and nothing else uses it. Removal can erase
-plugin data. For older `ffss@ffss` installs use `ffss` as the old marketplace ID.
-
-```sh
-claude plugin uninstall taste@altaywtf
-claude plugin uninstall ffss@uinaf
-claude plugin marketplace remove altaywtf
-claude plugin marketplace remove uinaf
-codex plugin remove taste@altaywtf
-codex plugin remove ffss@uinaf
-codex plugin marketplace remove altaywtf
-codex plugin marketplace remove uinaf
-```
+**OpenCode** · Clone this repo. In `~/.config/opencode/opencode.jsonc`,
+append `/absolute/path/to/ffss/skills` to `skills` and optionally
+`/absolute/path/to/ffss/rules/*.md` to `instructions`. Run `opencode reload`.
+With [my dotfiles](https://github.com/altaywtf/dotfiles/blob/main/docs/agents.md),
+run `mise run agents:sync` from the dotfiles checkout instead.
 
 **Claude Code**
 
@@ -84,22 +63,11 @@ codex plugin marketplace add altaywtf/ffss
 codex plugin add ffss@altaywtf-ffss
 ```
 
-**OpenCode**
+**Grok CLI** · `grok plugin install altaywtf/ffss --trust`
 
-With [dotfiles](https://github.com/altaywtf/dotfiles/blob/main/docs/agents.md),
-run `mise run agents:sync` from the checkout. Otherwise clone this repo and
-append its absolute `skills` directory to `skills` and its `rules/*.md` glob
-to `instructions` in `~/.config/opencode/opencode.jsonc`. Preserve existing
-entries. Run `opencode reload` and check for `slopbrain` in the skill picker.
-
-**Grok CLI**
-
-```sh
-grok plugin install altaywtf/ffss --trust
-```
-
-For my defaults, include the [rules](rules/) in your client’s instructions
-if your setup doesn’t already load them.
+**Upgrading?** `taste` is included. `slopbrain` and `slopswarm` replace
+`slopflow`. Keep `slopflow.yaml`. Check installed plugins before removing
+an old marketplace. Removal can erase data. Keep any marketplace still in use.
 
 ## License
 

@@ -6,7 +6,7 @@ test("the settings switch slides by default and moves immediately with reduced m
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage();
-  const specimen = new URL("../../skills/slopdesign/assets/specimen.html", import.meta.url);
+  const specimen = new URL("../skills/slopdesign/assets/specimen.html", import.meta.url);
   for (const reducedMotion of ["no-preference", "reduce"]) {
     await page.emulateMedia({ reducedMotion });
     await page.goto(specimen.href);
