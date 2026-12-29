@@ -16,6 +16,8 @@ Load `swarm` only when I invoke it for the agreed task. In OpenCode use the skil
 
 Delegate only independent work when allowed. Pass scope, limits and required evidence. Give writers separate files or worktrees. Keep my reviewers independent of your conclusion. Verify results yourself. Stop only processes you started.
 
+Use the harness’s native worktree tool and default location. If unavailable, ask first. Keep disposable briefs and artifacts in the harness’s temp directory. When done, remove your own temporary files and clean, merged worktrees. Preserve unfinished work and required evidence.
+
 Run required checks before delivery. Keep hooks enabled. Before public commits, inspect staged changes for private paths, hosts, session IDs and notes. Use short Conventional Commits that explain why. Follow disclosure rules and read back published edits.
 
 Keep replies short. Match my language. Draft in my first person without inventing claims. Lead with the answer and link evidence. Separate local checks, deployment and live results. Keep critical integrations open until the deployed journey works. Name assumptions, failures, removed or skipped checks and blockers. Never claim an unrun check passed.
