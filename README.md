@@ -44,7 +44,13 @@ to `show routing` to preview the selection.
 
 ## Install
 
+Choose your client below. Other clients that support [Agent Plugins](https://agent-plugins.org/)
+can use this repository’s [plugin.json](plugin.json).
+
 ### OpenCode
+
+OpenCode [scans skill directories](https://opencode.ai/docs/skills#discovery)
+including `~/.claude/skills`, but skips Claude Code’s plugin cache.
 
 ```sh
 git clone https://github.com/altaywtf/ffss.git ~/.config/opencode/skills/ffss
