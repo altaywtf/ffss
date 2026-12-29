@@ -38,7 +38,8 @@
   - Cut unsupported conclusions such as “ensuring reliability” and false ranges such as “from startups to enterprises”.
   - Remove headings that repeat their sentence.
   - State the point directly and omit unsolicited comparisons or exclusions.
-  - Instructions for agents or people keep each stop, limit and named wrong choice.
+  - Keep limits that change what the reader can do and negative results that change what they know.
+  - For rules and skills, [check each instruction](agent-files.md#make-each-instruction-easy-to-review).
 
 ## Keep the reasoning clear
 
