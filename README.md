@@ -14,8 +14,9 @@
 
 Agents pick up `slopcourier` for pull requests. Call the others by name.
 For `slopswarm`, use `@slopswarm` in OpenCode, `/ffss:slopswarm` in
-Claude Code or `$slopswarm` in Codex. With the shared rules loaded,
-OpenCode also understands “SWARM IT!” for the agreed task.
+Claude Code or `$ffss:slopswarm` in Codex with the plugin installed.
+With the shared rules loaded, OpenCode also understands “SWARM IT!”
+for the agreed task.
 
 | Skill | When to use it |
 | --- | --- |
