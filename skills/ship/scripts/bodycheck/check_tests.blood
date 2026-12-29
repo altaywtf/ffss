@@ -1,0 +1,115 @@
+namespace bodycheck
+
+priv const TEMPLATE: str = "## Change\n<!-- One sentence, then one visual aid. -->\n## Validation\n- [ ] Checks"
+priv const FOOTER: str = "Written by an agent (Claude Code, Opus 5.5)"
+priv const GOOD: str = r###"## Change
+
+Search retries after a cancelled retry instead of showing a stale failure.
+
+| Case | Before | After |
+| --- | --- | --- |
+| Retry cancelled, tab reappears | failure banner, nothing in flight | searches again |
+
+- Risk: one extra request when the tab returns during a retry.
+
+Closes #31
+
+## Validation
+
+- [x] Unit and journey suites; the regression fails on the old code
+- Unverified: a real network loss.
+
+---
+Written by an agent (Claude Code, Opus 5.5)
+"###
+
+priv fn repeated(s: str, count: u64) -> str {
+    let out = ""
+    for _ in 0..count { out.push(s) }
+    out
+}
+
+priv fn issues(body: str) -> str fails { regex.Refused } {
+    std.text.join(check(body, TEMPLATE, "", Options { visual: true })?, "\n")
+}
+
+test "short body preserves closing reference, attribution and visual aid" {
+    assert check(GOOD, TEMPLATE, "Fixes #31", Options { footer: FOOTER })?.is_empty()
+    let plain = "## Change\nSearch retries.\n## Validation\n- [x] Tests"
+    assert issues(plain)?.contains("no visual aid")
+    for aid in ["```mermaid\nflowchart LR\n  A --> B\n```", "<img src=\"https://github.com/user-attachments/assets/abc\" width=\"300\">",
+                "https://github.com/user-attachments/assets/0f3c2a", "~~~go\nfunc New() {}\n~~~"] {
+        assert issues("$plain\n$aid")?.is_empty()
+    }
+}
+
+test "prose excludes code, tables and details; total counts tables" {
+    let text = repeated("word ", 70)
+    let rows = repeated("| ${repeated("cell ", 10)}|\n", 3)
+    let code = repeated("- removed line of code\n", 40)
+    let body = "## Change\n$text\n| a |\n| --- |\n$rows\n```diff\n$code```\n<details><summary>More</summary>\n${repeated("hidden ", 200)}\n</details>\n## Validation\n- [x] Checks"
+    assert issues(body)?.is_empty()
+    assert issues(body.replace(text, "$text one two three four five six"))?.contains("words outside tables and code")
+    assert issues(body.replace(rows, repeated("| ${repeated("cell ", 20)}|\n", 8)))?.contains("words including tables")
+}
+
+test "only top level bullets outside validation count" {
+    let body = "## Change\nOutcome.\n| a |\n| --- |\n| b |\n- one\n- two\n- three\n- four\n- five\n```diff\n- old\n- older\n```\n## Validation\n- [x] a\n- b\n- c\n- d"
+    assert issues(body)?.is_empty()
+    assert issues(body.replace("- five", "- five\n- six"))?.contains("6 bullets")
+}
+
+test "flag test counts in prose and full revisions outside links or code" {
+    assert issues(GOOD.replace("| searches again |", "| 500 of 500 passed |"))?.is_empty()
+    assert issues(GOOD.replace("Unit and journey suites", "106 passed"))?.contains("test count \"106 passed\"")
+    let sha = "5df79196060f2c3b9a8e7d6c5b4a39281706f5e4"
+    assert issues("$GOOD\n[fix](https://github.com/o/r/commit/$sha), https://github.com/o/r/commit/$sha\n```\n$sha\n```")?.is_empty()
+    assert issues("$GOOD\nFixed in $sha.")?.contains("full commit SHA 5df79196060f")
+}
+
+test "flag unfinished templates and missing headings" {
+    let list = issues(GOOD.replace("- [x] Unit", "<!-- Link proof. -->\n- [ ] Unit"))?
+    assert list.contains("unchecked task item") && list.contains("template comment")
+    assert issues(GOOD.replace("## Validation", "## Testing"))?.contains("missing template heading \"## Validation\"")
+}
+
+test "optional sections include their children only" {
+    let template = "## Problem\n<!-- as requested; screenshots are optional -->\n## Solution\n### Risks\n## Proof\n<!-- only what CI cannot show.\nDelete this section when CI covers everything. -->\n### Media\n## Notes (optional)"
+    let body = "## Problem\nStale failure.\n## Solution\n### Risks\n| a |\n| --- |"
+    assert check(body, template, "", Options {})?.is_empty()
+    for heading in ["### Risks", "## Problem"] {
+        assert check(body.replace(heading, ""), template, "", Options {})? == ["missing template heading \"$heading\""]
+    }
+}
+
+test "dropped closing references retain the original wording" {
+    let before = "Closes #31\nFixes acme/app#5\nResolves: https://gitlab.com/g/p/-/issues/9\nRefs #2"
+    assert check(GOOD, TEMPLATE, before, Options {})? == ["drops \"Fixes acme/app#5\" from the previous body",
+        "drops \"Resolves: https://gitlab.com/g/p/-/issues/9\" from the previous body"]
+}
+
+test "footer must be last and does not count" {
+    let o = Options { footer: FOOTER }
+    assert check("$GOOD\nP.S.\n", TEMPLATE, "", o)?[0].contains("does not end with")
+    assert check("## Change\n${repeated("word ", 75)}\n| a |\n| --- |\n## Validation\n---\n$FOOTER\n", TEMPLATE, "", o)?.is_empty()
+}
+
+test "default template comes from the repository root" {
+    provide { std.sys.Host } {
+        let temp = std.r#test.TempDir.new()?
+        defer temp.close()?
+        for dir in [".git", ".github", "a/b"] { std.sys.Fs.make_dir_all(temp.join(dir)?)? }
+        assert template_at(temp.join("a/b")?)?.is_empty()
+        std.sys.write_text(temp.join(".github/pull_request_template.md")?, TEMPLATE)?
+        assert template_at(temp.join("a/b")?)? == TEMPLATE
+    }
+}
+
+test "stdin and title limits" {
+    let title = "fix: harden MIME normalization, bulk unwatched writes, history formatting, and subtitles"
+    assert check(GOOD, "", "", Options { title: title.clone() })?[0].contains("title is 88 characters (limit 72)")
+    assert check(GOOD, "", "", Options { title: title[..72].clone() })?.is_empty()
+    assert check(" \n", "", "", Options {})?[0].contains("empty body")
+    assert check("Correct the install command.", "", "", Options {})?.is_empty()
+    assert parse(["-require-visual", "-"]) is .Some(o) && o.visual && o.file == "-"
+}

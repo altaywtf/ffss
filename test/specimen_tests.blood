@@ -1,0 +1,51 @@
+namespace catalog
+
+// Sample the pseudo-element on Chrome's own timeline before it paints.
+priv const PROBE: str = r#"<script>
+const button = document.querySelector('button[aria-label="Weekly summary"]');
+function position() {
+  const t = getComputedStyle(button, '::after').transform;
+  return t === 'none' ? 0 : new DOMMatrix(t).m41;
+}
+const start = position();
+button.click();
+const first = position();
+const animations = button.getAnimations({subtree: true});
+for (const a of animations) {
+  a.pause();
+  a.currentTime = a.effect.getComputedTiming().endTime / 2;
+}
+const middle = position();
+for (const a of animations) a.finish();
+document.body.textContent = JSON.stringify({start, first, middle, end:position(),
+  pressed:button.getAttribute('aria-pressed') === 'true',
+  reduced:matchMedia('(prefers-reduced-motion: reduce)').matches});
+</script>"#
+
+@derive(std.Json, Copy)
+priv struct Positions { start: f64, first: f64, middle: f64, end: f64, pressed: bool, reduced: bool }
+
+test "weekly summary slides normally and moves immediately with reduced motion" {
+    provide { std.sys.Host } {
+        let chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        let page = std.sys.Fs.read_text("../skills/design/assets/specimen.html")?
+        for reduced in [false, true] {
+            let temp = std.r#test.TempDir.new()?
+            defer temp.close()?
+            let file = temp.join("specimen.html")?
+            std.sys.write_text(file, page.replace("</body>", "$PROBE</body>"))?
+            let cmd = std.sys.command(if std.sys.Fs.exists(chrome)? { chrome } else { "google-chrome" })
+            cmd.args = ["--headless", "--no-first-run", "--disable-background-networking", "--host-resolver-rules=MAP * ~NOTFOUND",
+                        "--dump-dom", "--user-data-dir=${temp.path()}/profile"]
+            if reduced { cmd.args.push("--force-prefers-reduced-motion") }
+            cmd.args.push("file://$file")
+            cmd.timeout_ns = 30_000_000_000
+            let html = std.sys.Process.run(cmd)?.stdout
+            let data = html.split("<body")[1].split(">")[1].split("<")[0]
+            let p = std.json.decode<Positions>(data.trim())?
+            assert p.reduced == reduced && p.pressed && p.end > p.start
+            if reduced { assert p.first == p.end && p.middle == p.end }
+            else { assert p.first == p.start && p.start < p.middle && p.middle < p.end }
+        }
+    }
+}

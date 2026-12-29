@@ -1,0 +1,132 @@
+namespace board
+
+priv fn shared_lead(titles: Vec<str>) -> str {
+    if titles.len() < 2 { return "" }
+    let first = titles[0]
+    let end = first.len()
+    for title in titles {
+        let n = 0u64
+        while n < end && n < title.len() && first.byte(n) == title.byte(n) { n += 1 }
+        end = first.floor_char_boundary(n)
+    }
+    let prefix = first[..end].clone()
+    let cut = 0u64
+    for sep in [":", "/", "·", "—", "-"] {
+        if (try prefix.rfind(sep)) is .Ok(at) { cut = std.num.max(cut, at + sep.len()) }
+    }
+    for title in titles { if title[cut..].trim().is_empty() { return "" } }
+    first[..cut].clone()
+}
+
+priv fn labels(members: Vec<Node>) -> Map<str, str> {
+    let counts: Map<str, u64> = Map.new()
+    for n in members { counts.insert(n.title.clone(), (counts.get(n.title) ?? 0) + 1) }
+    let prefix = shared_lead([n.title.clone() for n in members if counts.lookup(n.title) == .Some(1)])
+    let result: Map<str, str> = Map.new()
+    for n in members {
+        let title = if counts.lookup(n.title) != .Some(1) && !n.repo.is_empty() { short(n.repo) }
+            else if !prefix.is_empty() && n.title.starts_with(prefix) { n.title[prefix.len()..].trim() }
+            else { n.title.clone() }
+        result.insert(n.id.clone(), title)
+    }
+    result
+}
+
+priv fn card(b: Board, n: Node, title: str, style: str) -> str {
+    let dot = match n.state {
+        "running" | "review" => "live", "needs-you" => "warn", "blocked" => "error", "done" => "ok", _ => "",
+    }
+    let meta = if title == short(n.repo) { n.ref.clone() } else { label(n) }
+    let word = n.state.replace("-", " ")
+    if !n.merged.is_empty() { meta.push(" · merged ${std.text.join(n.merged, ", ")}") }
+    if n.delivery is .Some(d) {
+        word = d.stage.clone()
+        if !d.evidence.is_empty() { meta.push(" · ${d.evidence}") }
+    }
+    for edge in b.edges {
+        if edge.to != n.id { continue }
+        for other in b.nodes {
+            if other.id != edge.from || other.epic == n.epic { continue }
+            let relation = if edge.kind == "blocked-by" { "after" } else { "on" }
+            meta.push(" · $relation ${label(other)}")
+        }
+    }
+    let a = "\n<a class=\"card ${n.kind} ${n.state}\" href=\"${escape(n.url)}\" title=\"${escape(n.title)}\"$style>"
+    a.push("<span class=\"st\"><span class=\"u-dot u-dot--$dot\"></span>$word</span>")
+    a.push("<span class=\"t\">${escape(title)}</span><span class=\"m\">${escape(meta)}</span></a>")
+    a
+}
+
+@derive(Copy)
+priv struct Point { x: u64, y: u64 }
+
+priv fn arrows(edges: Vec<Edge>, pos: Map<str, Point>, idx: u64, w: u64, h: u64) -> str {
+    let svg = "<svg class=\"edges\" width=\"$w\" height=\"$h\" aria-hidden=\"true\"><defs>"
+    for k in ["blocked-by", "stacked"] {
+        svg.push("<marker id=\"$k-$idx\" viewBox=\"0 0 6 6\" refX=\"6\" refY=\"3\" markerWidth=\"6\" markerHeight=\"6\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 z\" class=\"head $k\"/></marker>")
+    }
+    svg.push("</defs>")
+    for e in edges {
+        let .Some(p) = pos.lookup(e.from) else { continue }
+        let .Some(q) = pos.lookup(e.to) else { continue }
+        let x = p.x + 200
+        let y = p.y + 40
+        let end = q.y + 40
+        let mid = (x + q.x) / 2
+        svg.push("<path class=\"e ${e.kind}\" d=\"M$x,$y C$mid,$y $mid,$end ${q.x - 1},$end\" marker-end=\"url(#${e.kind}-$idx)\"/>")
+    }
+    svg.push("</svg>")
+    svg
+}
+
+priv fn layout(b: Board, members: Vec<Node>, idx: u64) -> str fails { Invalid } {
+    let ids = [n.id.clone() for n in members]
+    let edges = [e.clone() for e in links(b) if ids.contains(e.from) && ids.contains(e.to)]
+    let linked: Set<str> = Set.new()
+    for e in edges { let _ = linked.insert(e.from.clone()); let _ = linked.insert(e.to.clone()) }
+    let names = labels(members)
+    let depths: Map<str, u64> = Map.new()
+    let path: Vec<str> = []
+    let cols = 0u64
+    let loose = ""
+    let graph: Vec<Node> = []
+    for n in members {
+        if linked.contains(n.id) {
+            graph.push(n.clone())
+            cols = std.num.max(cols, depth(n.id, edges, mut depths, mut path)? + 1)
+        } else { loose.push(card(b, n, names.get(n.id) ?? n.title.clone(), "")) }
+    }
+    let pos: Map<str, Point> = Map.new()
+    let cards = ""
+    let rows = 0u64
+    for col in 0..cols {
+        let order: Vec<(u64, f64)> = []
+        for i in 0..graph.len() {
+            let n = graph[i]
+            if depths.lookup(n.id) != .Some(col) { continue }
+            let sum = 0u64
+            let parents = 0u64
+            for e in edges {
+                if e.to == n.id && pos.lookup(e.from) is .Some(p) { sum += p.y; parents += 1 }
+            }
+            order.push((i, if parents == 0 { i.to_f64() } else { sum.to_f64() / parents.to_f64() }))
+        }
+        order.sort_by { a, z => if a.1 < z.1 { .Less } else if a.1 > z.1 { .Greater } else { a.0.cmp(z.0) } }
+        rows = std.num.max(rows, order.len())
+        for r in 0..order.len() {
+            let n = graph[order[r].0]
+            let x = col * 256
+            let y = r * 96
+            pos.insert(n.id.clone(), Point { x, y })
+            cards.push(card(b, n, names.get(n.id) ?? n.title.clone(), " style=\"left:${x}px;top:${y}px\""))
+        }
+    }
+    let out = ""
+    if cols > 0 {
+        let w = cols * 256 - 56
+        let h = rows * 96 - 16
+        out.push("\n<div class=\"canvas\" style=\"width:${w}px;height:${h}px\">${arrows(b.edges, pos, idx, w, h)}$cards\n</div>")
+    }
+    if !loose.is_empty() { out.push("\n<div class=\"loose\">$loose\n</div>") }
+    out
+}

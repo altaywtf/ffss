@@ -1,0 +1,78 @@
+namespace board
+
+priv const USAGE: str = r"usage:
+  board github [-cap N] [-stall 2h] <owner/repo> <root issue> <out.html | out.json>
+  board render <board.json | -> <out.html>
+  board decide <board.json | -> <out.html>"
+
+priv fn snapshot(args: Vec<str>) -> Board needs { GitHub } fails { Invalid, regex.Refused } {
+    let i = 1u64
+    let cap = 0i64
+    let stall = ""
+    while i < args.len() && args[i].starts_with("-") {
+        let flag = args[i].split("=")
+        i += 1
+        if flag[0] == "--" { break }
+        let value = if flag.len() == 2 { flag[1].clone() } else {
+            let v = args.get(i) ?? fail Invalid { reason: USAGE }
+            i += 1
+            v
+        }
+        match flag[0] {
+            "-cap" | "--cap" => cap = std.num.parse_i64(value) ?? fail Invalid { reason: USAGE },
+            "-stall" | "--stall" => {
+                if value.is_empty() || duration(value).is_none() { fail Invalid { reason: USAGE } }
+                stall = value.clone()
+            },
+            _ => fail Invalid { reason: USAGE },
+        }
+    }
+    if i + 3 != args.len() || cap < 0 { fail Invalid { reason: USAGE } }
+    let b = github(args[i], args[i + 1])?
+    b.cap = cap
+    if duration(stall) != duration("") { b.stall = move stall }
+    b
+}
+
+priv fn run(args: Vec<str>, now: i64) -> str needs { GitHub, std.sys.Fs, std.sys.Stdio }
+    fails { Invalid, std.sys.IoError, std.Malformed, regex.Refused } {
+    let cmd = args.get(0) ?? fail Invalid { reason: USAGE }
+    let b = if cmd == "github" { snapshot(args)? }
+        else if (cmd == "render" || cmd == "decide") && args.len() == 3 {
+            let data = if args[1] == "-" { std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()? }
+                else { std.sys.Fs.read_text(args[1])? }
+            parse(data)?
+        } else { fail Invalid { reason: USAGE } }
+    let out = args[args.len() - 1]
+    let page = if cmd == "decide" { decisions(b, now)? }
+        else if out.ends_with(".json") { std.json.encode_pretty(b) }
+        else { render(b, now)? }
+    std.sys.write_text(out, page)?
+    if cmd == "decide" { return "decisions: $out\n" }
+    let report = "${status(b, now).flow}\n"
+    for state in states() {
+        for n in b.nodes {
+            if n.state != state { continue }
+            let lane = state.clone()
+            while lane.len() < 9 { lane.push(" ") }
+            let kind = if n.kind == "pr" { "pr  " } else { n.kind.clone() }
+            report.push("$lane $kind ${n.repo} ${n.ref}  ${n.title}\n")
+        }
+    }
+    report.push("board: $out\n")
+    report
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, Cli } {
+        try {
+            std.sys.Stdio.write_out(run(std.os.args(), std.time.wall_ns())?)?
+            0
+        } catch {
+            Invalid { reason } => { std.sys.Stdio.eprintln(reason); 2 },
+            std.sys.IoError { path, kind, .. } => { std.sys.Stdio.eprintln("$path: ${std.text.show(kind)}"); 2 },
+            std.Malformed { .. } => { std.sys.Stdio.eprintln("invalid UTF-8"); 2 },
+            regex.Refused { .. } => { std.sys.Stdio.eprintln("invalid ledger or question pattern"); 2 },
+        }
+    }
+}

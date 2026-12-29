@@ -1,0 +1,102 @@
+namespace catalog
+
+priv fn links(text: str, dir: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    assert !text.trim().is_empty()
+    let fenced = false
+    for line in text.lines() {
+        if line.trim().starts_with("```") { fenced = !fenced; continue }
+        if fenced { continue }
+        let spans = line.split("`")
+        for i in 0..spans.len() {
+            if i % 2 == 1 { continue }
+            let parts = spans[i].split("](")
+            for j in 1..parts.len() {
+                let target = parts[j].split(")")[0].trim().split("#")[0].split(" \"")[0]
+                if target.is_empty() || target.contains(":") { continue }
+                let file = target.replace("<", "").replace(">", "")
+                if !std.sys.Fs.exists("$dir/$file")? { fail std.sys.io(.NotFound, "$dir/$file") }
+            }
+        }
+    }
+}
+
+@derive(std.Json)
+priv struct Manifest {
+    name: str, description: str,
+    skills: Option<std.json.Value>, agents: Option<std.json.Value>, commands: Option<std.json.Value>,
+}
+
+test "plugin manifests agree and any declared directories exist" {
+    provide { std.sys.Host } {
+        let description = ""
+        for file in ["../plugin.json", "../.claude-plugin/plugin.json"] {
+            let plugin = std.json.decode<Manifest>(std.sys.Fs.read_text(file)?)?
+            assert plugin.name == "ffss" && !plugin.description.trim().is_empty()
+            if !description.is_empty() { assert plugin.description == description }
+            description = plugin.description.clone()
+            for field in [plugin.skills, plugin.agents, plugin.commands] {
+                let .Some(value) = field else { continue }
+                let paths: Vec<str> = if value.as_str() is .Some(path) { [path.clone()] }
+                    else { std.json.decode<Vec<str>>(value.encode())? }
+                for path in paths { assert !path.trim().is_empty() && std.sys.Fs.exists("../$path")? }
+            }
+        }
+        // There are no MCP servers or evaluation fixtures in this plugin.
+        for path in [".cursor-plugin/plugin.json", "mcp.json", ".mcp.json", "mcp_config.json", "evals", "behaviors"] {
+            assert !std.sys.Fs.exists("../$path")?
+        }
+    }
+}
+
+priv fn inspect(dir: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    for entry in std.sys.Fs.list(dir)? {
+        assert !std.text.eq_ignore_ascii_case(entry.name, "agents.md")
+        if entry.kind == .Dir { inspect("$dir/${entry.name}")? }
+    }
+}
+
+test "the plugin ships no symlinks" {
+    provide { std.sys.Host } {
+        let cmd = std.sys.command("git")
+        cmd.args = ["-C", "..", "ls-files", "-s"]
+        for line in std.sys.Process.run(cmd)?.stdout.lines() { assert !line.starts_with("120000 ") }
+    }
+}
+
+test "grilling ships with Matt Pocock's MIT notice" {
+    provide { std.sys.Host } {
+        let license = std.sys.Fs.read_text("../skills/think/playbooks/grilling.LICENSE")?
+        assert license.contains("Copyright (c) 2026 Matt Pocock")
+        assert license.contains("Permission is hereby granted")
+    }
+}
+
+test "both rules ship and only ship loads implicitly" {
+    provide { std.sys.Host } {
+        let rules = [entry.name.clone() for entry in std.sys.Fs.list("../rules")?]
+        rules.sort()
+        assert rules == ["principles.md", "working-with-me.md"]
+        for rule in rules { links(std.sys.Fs.read_text("../rules/$rule")?, "../rules")? }
+        let skills = [entry.name.clone() for entry in std.sys.Fs.list("../skills")?]
+        skills.sort()
+        assert skills == ["audit", "build", "clean", "council", "design", "papercuts", "ship", "swarm", "think", "verify", "write"]
+        for skill in skills {
+            let dir = "../skills/$skill"
+            assert !std.sys.Fs.exists("$dir/evals")?
+            let text = std.sys.Fs.read_text("$dir/SKILL.md")?
+            assert text.starts_with("---\n") && text.contains("\n---\n")
+            let header = text.split("\n---\n")[0].lines()
+            assert header.len() == (if skill == "ship" { 3 } else { 4 })
+            let descriptions = [line.clone() for line in header if line.starts_with("description:")]
+            assert descriptions.len() == 1
+            assert !descriptions[0][12..].clone().replace("\"", "").replace("'", "").trim().is_empty()
+            assert header.contains("name: $skill")
+            assert header.contains("disable-model-invocation: true") == (skill != "ship")
+            links(text, dir)?
+            let agent = std.sys.Fs.read_text("$dir/agents/openai.yaml")?
+            assert agent.contains("allow_implicit_invocation: ${skill == "ship"}")
+            assert agent.contains("$$$skill ")
+            inspect(dir)?
+        }
+    }
+}

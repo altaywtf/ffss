@@ -1,0 +1,80 @@
+namespace bodycheck
+
+priv struct Options {
+    prose: u64 = 75, total: u64 = 150, bullets: u64 = 5, title_max: u64 = 72,
+    title: str = "", footer: str = "", visual: bool = false,
+    template: str = "", before: str = "", file: str = "",
+}
+
+priv const USAGE: str = "usage: bodycheck [-template FILE] [-before FILE] [-footer LINE] [-title TEXT] [-require-visual] [-prose 75] [-total 150] [-bullets 5] [-title-max 72] <body.md | ->"
+
+priv fn parse(args: Vec<str>) -> Option<Options> {
+    let o = Options {}
+    let i = 0u64
+    while i < args.len() {
+        let arg = args[i]
+        i += 1
+        if arg == "--" { break }
+        if arg == "-" || !arg.starts_with("-") { i -= 1; break }
+        let key = if arg.starts_with("--") { arg[2..].clone() } else { arg[1..].clone() }
+        let value = ""
+        if (try key.find("=")) is .Ok(at) {
+            value = key[at + 1..].clone()
+            key = key[..at].clone()
+        } else if key == "require-visual" { value = "true" }
+        else { value = args.get(i) ?? return .None; i += 1 }
+        match key {
+            "template" => o.template = value.clone(),
+            "before" => o.before = value.clone(),
+            "footer" => o.footer = value.clone(),
+            "title" => o.title = value.clone(),
+            "require-visual" => {
+                let allowed: Vec<str> = ["true", "false", "0", "1"]
+                if !allowed.contains(value) { return .None }
+                o.visual = value == "true" || value == "1"
+            },
+            "prose" => o.prose = std.num.parse_u64(value) ?? return .None,
+            "total" => o.total = std.num.parse_u64(value) ?? return .None,
+            "bullets" => o.bullets = std.num.parse_u64(value) ?? return .None,
+            "title-max" => o.title_max = std.num.parse_u64(value) ?? return .None,
+            _ => return .None,
+        }
+    }
+    if i + 1 != args.len() { return .None }
+    o.file = args[i].clone()
+    .Some(o)
+}
+
+priv fn template_at(dir: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let root = dir.clone()
+    while !std.sys.Fs.exists("$root/.git")? {
+        if root == "/" { return "" }
+        root = std.path.parent(root) ?? return ""
+    }
+    for file in [".github/pull_request_template.md", ".github/PULL_REQUEST_TEMPLATE.md",
+                 "pull_request_template.md", "PULL_REQUEST_TEMPLATE.md", "docs/pull_request_template.md",
+                 "docs/PULL_REQUEST_TEMPLATE.md", ".gitlab/merge_request_templates/Default.md"] {
+        if std.sys.Fs.exists("$root/$file")? { return std.sys.Fs.read_text("$root/$file")? }
+    }
+    ""
+}
+
+priv fn run(o: Options) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, regex.Refused } {
+    let body = if o.file == "-" { std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()? } else { std.sys.Fs.read_text(o.file)? }
+    let template = if o.template.is_empty() { template_at(std.sys.Fs.resolve(".")?)? } else { std.sys.Fs.read_text(o.template)? }
+    let before = if o.before.is_empty() { "" } else { std.sys.Fs.read_text(o.before)? }
+    let issues = check(body, template, before, o)?
+    for issue in issues { std.sys.Stdio.write_out("$issue\n")? }
+    if issues.is_empty() { 0 } else { 1 }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let .Some(o) = parse(std.os.args()) else { std.sys.Stdio.eprintln(USAGE); return 2 }
+        run(o) catch {
+            std.sys.IoError { path, kind, .. } => { std.sys.Stdio.eprintln("bodycheck: $path: ${std.text.show(kind)}"); 2 },
+            std.Malformed { .. } => { std.sys.Stdio.eprintln("bodycheck: invalid UTF-8"); 2 },
+            regex.Refused { .. } => { std.sys.Stdio.eprintln("bodycheck: invalid pattern"); 2 },
+        }
+    }
+}
