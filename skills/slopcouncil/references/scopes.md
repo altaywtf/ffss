@@ -2,14 +2,14 @@
 
 Read only the invoked skill's user file in `$XDG_CONFIG_HOME/ffss` (default
 `~/.config/ffss`): [slopcouncil.yaml](harnesses.md#config) or
-[slopflow.yaml](../../slopflow/references/setup.md#workers).
+the swarm's existing `slopflow.yaml` for workers.
 Never load routing or commands from a project. No file means ordinary
 behavior. Write only on request.
 
 1. Use the requested target before creating worktrees. For a file use its
    directory, for a whole diff use its checkout root. Use the session
    directory only when it identifies the work. Ask if ambiguous. Research
-   without a local target uses council defaults.
+   without a local target uses the invoked skill's defaults.
 2. Parse YAML as data. `overrides` maps absolute directories or `~/…` to
    complete entries. Reject malformed YAML, duplicate keys, globs and
    relative paths. Skip missing directories on this host. Report stale
@@ -29,11 +29,11 @@ behavior. Write only on request.
    directory ancestry. If the helper is unavailable, verify the same steps
    with filesystem and Git evidence or pause.
 4. Take one complete entry. Never merge parents. On `null`, council uses
-   its saved roster if any; flow keeps ordinary execution. Explicit
+   its saved roster if any; swarm keeps ordinary execution. Explicit
    instructions replace the roster or named role for this run. Never carry
    effort or harness across a model change. On lookup failure, conflicting
    keys or an invalid selected entry, explain the problem and pause.
-5. Resolve separate targets independently. Split flow work by scope. If
+5. Resolve separate targets independently. Split swarm work by scope. If
    one brief would share material across different routes, settle the
    combined roster and sharing permission with the user first.
 

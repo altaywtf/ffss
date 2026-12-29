@@ -1,7 +1,9 @@
 # Instruction ablation
 
-Run after static claim triage (the Setup lane) and log checks leave a
-disputed or heavy set of instructions, repo docs, or skills.
+Use after static triage and log checks leave a disputed or heavy set of
+instructions, repo docs or skills. During an audit, inspect existing evidence
+or propose a design. Running it requires separate authorization for the cases,
+models and trial counts. Preserve frozen inputs, pins, results and grades.
 
 ## Pre-register
 
@@ -43,7 +45,6 @@ Run at least 3 fresh isolated replicates per condition. Use two conditions
 
 - Report the scorecard (medians and spread per condition), docs or skills never
   opened, and where extra text helped or hurt.
-- Mark every text set that misses the pre-registered prune rule for deletion in
-  `Apply`.
-- Convert recurring failure modes into checks, types, lints, or tests down the
-  owner ladder.
+- Report inconclusive outcomes, grading defects and missing evidence.
+  Recommend cuts only under the agreed decision rule. Suggest where to
+  encode recurring failures. Stop before edits.

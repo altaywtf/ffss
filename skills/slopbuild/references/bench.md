@@ -1,8 +1,8 @@
 # The bench
 
-The bench measures the product that [the lab](lab.md) runs. Build the first benchmark in the first epic: every later change needs a baseline to answer to. If the project is too small for a lab, benchmark only a hot path or a speed claim.
+Measure the product that [the lab](lab.md) runs, or the real hot path in a smaller project. Establish a baseline before changing behavior that carries a performance objective.
 
-Expect several benchmark harnesses. Work counts and speed are the two every product gets. Add scale, long runs or model quality and cost when the product promises them. Each keeps its own baseline and its own place to run.
+Choose measures that would change a decision: work counts, speed, scale, long runs or model quality. Use separate baselines where they answer different questions.
 
 ## Choose the work
 
@@ -10,7 +10,9 @@ Expect several benchmark harnesses. Work counts and speed are the two every prod
 - Split a workload into steps and charge work to each one, so a regression names the step that caused it.
 - Check the answer before reading the number. A wrong result has no speed.
 
-## Gate twice
+## Choosing gates
+
+These are possible designs. Add a standing gate only with explicit approval.
 
 | | Work | Speed |
 | --- | --- | --- |

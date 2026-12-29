@@ -23,7 +23,7 @@ What the code depends on decides how to test the result:
 | Your own service across a network | Keep the logic in one module and pass the transport in: HTTP in production, memory in tests. |
 | Somebody else's service | Pass it in. Tests use a fake built from recorded behavior. |
 
-Write tests at the new interface, then delete the old ones they replace. Say which ones went. A test that changes with every refactor is testing the inside.
+Before retiring an old test, break each behavior and boundary case it guards in isolation and show the replacement fails. Keep the old test if proof is incomplete. Name each removal or skip and why.
 
 ## Design it twice
 

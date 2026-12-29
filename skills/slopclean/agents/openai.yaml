@@ -1,7 +1,7 @@
 interface:
   display_name: "slopclean"
-  short_description: "Draft copy or edit prose, code, tests and agent guides"
-  default_prompt: "Use $slopclean to draft or edit the requested artifact. Return drafts without sending. Preserve voice, behavior, public API and coverage. Check claims against their source."
+  short_description: "Simplify code, configuration, dependencies or tests"
+  default_prompt: "Use $slopclean within the requested scope. Preserve behavior, public contracts and proof. Keep uncertain removals."
 
 policy:
   allow_implicit_invocation: false

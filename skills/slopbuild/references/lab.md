@@ -1,6 +1,6 @@
 # The lab
 
-A lab runs the product we ship on one machine, breaks it on purpose and shows what happened. It carries verification harnesses, described here, and benchmark harnesses, described in [the bench](bench.md). Both weigh the same. The first epic of a new project delivers only the lab: a process that starts, the fakes and one harness of each kind. Every feature waits until that epic closes. Recovery tests written before the lab exists get written twice.
+A lab runs the shipped product on one machine, breaks it safely and shows what happened. Start alongside the first usable slice. If the product depends on surviving interruption, preserving user data or coordinating concurrent work, build enough of the lab to demonstrate the central risk before depending on it. Add [benchmarks](bench.md) when performance matters.
 
 Skip it for a script, a throwaway prototype or a small tool that a few ordinary tests cover. Start one when the product keeps user data, talks to services that fail, or gets changed by several people or agents.
 
@@ -17,14 +17,13 @@ A product usually needs several. Add one when a risk is out of reach for the oth
 | The platform behaves differently | The packaged app on the real OS, device or disk |
 | A model gives a worse answer | Fixed scenarios with saved trials |
 
-They share the lab's fakes, seeds and start command. Start one table in the plan that maps each kind of change to the harness that proves it, and move it to the agent guide with the first harness. Then nobody runs all of them or guesses.
+Share fakes, seeds and a start command. Make checks discoverable through existing repository tasks. Keep remaining judgment about which check to use beside the project's existing instructions.
 
 ## What the plan states
 
-- The lab is the first milestone on its own, and the features that wait for it.
+- Which features depend on the lab and why.
 - Each harness, with the risk that only it covers.
-- The table of changes and harnesses, filled in.
-- Each promise, with the bug to plant, the check that must catch it, and a CI run that fails when the bug survives.
+- Each promise, the bug to plant in isolation and the check that must catch it. Preserve existing CI gates; new requirements need approval.
 - The one command that replays a saved failure.
 - The limits table, filled in with what is replaced and what stays untested, such as a power loss. Each replaced edge has its live check.
 
@@ -42,7 +41,7 @@ They share the lab's fakes, seeds and start command. Start one table in the plan
 ## Break it
 
 - Schedule faults from a seed. Shrink a failure, print a token and replay it with one command.
-- List what users are promised. Plant a bug in the shipped code for each promise and name the check that must catch it. Pass the unbroken build first, then fail CI when a planted bug survives. See [git-ship's list](https://github.com/uinaf/git-ship/blob/main/tests/lab/mutants.blood).
+- Run the unbroken build. Plant a bug in a disposable copy for each promise; check for the specific failure, restore and rerun. A surviving bug exposes a gap. See [git-ship's list](https://github.com/uinaf/git-ship/blob/main/tests/lab/mutants.blood).
 - Work out the expected result without the product's code, and say so in the plan. A shared helper shares its bugs.
 
 ## Read the result

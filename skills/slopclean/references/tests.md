@@ -4,6 +4,10 @@ Clean the diff's tests; the whole suite only when asked. A good test fails
 when a contract breaks and survives refactors
 ([Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html)).
 
+- **Preserve exact public values.** Keep direct assertions on exported
+  constants, including their types and values. A caller can read the export
+  directly. Show one concrete change that the derived examples miss: give
+  the altered value, the unchanged output and the assertion that catches it.
 - **Contract look-alikes stay,** even when exact, static, or slow: strings,
   snapshots, interaction checks, and source checks that guard a public API,
   protocol, config, migration, storage, security, platform, release, legal
@@ -19,10 +23,11 @@ when a contract breaks and survives refactors
   string or the wrong field.
 - **Waits** assert on the thing waited for. Fixed sleeps, `waitForTimeout`,
   and `networkidle` go. A retry that hides a flaky test is a race to report.
-- **Skips** keep an owned reason, or get reported.
+- **Existing skips** keep an owned reason, or get reported. Never silence
+  a newly discovered defect with a skip.
 - **Negative cases** fail for the reason they name.
-- **Tombstones:** delete a test that only asserts a removed feature stays
-  gone.
+- **Tombstones:** absence can be a contract. Check why the feature was
+  retired. Keep the test if you cannot demonstrate surviving proof.
 - **A test that breaks after a code change:** fix the code, unless the
   contract changed on purpose or the test pins implementation; then update
   it and say so.
@@ -33,32 +38,45 @@ when a contract breaks and survives refactors
 
 ## Pruning a suite
 
-1. **Target.** Name the owners in scope and a cost goal (suite CPU time,
-   test lines). Report the coverage change.
+1. **Target.** Name the owners in scope and the maintenance burden to remove.
+   Missing proof means keep the original.
 2. **Baseline** at a pinned revision: counts, test and support lines,
    coverage from the repo's command, per-file results, and suite CPU time
    (`user` plus `sys`; elapsed time hides work on many cores). Report failing
-   tests as defect candidates and keep them as they are, still failing. Only a
-   test whose contract changed on purpose is updated, with the change named.
+   assertions as defect candidates. Preserve their expected results. When
+   the implementation is frozen and green CI is requested, use an executing
+   expected failure if supported and permitted. Check the same assertion
+   fails on the defect and passes on a scratch repair. Otherwise leave it red
+   and explain the conflict. Name any intentional contract change.
 3. **Read by owner.** Split along production owners; read each test with its
    owner.
-4. **Mark each test:** R (retain: the contract and the bug it catches), F (fix
-   a vacuous assertion), C (consolidate: name the absorbing keeper), D (delete:
-   name the remaining proof, or why no contract exists). Missing evidence, keep
-   it. Then cut redundant layers: one contract replayed through mocks around a
-   stronger boundary suite, and a slow surface test that walks every branch
-   of a pure decision: keep one case there, move the rest to unit tests.
-   After consolidating, run the kept files shuffled and one at a time where
-   the runner allows, to catch order dependence.
-5. **Remove dead seams:** test-only exports, flags, and support files a removed
-   test kept alive; run the repo's dead-code check. Report published symbols
-   instead.
-6. **Prove keepers:** in a scratch copy, break the owner once per moved
-   contract and confirm the keeper fails. Offer a second model's review of the
+4. **Keep each distinct input and expected result.** Consolidate repeated
+   code into named rows. Only identical cases are duplicates. Different
+   values can follow the same calculation and still regress independently.
+   Check the rows against the original cases before finishing. Explain
+   which fault one row catches that another misses. Include empty,
+   single-item and multiple-item boundaries where applicable.
+   Mark each test retain, fix, consolidate or delete. Name the keeper or
+   remaining proof for each cut. Move pure decisions to unit tests where
+   useful and keep a real surface case.
+5. **Prove keepers before removal:** in a scratch copy, break each behavior
+   and boundary separately. Target the particular input at risk; a change
+   that breaks every example cannot prove a specific one survived. For an
+   exact export, vary it while keeping the sampled behavior unchanged.
+   Confirm the surviving check runs in the gate and
+   fails for that reason, then passes after restoration. Name each removed,
+   merged or skipped test and why. Offer a second model's review of the
    deleted tests; send code to another provider only on the user's yes. A human
    reviews every cut that touches auth, permissions, or credentials before
    merge.
+6. **Remove proven duplicates.** Run kept files shuffled and individually
+   where supported. Check for dead test-only exports, flags and support
+   files and run the repo's dead-code check. Report published symbols.
 
 Report baseline and final counts, lines (production and test apart),
 coverage, and CPU time; what was removed; look-alikes kept and why; seams
 removed; mutations caught; defects found; steps skipped and why.
+
+Without execution, give a short proposed case list showing where each
+input and assertion survives. Illustrate a lost check with a specific
+counterexample. Say what remains untested. Defer actual cuts until verified.

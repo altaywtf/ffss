@@ -11,7 +11,7 @@
 | Change | Gate |
 |---|---|
 | `skills/`, `rules/`, `tools/skill-evals/`, manifests | `npm ci && npm run lint && npm run audit` in `tools/skill-evals` |
-| `skills/slopcourier/scripts/bodycheck/`, `skills/slopflow/scripts/board/` | `gofmt -l .`, `go vet ./...`, and `go test ./...` in each |
+| `skills/slopcourier/scripts/bodycheck/`, `skills/slopswarm/scripts/board/` | `gofmt -l .`, `go vet ./...`, and `go test ./...` in each |
 | Root docs | none |
 
 The specimen test needs Google Chrome installed on the host.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "slopswarm"
+  short_description: "Coordinate independent agents and recover work"
+  default_prompt: "Use $slopswarm within the authorized scope. Verify results, report missing coverage and respect existing owners."
+
+policy:
+  allow_implicit_invocation: false

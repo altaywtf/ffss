@@ -1,0 +1,56 @@
+---
+name: slopswarm
+description: "Split authorized research or implementation across agents, compare attempts, coordinate a backlog, pause, resume or take over work."
+disable-model-invocation: true
+---
+
+# Slopswarm
+
+Keep one lead session per project. Previews, plans, handoffs and status
+requests start no agents. For “show routing”, resolve [workers](references/setup.md#workers)
+and stop. For status, check owners and evidence without waking anyone.
+Lead with what's ready to try and any decision only the user can make.
+
+## Choose a strategy
+
+Honor authorized scope, models, worker count and constraints. Keep small
+tasks local unless asked to delegate.
+
+| Strategy | Brief | Finish |
+| --- | --- | --- |
+| Partition | Split independent work. Share definitions. | Verify coverage and name gaps. |
+| Race | Give independent attempts one objective and acceptance check. | Verify the first valid result yourself. Account for and preserve other attempts. |
+| Arena | Set common criteria, inputs and constraints. Separate outputs. | Compare anonymously where practical. Verify the selected or combined result. |
+| Coordinate | Assign each lane a usable outcome across layers. Map dependencies. | Exercise the combined journey yourself. |
+
+For independent judgments on one question use the [council method](../slopcouncil/SKILL.md)
+only within review authority. No recursive delegation.
+
+## Dispatch
+
+1. Resolve [routing and resource limits](references/setup.md#workers) before
+   launch. For a backlog use [grooming and kickoff](references/setup.md#groom)
+   and the [board and ledger](references/formats.md). A short research swarm
+   can stay in this conversation. Create no tracker structure without approval.
+2. Give each worker a self-contained brief: intended outcome, relevant decisions,
+   exact target, owned slice, exclusions, authority, dependencies, environment,
+   checks and where to stop. Include applicable guidance the worker won't
+   inherit. Keep private context and review arrangements within approved routes.
+3. Give writers separate worktrees and outputs. One owner edits each shared
+   file. Isolate ports, caches, devices and data before serializing scarce
+   resources. Respect host limits. Only the authorized owner performs external
+   writes. Parallel candidates must not publish competing results.
+4. Check actual routes, changes and proof on assigned revisions. Resolve
+   conflicts and pass revisions to dependents.
+
+## Steering
+
+After returns or compaction, recover agreed outcomes and corrections from
+the tracker or conversation. Before waiting, advance every ready lane.
+Name gaps, owners and blockers. Show the working result early: a screenshot,
+recording or reproducible example. For open choices recommend one option,
+ask what matters most and continue independent work.
+
+For takeover, hold, interruption, a changed plan or final cleanup follow
+[recovery and closeout](playbooks/recovery.md). Preserve work that someone
+else owns. A completed assignment confers no ongoing reporting authority.

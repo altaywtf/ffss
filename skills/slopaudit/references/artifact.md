@@ -6,7 +6,7 @@ Read the applicable sibling files directly, relative to this file. Follow releva
 
 - [Engineering](../../slopbuild/SKILL.md): implementation, architecture, systems, operational behavior, verification.
 - [Design](../../slopdesign/SKILL.md): whether a feature earns its place, how the flow works and how it looks.
-- [Writing](../../slopclean/references/writing.md): anything a person must read, including copy, errors and technical explanations.
+- [Writing](../../slopwrite/references/writing.md): anything a person must read, including copy, errors and technical explanations.
 
 If a sibling is unavailable, name the missing coverage. Use what is present. When combining domains, follow one real task across them instead of producing three unrelated reviews.
 

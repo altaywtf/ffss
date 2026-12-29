@@ -1,92 +1,50 @@
 ---
 name: slopverify
-description: "Verify a user journey or state model, or create and maintain a project verification skill."
+description: "Verify a user journey, delivery, recovery, performance or state model. Create or update a project verification guide on request."
 disable-model-invocation: true
 ---
 
 # Slopverify
 
-For **Verify**, use the repository’s existing `verify-<area>` procedure.
-Stop after reporting. Only an explicit guide-writing request selects Create or Update.
-If absent, trace the user promise, choose a safe fixture and exercise the real
-path. Check the result against independent evidence. Run a negative control.
-Report the revision, commands, outcome, limits and skipped checks. Stop if
-safe isolation is unavailable. Never change the guide or product in this mode.
+What exactly should work, on which revision and in which environment?
+Start with the project's existing checks and `verify-<area>` procedure.
+Trace the promise independently so a missing check doesn't narrow the claim.
+Verification alone changes neither product code nor standing requirements.
 
-For **Create** or **Update**, follow the instructions below.
+## Verify
 
-Write or update a `verify-<area>` skill into one repository so the next agent
-can prove a change there without learning the app first. Write for an agent
-reading it cold, mid-change.
+Use a safe fixture and isolated resources. Stop the affected check when
+authority, identity, isolation or a required dependency is missing. Never
+inject faults into production. Use only authorized accounts and environments.
 
-| Ask | Mode |
-| --- | --- |
-| no verify skill for this area, or "start over" | [Write](references/write.md) |
-| a verify skill for this area exists | [Update](references/update.md) |
+| Claim | Exercise | Check independently |
+| --- | --- | --- |
+| User journey | Drive the real entry point to the next usable action. | Reopen the result. Compare with the original input or intended outcome. |
+| Integration | Trace configuration, identity, request, response and persistence. | Inspect what crossed the boundary and count durable effects. Label fakes and untested links. |
+| Delivery | Identify the exact package, revision and destination. | Read back the artifact or serving revision. For critical integrations, exercise an authorized authenticated journey there. |
+| Recovery | Interrupt before and after a durable write, lose the acknowledgement, restart and retry in isolation. | Check for lost or duplicate effects and remaining work. |
+| Event order | Control time, reorder competing events and replay the failing order against real code. | Check the invariant after each transition and recovery. Use [model checks](playbooks/write.md#model-kind-adds) where direct testing can't cover the design. |
+| Performance | Compare equivalent results and guarantees on the [same workload](../slopbuild/references/bench.md). | Check repeatability, work actually done, noise and the smallest detectable change. |
 
-| Question | Kind |
-| --- | --- |
-| does the feature work for a user? | **app**: launch, drive, capture evidence |
-| can events happen in an order that breaks a promise? | **model**: generated event orders over the real code, for example with [Tear](https://github.com/anomalyco/tear), or a formal model, such as TLA+ checked with [everystate](https://github.com/mattzcarey/everystate/blob/main/skills/formal-verification/SKILL.md) |
+Derive the expectation from a contract, known input or independent observation.
+Use the base procedure to judge a change. Run a safe negative control: a broken
+variant must fail for the expected reason, then the restored case must pass.
+A broken fixture proves nothing. Without that control report an observation.
 
-An area is one app surface or one promise. When both apply, pair the journey
-with the model. Check the handoff between them. For the model kind, prefer
-the project's own tools. Test the real code when a test can run it through
-those orders. Use a formal model to check every order of a design, or one that
-spans systems no single test can run.
+For a go/no-go decision, answer for the requested operation first. Separate
+what can be inspected safely from what can proceed. Identify unresolved
+effects, the evidence needed to settle them and who can authorize recovery.
 
-## Rules
+Report the revision, environment, command or action, outcome and evidence.
+Separate local, deployed and authenticated results. Distinguish a demonstrated
+failure from a blocked, skipped or inconclusive check; name substitutions,
+bounds and remaining gaps. Stop only what you started and keep the evidence.
+Stop at findings unless fixes were requested.
 
-- **Start with the user promise.** Trace a real action from entry through
-  runtime wiring, dependencies and durable effects to the next usable action.
-  Include startup, deployment and recovery code even when no check names it.
-  Mark each boundary exercised, substituted or untested. A passing collection
-  of component checks can leave the assembled journey untested.
-- **Name the environment.** Separate local results, deployed health and
-  authenticated use on the deployed revision. For each claim record the
-  observable result, substitutions and gaps. A missing permission, safe
-  identity, budget or dependency blocks that claim. Preserve all safeguards.
-- **Reproduce incidents safely.** Save a redacted failing case before fixing
-  it. Distinguish observed failures from suspected causes. Break a real
-  integration boundary in isolation; never deliberately break production.
+## Guides
 
-Every check you write or update follows these:
-
-- **Small first.** Start with one journey: the main thing a user does, up to its
-  saved result. Signing in is only the way there. For a model, start with one
-  promise. Unit tests keep the single rules, such as limits and duplicates.
-  A bug that happened, or the change in front of you, earns the next case.
-- **Red first.** A check is proof only after you saw it fail on a broken
-  variant: a removed guard, two steps reordered, or a feature switched off.
-  Keep the broken variant as a second config or recorded command, and revert
-  any scratch edit to product code.
-- **Findings stay findings.** When the code breaks a check, report the
-  counterexample in the code's own words and the harm in one sentence. Keep
-  the property, model, and journey at full strength unless the promise itself
-  changed with evidence ([Update](references/update.md) step 3). Edit product
-  code only when the user asks, and list every code edit in the report.
-- **True to the code.** Each model step and journey step points to code a
-  reviewer can open, with the repo's own names. One indivisible step in the
-  code is one step in the check. Take properties from what the repo already
-  promises: its tests, docs, and written rules.
-- **Base judges the change.** Judge a product change with the verify skill on
-  the base branch. Ship edits to a check in their own change, apart from any
-  product fix.
-- **Honest scope.** State bounds, assumptions, and exclusions; a pass covers
-  that scope only.
-- **Tight rerun.** One command, a pinned tool version, fast enough for every
-  relevant change.
-- **Stable.** Fix the root cause of flakiness. Before retiring a check,
-  demonstrate a remaining test fails for each broken behavior and boundary
-  it covered. Without that proof keep the original. Name any removed or
-  skipped check and explain why. Keep retries and sleeps out.
-- **Synced at.** Record covered files and the commit where the check last
-  matched the code. Move that commit only after a pass with a fresh red-first
-  proof against it.
-- **Secrets by name.** Reference credentials and seed users by env var or file
-  name, never as pasted values.
-- **Evidence survives.** Cleanup stops only what the run started and keeps
-  every proof file at the location the skill names.
-
-Fixes to one check stop after three rounds of fix and rerun; then hand the
-state to the user.
+Only on an explicit authoring request: [create](playbooks/write.md) or
+[update](playbooks/update.md) a procedure. Put setup, assertions, replay
+and cleanup in existing executable tasks. Add a skill only for judgment,
+environment constraints or recovery a command cannot express. A working
+command may be enough.

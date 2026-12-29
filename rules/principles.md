@@ -1,6 +1,8 @@
 # How I build
 
-I want the next change to be easy to understand. Start where the behavior already lives. Extend it before adding a layer. Keep things separate when they change for different reasons.
+Start from the project's agreed outcome and what must stay true. Trace the behavior to its owner. Extend it before adding a layer. Separate things that change for different reasons.
+
+For a consequential choice, check existing solutions. Identify what could change your mind and test it on representative input when authorized. Separate observations from estimates.
 
 Keep product choices with the caller, test fixtures in the lab and authorization with the trusted owner. Before calling a mechanism reusable, show a materially different caller using the same code. Keep a single-purpose tool simple until a real need for variation appears.
 

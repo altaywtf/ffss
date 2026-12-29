@@ -1,16 +1,23 @@
 ---
 name: slopbuild
-description: "Build or review code, module interfaces, architecture, infrastructure, test labs, benchmarks and repository setup using the author’s engineering preferences."
+description: "Choose an engineering approach, diagnose failures, implement or migrate behavior, and build test labs or benchmarks."
 disable-model-invocation: true
 ---
 
 # Slopbuild
 
-For repository setup, [choose stack tools](references/stack/catalog.md)
-from the code in use. Only [install](references/stack/installation.md)
-when requested. Preserve existing local choices.
+Trace the requested behavior from a caller to its observable effect. Identify
+the owning code and the project outcome that should improve. For a review,
+report findings and change nothing.
 
-Apply these preferences to the requested work. Respect the repository's contracts. For a review, report findings and change nothing.
+| Task | Start here |
+| --- | --- |
+| Fix a failure | Reproduce it safely. Find the first unexpected observation. Run a check that distinguishes likely causes. If several fixes assume the same thing, test that premise directly. |
+| Implement | Extend existing behavior, check affected callers and show the relevant failure before and success after. Preserve unrelated work. |
+| Compare approaches | Use [empirical research](playbooks/research.md) for consequential choices. |
+| Migrate | Follow [migration and upkeep](references/gardening.md). Give the old path a retirement condition. |
+| Optimize | Check equivalent results, measure the bottleneck and rerun the same [benchmark](references/bench.md). |
+| Bootstrap | [Choose stack tools](references/stack/catalog.md) from the code in use. Only [install](references/stack/installation.md) when requested. Preserve existing local choices. |
 
 ## Model the domain first
 
@@ -29,11 +36,13 @@ Apply these preferences to the requested work. Respect the repository's contract
 
 For a shared capability, exercise two materially different callers against the same implementation. Vary a rule that matters, check the existing caller still works and show where the new rule lives. If you only have a prototype, name what remains unproven. Keep a one-off task local; avoid designing a plugin system for imagined callers.
 
-For a consequential choice, look at adjacent systems in the same organization, previous decisions and relevant saved research. Check upstream source, issues, comparable GitHub projects and practitioner discussions, including X when useful. Follow claims back to working examples. Keep private context within its owner and out of public searches and posts.
-
-Prefer a native primitive that composes with the stack. Let a maintained library own hard work when its guarantees, dependencies and upgrade path fit. Build the missing piece only after identifying the gap.
-
-If a prototype can settle the question, try the credible alternatives on the same representative task. Include a failure path. Compare the result, integration burden and what the next maintainer has to own. Keep the winner and explain the deciding observation.
+Preserve the cause and partial result of a failure. Retry only transient failures
+of idempotent work, with cancellation and a limit. Reconcile a lost acknowledgement
+against durable effects before repeating a write. In isolation, drop a response
+after commit and count effects after recovery. Test cancellation during backoff.
+Trace retries through the caller too. If throwing causes redelivery, record
+permanent rejection durably and use the queue's terminal disposition.
+Transfer ownership before manual recovery so a worker cannot race the operator.
 
 ## Set up a project
 
@@ -41,7 +50,7 @@ Trace each required gate to an existing contract or explicit approval. Keep opti
 
 | Before you | Read |
 | --- | --- |
-| Plan a new project | [The lab](references/lab.md) and [the bench](references/bench.md) |
+| Plan a new project | Start with one working slice and its proof. Establish [the lab](references/lab.md) first where the defining risk needs it. |
 | Test a product you can't yet break on purpose | [The lab](references/lab.md) |
 | Add a benchmark, claim a speedup or change a hot path | [The bench](references/bench.md) |
 | Prepare a repository for agents: guide, lifecycle, gates | [Agent readiness](https://altay.wtf/agent-readiness) |

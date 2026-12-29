@@ -42,7 +42,9 @@ Written by an agent (Claude Code, Opus 5.5)
 
 func problemsFor(t *testing.T, body string) []string {
 	t.Helper()
-	return check(body, template, "", "", defaults)
+	lim := defaults
+	lim.requireVisual = true
+	return check(body, template, "", "", lim)
 }
 
 func requireProblem(t *testing.T, problems []string, fragment string) {
@@ -212,8 +214,15 @@ func TestRunExitCodes(t *testing.T) {
 	if code := run([]string{"-"}, strings.NewReader(good), &stdout, &stderr); code != 0 {
 		t.Fatalf("good body: exit %d, %q", code, stdout.String())
 	}
-	if code := run([]string{"-"}, strings.NewReader("Just words."), &stdout, &stderr); code != 1 || !strings.Contains(stdout.String(), "no visual aid") {
+	if code := run([]string{"-"}, strings.NewReader("Correct the install command."), &stdout, &stderr); code != 0 {
+		t.Fatalf("plain body: exit %d, %q", code, stdout.String())
+	}
+	if code := run([]string{"-require-visual", "-"}, strings.NewReader("Just words."), &stdout, &stderr); code != 1 || !strings.Contains(stdout.String(), "no visual aid") {
 		t.Fatalf("bad body: exit %d, %q", code, stdout.String())
+	}
+	stdout.Reset()
+	if code := run([]string{"-"}, strings.NewReader(" \n"), &stdout, &stderr); code != 1 || !strings.Contains(stdout.String(), "empty body") {
+		t.Fatalf("empty body: exit %d, %q", code, stdout.String())
 	}
 	stdout.Reset()
 	long := "fix: harden MIME normalization, bulk unwatched writes, history formatting, and subtitles"

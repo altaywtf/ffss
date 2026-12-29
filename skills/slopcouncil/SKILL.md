@@ -14,6 +14,13 @@ for an authorized review. It creates no recurring obligation. Routine PRs
 and follow-up commits need a council only when requested or required by
 an existing gate.
 
+| Decision | Ask every reviewer |
+| --- | --- |
+| Review | Trace the intended outcome and the most consequential failure through the exact artifact. |
+| Challenge | Find the strongest counterexample. Distinguish demonstrated failures from plausible risks. |
+| Deliberate | Recommend an option independently and say what evidence would reverse the choice. |
+| Compare | Use the same inputs and criteria set before review. Hide authorship and randomize labels where practical. |
+
 ## Steps
 
 1. **Resolve the roster.**
@@ -40,8 +47,10 @@ an existing gate.
      launch and ask only for the missing decision. Save changes only on request.
 2. **Frame a neutral brief.**
    Validate every referenced file, git ref, or diff before spawning so bad
-   targets fail up front. Write one shared brief file (for example under
-   `/tmp/slopcouncil-<slug>/brief.md`) containing:
+   targets fail up front. Include evidence against your own preference.
+   Give everyone the same full question and evidence. Add complementary
+   areas of emphasis only when useful; every reviewer may challenge any
+   part. Write one shared private scratch brief containing:
    - The question, plan, research topic, or exact git diff command and base.
    - For any seat without checkout access, include the relevant
      diff and source excerpts in the brief. Check [seat access](references/harnesses.md#native-subagents)
@@ -67,11 +76,14 @@ an existing gate.
    Check the actual seat, completion status and answer. A successful spawn
    or zero exit code alone proves nothing. Record mismatches, empty replies,
    timeouts and auth, quota or API errors as dropouts with the exact reason.
-   Continue with the surviving seats.
+   Continue with the surviving seats. Using a backup requires explicit
+   authorization for that substitution, even if the roster lists one.
 4. **Verify and synthesize.**
    Read every surviving response and verify concrete repo or source claims
    against the real tree before endorsing them. Present one compact report
-   without raw dumps:
+   without raw dumps. Rank by demonstrated consequence, evidence, relevance,
+   exposure and cost to address. One verified counterexample can overturn
+   unanimous advice. Keep unverified risks labeled. Never chase a score.
    - **Roster:** table of seat (harness, model, effort) and status (`ok` or
      dropout reason).
    - **Consensus:** points multiple seats agree on, backed by verified
@@ -81,8 +93,9 @@ an existing gate.
    - **Host take:** what you recommend accepting, rejecting (with evidence),
      or deciding next.
 5. **Follow-up rounds (only when asked).**
-   Default to one round. When the user asks to reconvene after edits or
-   decisions, rerun the same seats with a short ledger of changes, rejections
+   Default to one round. End with a verdict and how to verify a correction.
+   A finding or dropout creates no requirement to reconvene. When asked to
+   reconvene, rerun the same seats with a short ledger of changes, rejections
    with evidence, and open questions. Cap follow-up rounds at 3; after the
    third, stop and reconsider the approach with the user.
 

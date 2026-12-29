@@ -65,9 +65,9 @@ jobs:
       - name: Test the slopcourier body check
         run: test -z "$(gofmt -l .)" && go vet ./... && go test ./...
         working-directory: skills/slopcourier/scripts/bodycheck
-      - name: Test the slopflow board renderer
+      - name: Test the slopswarm board renderer
         run: test -z "$(gofmt -l .)" && go vet ./... && go test ./...
-        working-directory: skills/slopflow/scripts/board
+        working-directory: skills/slopswarm/scripts/board
 
   verify:
     if: always()

@@ -1,13 +1,14 @@
 # CI
 
-Where runner minutes went and which runs a change could not affect. Read
-through the forge API and `git`; dispatch, rerun, and edit nothing.
+Recover the project's objective. By default measure elapsed time from push
+to first actionable failure and to safe merge. Include queues, setup, retries,
+reviews and planning. Trace the jobs and dependencies that actually delayed
+the outcome. Report compute separately. Read through the forge API and
+`git`; dispatch, rerun, and edit nothing.
 
 Scope: one repo per pass. For many repos, sweep first: per owner, list
-workflows and 14 days of runs, group repos that share one shape, and run the
-lanes below only where a repo uses macOS or Windows runners, a self-hosted
-pool, or a lane over about 10 minutes. A repo whose CI is one job of a few
-Linux minutes gets no scoping: say so and move on.
+workflows and recent runs, group repos with similar shapes and prioritize
+the largest observed delays or risks. A short job can have a long queue.
 
 Window: the last 14 days or 100 merges, whichever is larger.
 
@@ -30,7 +31,7 @@ Window: the last 14 days or 100 merges, whichever is larger.
 
    Cross-cut, counted apart: runs whose changed paths no lane input covers,
    classified with the repo's own filter.
-4. **Rank causes by minutes.** Name the file or setting behind each: bot
+4. **Rank causes by impact on the chosen outcome.** Name the file or setting behind each: bot
    rebase and grouping policy, duplicate trigger, filter gap, a file that
    mixes inputs of several lanes, merges before checks finish. A filter gap
    overlaps the buckets, so rank it by the minutes that the larger fixes
@@ -41,8 +42,10 @@ Window: the last 14 days or 100 merges, whichever is larger.
    runs on that OS when edited alone. The workflow file that defines a lane is
    an input of that lane.
 
-**Baseline:** heavy-runner minutes per merge, the share of each bucket, and
-runs per merged PR.
+**Baseline:** report elapsed distributions, separate confirmed regressions
+from flakes, infrastructure and pre-existing failures, and count incomplete
+observations. For compute include heavy-runner minutes per merge, the share
+of each bucket and runs per merged PR.
 
 ## Fix ladder
 
@@ -51,8 +54,8 @@ Smallest that removes the cause:
 1. A config option of the tool that starts the runs, such as
    `"rebaseWhen": "conflicted"` for Renovate. Check the branch rules first:
    where they require an up-to-date branch, automerge would then wait.
-2. A forge feature the repo already uses: concurrency cancel, job-level
-   conditions, draft gating.
+2. A forge feature the repo already uses: concurrency cancellation or job
+   conditions that preserve required checks.
 3. The repo's existing change filter. Lanes run unless every changed path is
    excluded, so an unlisted path wastes a run instead of skipping one, and a
    test fails when a tracked path reaches a heavy lane unclassified.
@@ -67,8 +70,10 @@ checks, and every gate that reads a run.
 
 ## Validate
 
-Replay each proposed rule over the same PRs and runs, and report minutes
-before and after. Include one change that must still run every lane.
+When authorized, replay proposed rules offline over the same PRs and runs.
+Report estimated wait and compute separately. Include real failures, a
+change that must run every lane and missing observations. A replay cannot
+establish safety on changes without independent full results.
 
 Done when every bucket has minutes, a count, its query, and two or three
 example runs, and the buckets sum to the total.

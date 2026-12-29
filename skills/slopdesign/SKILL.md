@@ -1,6 +1,6 @@
 ---
 name: slopdesign
-description: "Design, restyle or critique a screen, flow or diagram using the author’s preferences. Use when the layout, structure or look is open. Skip when the change is already specified or only touches UI code."
+description: "Design or refine an experience, critique a screen, check visual parity or draw a diagram."
 disable-model-invocation: true
 ---
 
@@ -8,17 +8,16 @@ disable-model-invocation: true
 
 The host product's design system and conventions win. These preferences fill the gaps.
 
-A new screen or a "make this better" request takes every step. A named fix, such as one size or one label, is made directly, then goes to [Check](#5-check). For a review, use [the critique guide](references/critique.md) and stop at findings. For a diagram, use [the diagram guide](references/diagrams.md).
+| Request | Start and stop |
+| --- | --- |
+| Create or redesign | Start with the job. Show a recommendation and wait for the user's pick before implementing a new direction. |
+| Specific edit | Apply just that change and [check](#5-check) it against the original. |
+| Match an approved design | Use its actual values and components. Compare the result at matching sizes and states. |
+| Critique | Use the [critique guide](references/critique.md) and stop at findings. |
+| Diagram | Use the [diagram guide](references/diagrams.md) and check the reader can answer the question. |
 
-**The first message** already helps, even when you can't open the screen. From the description, give:
-
-1. the job, marked as your assumption
-2. two or three structures that differ in kind, one line each, with what each gives up; today's layout on another screen size is not one of them
-3. what a phone leads with, and what it drops or moves
-4. how empty, loading, stale, failed and paused look, with red only for something broken
-5. your recommendation, then the one question that could change it
-
-Ask for screenshots beside this, never instead of it.
+If the current surface is inaccessible, label assumptions and give a useful
+first direction. Request only the missing evidence that would change it.
 
 ## 1. Job
 
@@ -30,35 +29,46 @@ If the sentence is a guess and the answer would change the layout, ask that one 
 
 ## 2. Look
 
-Capture the current screen with real content, on every size it's used at. Find earlier versions the user liked. Then read the one reference that fits:
+Inspect the current path with realistic content on relevant devices. Find earlier versions the user liked. Start with the matching reference:
 
 - [Working tools](references/tools.md): dashboards, settings, lists, desktop apps
 - [Sites and docs](references/sites.md): launch pages, personal sites, documentation
 - [Foundations](references/foundations.md): color, type, spacing and motion, where the host has no answer
 
-Inspect a product before borrowing from it. Take one specific decision and say where it stops helping.
+Prefer the host's components, approved designs and platform conventions. Inspect comparable products before borrowing. Take one specific decision and say where it stops helping. When revisiting sources, check [provenance](references/upstreams.md).
 
 **Done when** you can name what already works and the awkward moment to fix.
 
 ## 3. Explore
 
-Sketch two or three *structures* with the same real content: a table, tiles, a timeline, one sentence. If two sketches differ only in spacing, order or color, they count as one. Draw phone and desktop together. Use the user's design tool, or the cheapest visual they can open.
-
-Judge each sketch against the job. Recommend one and say what it gives up.
+When the evidence points to one structure, show it. When the choice matters,
+show two or three different structures with the same content, such as a list
+for scanning and a timeline for tracing a failure. Use the user's design tool.
+Show relevant sizes together. Prototype interaction when a still can't settle
+the choice. Recommend one direction and say what it gives up.
 
 **Done when** the user has picked. If nobody can answer, leave a recommendation and stop before implementation.
 
 ## 4. Develop
 
-Draw the picked direction completely before writing product code: long names, empty, loading, error, stale and heavily used. Expanded, hover and focus states count. Show the pick with its states, then build it from the product's own components.
+Show the states that change the decision: long names, empty, loading, error, stale, heavily used, expanded, hover and focus as applicable. Build only when authorized. Use the product's own components.
 
 Keep what the user liked when they reject the rest. If feedback reverses on one property, show both extremes and a midpoint. If two rounds of polish fail, return to step 1; the structure is wrong.
 
-**Done when** every state the product can reach has a drawing.
+**Done when** the user can judge the main path and how to recover from an interruption.
 
 ## 5. Check
 
-Compare the build with the picked design at the same size, content and theme. For a named fix, compare with the screen before the change; only the requested part should differ. Run [the critique guide](references/critique.md) on it. Then use it: keyboard, narrow width, slow or failed loading, reduced motion, and cancel and recovery for anything destructive. Check that the shared component is used, since approved colors on a hand-made button still miss its disabled and focus behavior.
+For a specific edit, compare before and after in place. Check affected states
+and sizes, such as wrapping and the accessible name for a label. Report any
+unintended difference or missing check and stop.
+
+Try a refresh while selecting a row, a repeated action before acknowledgement,
+and an interruption during motion where relevant. Preserve focus, selection
+by identity and a way back. Use a recording to judge timing. A screenshot
+can establish layout alone.
+
+Compare the build with the picked design at the same size, content and theme. Run [the critique guide](references/critique.md) on it. Then use it: keyboard, narrow width, slow or failed loading, reduced motion, and cancel and recovery for anything destructive. Check that the shared component is used, since approved colors on a hand-made button still miss its disabled and focus behavior.
 
 **Done when** each difference is fixed or reported, and you've named what you couldn't test.
 

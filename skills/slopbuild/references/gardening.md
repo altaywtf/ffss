@@ -17,7 +17,7 @@ Name the failure that matters. Choose the cheapest realistic check that would ca
 | A user loses work on retry | Exercise failure and recovery through the app, then reopen and inspect persisted state |
 | A cancellation races a commit | Explore the state model, replay the failing sequence against real code |
 
-Prefer real filesystems, databases, processes and clients. Fake only an unavoidable boundary. Verify that a deliberately bad input or reverted fix fails the check before claiming protection. Remove tests that repeat implementation or add no distinct failure coverage.
+Prefer real filesystems, databases, processes and clients. Fake only an unavoidable boundary. Verify that a deliberately bad input or reverted fix fails the check before claiming protection. Require [surviving proof](../../slopclean/references/tests.md#pruning-a-suite) before cutting any test.
 
 ## Keep gardening
 

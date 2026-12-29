@@ -22,6 +22,7 @@ import (
 
 type limits struct {
 	prose, total, bullets, title int
+	requireVisual                bool
 }
 
 func main() {
@@ -36,6 +37,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	footer := flags.String("footer", "", "line the body must end with, such as an attribution")
 	title := flags.String("title", "", "change-request title to check against -title-max")
 	var lim limits
+	flags.BoolVar(&lim.requireVisual, "require-visual", false, "require a visual aid when the project calls for one")
 	flags.IntVar(&lim.prose, "prose", 75, "maximum words outside tables, code, and collapsed details")
 	flags.IntVar(&lim.total, "total", 150, "maximum words including tables")
 	flags.IntVar(&lim.bullets, "bullets", 5, "maximum top-level bullets outside the validation section")
@@ -315,11 +317,14 @@ func check(body, template, before, footer string, lim limits) []string {
 
 	lines := classify(counted)
 	prose := readable(joined(lines, proseLine))
-	if !has(lines, codeLine) && !tableDivider.MatchString(joined(lines, tableLine)) && !mediaEmbed.MatchString(body) {
+	if strings.TrimSpace(counted) == "" {
+		add("empty body: describe the change")
+	}
+	if lim.requireVisual && !has(lines, codeLine) && !tableDivider.MatchString(joined(lines, tableLine)) && !mediaEmbed.MatchString(body) {
 		add("no visual aid: add a table, Mermaid diagram, short code sample, screenshot, or recording")
 	}
 	if n := countWords(prose); n > lim.prose {
-		add("%d words outside tables and code (limit %d): let the visual aid carry the facts", n, lim.prose)
+		add("%d words outside tables and code (limit %d): keep the outcome and relevant risks", n, lim.prose)
 	}
 	if n := countWords(readable(joined(lines, proseLine, tableLine))); n > lim.total {
 		add("%d words including tables (limit %d)", n, lim.total)
@@ -331,7 +336,7 @@ func check(body, template, before, footer string, lim limits) []string {
 		}
 	}
 	if bullets > lim.bullets {
-		add("%d bullets outside the validation section (limit %d): keep only risks the visual aid doesn't show", bullets, lim.bullets)
+		add("%d bullets outside the validation section (limit %d): keep the important risks", bullets, lim.bullets)
 	}
 	if match := testCount.FindString(prose); match != "" {
 		add("test count %q: CI shows results; name what the proof covers instead", match)

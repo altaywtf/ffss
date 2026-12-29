@@ -1,8 +1,9 @@
 # Skill quality
 
 What lint and evals cannot judge: whether a skill is worth routing to and
-cheap to load. Run `npx -y -p @uinaf/agent-plugin-stuff skillcheck lint --root <dir>` first on each
-dir holding `skills/`.
+cheap to load. Prefer existing lint results for the revision. When authorized
+use the installed `skillcheck lint --root <dir>` on each dir holding `skills/`.
+Report missing tools; a review doesn't authorize package installation.
 
 ## Metadata and discovery
 
@@ -28,9 +29,9 @@ dir holding `skills/`.
 
 ## Progressive disclosure
 
-- Durable detail, rubrics, and long examples go in `references/`, one hop from
-  `SKILL.md`, each with a task-shaped retrieval job. Material every path needs
-  stays inline.
+- Keep common judgment and stop conditions inline. Link distinct procedures
+  in `playbooks/` and specialist knowledge in `references/` directly from
+  `SKILL.md` where needed. A table can be enough for closely related paths.
 - Repeated deterministic work routes to the target's existing framework,
   schema, task graph, or library; otherwise to a tested module in the
   project's primary language.
@@ -62,11 +63,10 @@ Majors: vague name; synonym-stuffed description; bloated `SKILL.md`; missing
 or muddy boundaries; prose re-inventing a deterministic tool; abstract
 examples.
 
-## Fix
+## When implementation is separately authorized
 
 Fix blockers first, then the highest-impact majors, each with the smallest
 change that improves activation, decision quality, or proof. When pruning,
 measure common-path context for representative requests. After edits, rerun
-`skillcheck lint` and the repo's gate, and rerun evals when behavior was the
-thing changed. For a disputed rewrite, run a two-condition blinded comparison
-using [ablation.md](ablation.md).
+`skillcheck lint` and the repo's gate. Propose behavioral checks for changed
+behavior and a blinded [comparison](ablation.md) for disputed rewrites.

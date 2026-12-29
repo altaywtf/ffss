@@ -1,6 +1,6 @@
 ---
 name: slopaudit
-description: "Review an artifact or diff, or audit agent friction, repository maintenance and CI waste. Read-only."
+description: "Review an artifact or investigate agent behavior, skills, repositories, CI, delivery and operations. Stop at findings."
 disable-model-invocation: true
 ---
 
@@ -9,9 +9,11 @@ disable-model-invocation: true
 For a specific design, text, task or diff, follow [artifact review](references/artifact.md)
 and stop. Use the wider audit below only when requested.
 
-Find what to prune, fix, or add so the user can tell agents less and trust
-them more. The audit changes nothing in what it reads and ends in a
-discussion.
+For a wider investigation, name the outcome, suspected cause and evidence
+that could disprove it. Keep investigated systems unchanged. Replay or
+reproduce only within existing authorization, safely isolated and when it
+could settle a finding. A review alone stays observational. An audit grants
+no permission to dispatch workflows, run model trials or change production.
 
 ## Start
 
@@ -21,17 +23,19 @@ discussion.
 
    | Area | Answers | Reference |
    |---|---|---|
-   | **Agents** | Where agents struggle and which rules, skills, and tools to prune | [agents.md](references/agents.md) |
+   | **Agents** | Where agents struggle and why | [Agent behavior](references/agent-behavior.md) |
+   | **Skills** | Discovery, boundaries, evidence and context cost | [Quality](references/skills.md); [ablation](references/ablation.md) only if requested |
    | **Repos** | What shipped, what reviewers keep catching, and what a repo still carries | [repos.md](references/repos.md) |
-   | **CI** | Where runner minutes went and which runs a change could not affect | [ci.md](references/ci.md) |
+   | **CI** | What delays actionable feedback and safe merge, and what consumes runners | [CI](references/ci.md) |
+   | **Delivery and operations** | Which changes or incidents stalled and who still owns them | [Trace outcomes](playbooks/outcomes.md) |
 
-2. **Set scope.** Ask only what the ask left open: machines and harnesses,
-   owners and repos, the window (default: the last 30 days), and contexts to
-   keep out (employer or client work).
-3. **Run the picked areas.** Read each picked area's reference and no other.
-   Run independent lanes in parallel, or in turn when the harness has no
-   subagents. Each lane writes a report with evidence to a scratch directory
-   outside every repo and returns a short summary.
+2. **Set scope.** Use the named owners, repositories, hosts and period
+   (default 30 days unless the area says otherwise). Keep data within its
+   approved context. Ask only for consequential gaps.
+3. **Collect evidence.** Open only relevant material. State the population,
+   sampling method, baseline, exclusions and missing records. Compare similar
+   workloads. Check selection bias, confounders and alternative explanations.
+   Delegate only when authorized. Keep scratch outside repositories.
 
 Done when every claim cites a file and line, a count with its query, or a
 link.
@@ -39,21 +43,23 @@ link.
 ## Validate
 
 Check each finding against the current source yourself. Drop or narrow what
-doesn't hold, and drop what the user set on purpose.
+doesn't hold. Separate observations, inference and preference. State how to
+check an intervention against the same outcome. If nothing material surfaced,
+say so.
 
 ## Report
 
 Lead with a one- or two-sentence diagnosis, then ranked findings: evidence,
 smallest fix, owner. Keep each owner's private repos in that owner's section.
-End with the user's decisions as a short numbered list.
+If a decision is needed and the user wants one, name it. For findings only,
+stop with the evidence and recommendation.
 
 **Owner ladder.** Each rule or lesson gets one owner, the strongest that fits:
 
-1. Remove the wrong way to do it.
-2. A check that fails on that exact mistake (type, lint rule, schema, test,
-   local gate, then CI or a hook), with an error naming the right way.
-3. The skill or playbook for that kind of work.
-4. A global rule.
+1. Remove the opportunity or express the constraint in the interface.
+2. Use an existing check, tool or diagnostic that catches the actual mistake.
+3. Improve project guidance or the relevant specialist skill.
+4. Consider a global principle only for durable, cross-project judgment.
 
 Prefer deleting instructions and wiring existing checks over adding new ones.
 
