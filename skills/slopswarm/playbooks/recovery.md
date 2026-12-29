@@ -44,8 +44,9 @@ short handoff. Omit settled history and unrelated contingencies.
 | Confirmed absent | Once the original writer has stopped and its request can no longer complete, state what permission remains. Proceed within it without asking again. |
 | Unknown | Block the write and its dependents. Rule out both a late completion and an already accepted result missing from the listing. If unresolved, escalate to the decision maker. |
 
-**Superseded changes.** Ask the service owner to contain a prohibited
-change immediately, even while its status is unknown. Require a terminal
+**Superseded changes.** Flag the need for immediate containment to the user,
+even while the change's status is unknown. Contact the service owner only
+with authority to do so. Require a terminal
 outcome and verified state before clearing dependent work. Include the
 release condition in the handoff:
 

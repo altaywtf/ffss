@@ -91,10 +91,6 @@ each seat's stdout and stderr to its own file in that directory.
     [--model <model>] [--effort <level>] < brief.md
   ```
 
-- **Gotchas:**
-  - Inside Codex's sandbox, `claude -p` fails with `401` unless run with
-    escalated permissions.
-
 ## `codex` (OpenAI Codex CLI)
 
 - **Models:** reads the default from `~/.codex/config.toml` (omit `-m`), or

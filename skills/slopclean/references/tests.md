@@ -65,8 +65,8 @@ when a contract breaks and survives refactors
    exact export, vary it while keeping the sampled behavior unchanged.
    Confirm the surviving check runs in the gate and
    fails for that reason, then passes after restoration. Name each removed,
-   merged or skipped test and why. Offer a second model's review of the
-   deleted tests; send code to another provider only on the user's yes. A human
+    merged or skipped test and why. Use extra model reviews only when requested
+    or required. Send code to another provider only with user approval. A human
    reviews every cut that touches auth, permissions, or credentials before
    merge.
 6. **Remove proven duplicates.** Run kept files shuffled and individually
