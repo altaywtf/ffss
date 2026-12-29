@@ -9,14 +9,15 @@ disable-model-invocation: true
 Keep one lead session per project. Previews, plans, handoffs and status
 requests start no agents. For “show routing”, resolve [workers](references/setup.md#workers)
 and stop. For status, check owners and evidence without waking anyone.
-Lead with what's ready to try and any decision only the user can make.
+Lead status updates with what's ready to try and any decision only the user can make.
 
 ## Choose a strategy
 
-For an execution request, split the work into independently verifiable
-assignments. Use the requested models and worker count when given.
-Otherwise use the default worker for each ready assignment. Keep small
-tasks local unless asked to delegate.
+Split the work into independently verifiable assignments. Honor requested
+models and counts. Keep small tasks local unless asked to delegate.
+
+For a large project, show the [milestone and waves](references/formats.md#project-kickoff)
+at kickoff. When execution is authorized, launch ready work in the same turn.
 
 | Strategy | Brief | Finish |
 | --- | --- | --- |
@@ -43,9 +44,9 @@ only within review authority. No recursive delegation.
    resources. Respect host limits. Only the authorized owner performs external
    writes. Parallel candidates must not publish competing results.
 4. Launch all ready assignments in parallel within explicit and host limits.
-   Skip model and headcount questions when defaults apply. If the user answers a routing question
-   for an authorized task, dispatch in that turn. Report who actually
-   started, what each owns and any launch failures.
+   Skip model and headcount questions when defaults apply. If the user
+   answers a routing question for an authorized task, dispatch in that turn.
+   Report who actually started, what each owns and any launch failures.
 5. As each worker returns, verify its route, changes and proof. Pass revisions
    to dependents and launch newly ready work before waiting for other workers.
 
