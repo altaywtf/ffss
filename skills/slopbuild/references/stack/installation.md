@@ -15,9 +15,9 @@
    skills without editing their bodies. Follow the project's test policy;
    module tracking can miss templates, file reads and spawned binaries.
 5. Verify source records, paths and companion files. Check one matching and
-   one nonmatching task per skill. Prove the lint gate fails on a temporary
-   violation and passes after removing it. Report what was reused, installed,
-   tested or left unverified.
+   one nonmatching task per skill. For each new lint gate, start from a
+   passing baseline, verify a temporary violation fails and restore the
+   passing state. Report what was reused, installed, deferred or unverified.
 
 ## Example
 
