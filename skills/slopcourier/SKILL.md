@@ -18,13 +18,21 @@ Start where the request starts, stop where it stops:
 
 | Request | Lanes |
 |---|---|
-| open, update, or ship a PR | [Open](playbooks/open.md), [Babysit](playbooks/babysit.md) until `ready`, [Merge](#merge) when authorized, [After merge](#after-merge) |
+| edit only the title, description or other metadata | [Edit](#edit), read back the change and stop. |
+| open a PR, update its code or ship it | [Open](playbooks/open.md), [Babysit](playbooks/babysit.md) until `ready`, [Merge](#merge) when authorized, [After merge](#after-merge) |
 | watch or address feedback | [Babysit](playbooks/babysit.md). Observation alone grants no change authority. |
 | merge an existing PR | Check [readiness](playbooks/babysit.md#ready), then [merge](#merge) and follow the resulting runs. |
 | a merged PR, direct push, or dispatched workflow | [After merge](#after-merge) |
 
-Every PR or MR create or edit runs [Open](playbooks/open.md) steps 3 to 7,
-even when another skill or harness asked for the PR. Visual aids follow
+## Edit
+
+Read the current fields. Change only the ones requested. For a title alone
+use [Open](playbooks/open.md) step 3 and submit only the title. For a body
+edit use steps 4–7 with the resulting title. Preserve unrelated text, links
+and attribution. Verify the published fields. A metadata edit alone starts
+no branch work, watch or review.
+
+Visual aids follow
 [visual-evidence.md](references/visual-evidence.md), including when posting
 media in issue and review comments. Verify the published embeds after upload.
 
@@ -32,6 +40,7 @@ media in issue and review comments. Verify the published embeds after upload.
 
 Recover merge authority from the request, project policy and applicable
 standing permissions. Respect narrower limits on build, fix or ship requests.
+Use existing authorization to queue or merge without asking again.
 An open, update or babysit request alone does not authorize merging.
 
 Stop at `ready` without merge authority.
