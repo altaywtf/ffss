@@ -22,7 +22,7 @@ test("grilling ships with Matt Pocock's MIT notice", () => {
 test("the installed plugin has both defaults and only ship loads implicitly", () => {
   assert.deepEqual(readdirSync(resolve(root, "rules")).sort(), ["principles.md", "working-with-me.md"]);
   const skills = readdirSync(resolve(root, "skills")).sort();
-  assert.deepEqual(skills, ["audit", "build", "clean", "council", "design", "ship", "swarm", "think", "verify", "write"]);
+  assert.deepEqual(skills, ["audit", "build", "clean", "council", "design", "papercuts", "ship", "swarm", "think", "verify", "write"]);
   for (const name of skills) {
     const base = resolve(root, "skills", name);
     const manual = name !== "ship";

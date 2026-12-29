@@ -1,0 +1,7 @@
+interface:
+  display_name: "papercuts"
+  short_description: "Record recurring tool and workflow problems privately"
+  default_prompt: "Use $papercuts to check this project's reporting settings and record the problem if authorized. Continue unrelated work."
+
+policy:
+  allow_implicit_invocation: false

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Build
 
-For incidental tool failures, stale guidance or flaky checks, see [Papercuts](../../playbooks/papercuts.md).
+For incidental tool failures, stale guidance or flaky checks, see [Papercuts](../papercuts/SKILL.md).
 Keep fixes separate from the main change.
 
 ## Find the owner
