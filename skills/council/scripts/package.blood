@@ -1,0 +1,5 @@
+Package {
+    name: "scope"
+    toolchain: "0.0.26"
+    entry: "scope.main"
+}

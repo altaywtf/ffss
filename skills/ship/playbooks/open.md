@@ -32,12 +32,19 @@
    the configured disclosure and its placement, including on edits.
 6. **Bodycheck.** Cuts keep every fact: the bug, its cause, and each risk.
    Apply the [prose checks](../../write/references/prose.md) to `body.md`.
-   Then, from the target repo, run
-   `go run <this skill's dir>/scripts/bodycheck/main.go -title "<title>" <path-to-body.md>`.
+   Build [bodycheck](../scripts/bodycheck/main.blood) with Blood 0.0.26
+   into the private scratch directory. Run it from the target repo so it
+   finds that repo's template:
+
+   ```sh
+   (cd "$skill_dir/scripts/bodycheck" && blood pkg fetch && blood build -o "$scratch/bodycheck")
+   "$scratch/bodycheck" -title "$title" "$scratch/body.md"
+   ```
+
    Add `-require-visual` before the path if required by policy or template.
    See `bodycheck -h` for `-before`, `-template`, and `-footer` flags. Fix
    what it flags and rerun until it exits 0, or explain why a flag is wrong.
-   No Go: say `bodycheck` did not run.
+   If Blood is unavailable, say `bodycheck` did not run.
 7. **Submit the checked file.** Use the full scratch path in
    `gh pr create --body-file body.md` or
    `gh pr edit --body-file body.md`; on GitLab,

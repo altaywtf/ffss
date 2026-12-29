@@ -1,0 +1,75 @@
+namespace scope
+
+priv struct Invalid { reason: str }
+
+priv fn closest(dir: str, root: str, keys: Map<str, str>) -> Option<str> {
+    let path = dir.clone()
+    loop {
+        if keys.lookup(path) is .Some(key) { return .Some(key.clone()) }
+        if path == root || path == "/" { return .None }
+        path = std.path.parent(path) ?? return .None
+    }
+}
+
+priv fn select(target: str, keys: Vec<str>) -> Option<str> needs { std.sys.Fs, std.sys.Env, std.sys.Process }
+    fails { Invalid, std.sys.IoError, std.sys.Nonzero } {
+    let entries: Map<str, str> = Map.new()
+    for key in keys {
+        for mark in ["*", "?", "{", "}", "[", "]"] {
+            if key.contains(mark) { fail Invalid { reason: "Unsupported glob: $key" } }
+        }
+        let path = key.clone()
+        if key.starts_with("~/") {
+            let home = std.sys.Env.var_non_empty("HOME") ?? fail Invalid { reason: "Missing HOME" }
+            path = "$home/${key[2..]}"
+        }
+        if !path.starts_with("/") { fail Invalid { reason: "Expected absolute directory: $key" } }
+        if !std.sys.Fs.exists(path)? { continue }
+        let dir = std.sys.Fs.resolve(path)?
+        if std.sys.Fs.stat(dir)?.kind != .Dir { fail Invalid { reason: "Expected directory: $key" } }
+        if entries.contains(dir) { fail Invalid { reason: "Duplicate scope: $key" } }
+        entries.insert(dir, key.clone())
+    }
+    let dir = std.sys.Fs.resolve(target)?
+    if std.sys.Fs.stat(dir)?.kind != .Dir { dir = std.path.parent(dir) ?? "/" }
+    let root = dir.clone()
+    while !std.sys.Fs.exists("$root/.git")? {
+        if root == "/" { return closest(dir, root, entries) }
+        root = std.path.parent(root) ?? "/"
+    }
+    let local = closest(dir, root, entries)
+    if local.is_some() { return local }
+
+    // Git reports the main worktree first. Keep inherited Git paths out of this lookup.
+    let git = std.sys.command("git")
+    git.args = ["worktree", "list", "--porcelain", "-z"]
+    git.cwd = root.clone()
+    git.env = .Some(["$name=$v" for name in ["PATH", "HOME"] if std.sys.Env.var(name) is .Some(v)])
+    let first = std.sys.Process.run(git)?.stdout.split("\0")[0]
+    if !first.starts_with("worktree /") { fail Invalid { reason: "Cannot identify main worktree" } }
+    let main = std.sys.Fs.resolve(first[9..].clone())?
+    if main == root || !std.sys.Fs.exists("$main/.git")? { return .None }
+    let mapped = "$main${dir[root.len()..]}"
+    let parent = mapped.clone()
+    while parent != main {
+        if std.sys.Fs.exists("$parent/.git")? { return .None }
+        parent = std.path.parent(parent) ?? return .None
+    }
+    closest(mapped, main, entries)
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.is_empty() { std.sys.Stdio.eprintln("usage: scope TARGET [KEY ...]"); return 2 }
+        try {
+            let result = select(args[0], args.slice(1, args.len()))?
+            std.sys.Stdio.write_out("${std.json.encode(result)}\n")?
+            0
+        } catch {
+            Invalid { reason } => { std.sys.Stdio.eprintln(reason); 2 },
+            std.sys.IoError { path, .. } => { std.sys.Stdio.eprintln("Cannot resolve $path"); 2 },
+            std.sys.Nonzero { .. } => { std.sys.Stdio.eprintln("Cannot list Git worktrees"); 2 },
+        }
+    }
+}

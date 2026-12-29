@@ -1,0 +1,106 @@
+namespace board
+
+priv const BOARD_CSS: str = r##"
+.board{padding:20px;border-radius:var(--radius-md);font-size:13px;line-height:1.3}
+.board a{color:inherit;text-decoration:none}
+.lbl{display:flex;gap:8px;margin:0 0 12px;font-size:10px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--fg-subtle)}
+.lbl .n{color:var(--fg-faint)}
+.lbl a:hover{color:var(--fg)}
+.lbl .stall{color:var(--warn)}
+.flow{margin:0 0 20px;font-size:11px;color:var(--fg-subtle)}
+.needs a{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border-soft)}
+.needs a:first-of-type{border-top:0;padding-top:0}
+.needs .k{min-width:9ch;font-size:11px;color:var(--fg-subtle)}
+.needs .q{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.needs .r{font-size:11px;color:var(--fg-subtle);white-space:nowrap}
+.needs a:hover .q{color:var(--fg-strong)}
+.band{display:flex;flex-wrap:wrap;gap:0 32px;padding-top:20px;margin-top:24px;border-top:1px solid var(--border-soft)}
+.band:first-child{margin-top:0}
+.epic{max-width:100%;overflow-x:auto}
+.canvas{position:relative}
+.canvas .card{position:absolute}
+.loose{display:flex;flex-wrap:wrap;gap:16px}
+.canvas+.loose{margin-top:16px}
+.edges{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.e{fill:none;stroke:var(--neutral-700);stroke-width:1}
+.e.stacked{stroke:var(--neutral-500);stroke-width:1.5}
+.head{fill:var(--neutral-700)}
+.head.stacked{fill:var(--neutral-500)}
+.card{flex:none;box-sizing:border-box;width:200px;height:80px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg-raised);border:1px solid var(--border);border-radius:5px;transition:border-color var(--duration-fast) var(--ease-snappy)}
+.card.pr{border-style:dashed}
+.card.needs-you{border-color:color-mix(in srgb,var(--warn) 35%,var(--border))}
+.card.done{opacity:.42}
+.card.queued .t{color:var(--fg-muted)}
+.card:hover{border-color:var(--border-hover)}
+.st{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--fg-subtle)}
+.t,.m{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t{color:var(--fg)}
+.m{font-size:11px;color:var(--fg-subtle)}
+"##
+
+priv const DECIDE_CSS: str = r##"
+.board{box-sizing:border-box;min-height:100vh;padding:20px;font-size:13px;line-height:1.4}
+.board>*{max-width:680px}
+.board a{color:inherit;text-decoration:none}
+.lbl{display:flex;gap:8px;margin:0 0 12px;font-size:10px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--fg-subtle)}
+.lbl .n{color:var(--fg-faint)}
+.card{box-sizing:border-box;margin:0 0 12px;padding:12px 14px;background:var(--bg-raised);border:1px solid color-mix(in srgb,var(--warn) 35%,var(--border));border-radius:5px}
+.card .h{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--fg-subtle)}
+.card .h:hover{color:var(--fg)}
+.card .r{margin-left:auto}
+.q{margin:8px 0;color:var(--fg)}
+ol{margin:0;padding-left:20px;color:var(--fg-subtle)}
+li.rec{color:var(--fg)}
+.tag{font-size:10px;color:var(--warn)}
+pre{margin:0;padding:12px 14px;background:var(--bg-raised);border:1px solid var(--border);border-radius:5px;font-size:12px;white-space:pre-wrap;user-select:all}
+.band{margin-top:24px}
+"##
+
+priv const BASE_CSS: str = r##"@font-face{font-family:"Berkeley Mono";font-style:normal;font-weight:100 900;font-display:swap;src:local("Berkeley Mono"),local("BerkeleyMono-Regular"),url("https://cdn.uinaf.dev/fonts/berkeley-mono/variable/web/berkeley-mono-variable.woff2") format("woff2-variations")}
+:root{color-scheme:dark;--font-mono:"Berkeley Mono",ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;--bg:rgb(10,10,10);--bg-raised:rgb(23,23,23);--fg:rgb(229,229,229);--fg-strong:rgb(245,245,245);--fg-muted:rgb(163,163,163);--fg-subtle:rgb(128,128,128);--fg-faint:rgb(82,82,82);--neutral-500:rgb(115,115,115);--neutral-700:rgb(64,64,64);--border:rgb(38,38,38);--border-soft:rgba(38,38,38,.9);--border-hover:rgb(115,115,115);--accent:#d4ff3f;--ok:#7fd996;--warn:#d9c878;--error:#e07a8b;--radius-md:6px;--tracking-caps:.08em;--duration-fast:160ms;--ease-snappy:cubic-bezier(.22,1,.36,1)}
+html,body{margin:0;background:var(--bg)}
+.uinaf,.uinaf *,.uinaf *::before,.uinaf *::after{box-sizing:border-box}
+.uinaf{background:var(--bg);color:var(--fg);font-family:var(--font-mono);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.uinaf ::selection{background:var(--accent);color:var(--bg)}
+.u-dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:999px;background:var(--fg-subtle)}
+.u-dot--ok{background:var(--ok)}
+.u-dot--warn{background:var(--warn)}
+.u-dot--error{background:var(--error)}
+.u-dot--live{background:var(--accent);box-shadow:0 0 10px rgba(212,255,63,.45)}"##
+
+priv const FIELDS: str = r##"
+fragment fields on Issue {
+  id number title url state updatedAt
+  repository { nameWithOwner }
+  labels(first: 20) { nodes { name } }
+  subIssues(first: 1) { totalCount }
+  assignees(first: 1) { totalCount }
+  linkedBranches(first: 1) { totalCount }
+  blockedBy(first: 20) { totalCount nodes { number state repository { nameWithOwner } } }
+  closedByPullRequestsReferences(first: 20, includeClosedPrs: true) {
+    totalCount
+    nodes {
+      number title url state isDraft baseRefName headRefName headRepository { nameWithOwner } repository { nameWithOwner }
+      updatedAt
+      reviewRequests(first: 20) { nodes { requestedReviewer { ... on User { login } } } }
+      timelineItems(itemTypes: [REVIEW_REQUESTED_EVENT], last: 20) {
+        nodes { ... on ReviewRequestedEvent { createdAt requestedReviewer { ... on User { login } } } }
+      }
+    }
+  }
+  comments(last: 10) { nodes { body } }
+  timelineItems(itemTypes: [LABELED_EVENT], last: 20) { nodes { ... on LabeledEvent { createdAt label { name } } } }
+}"##
+
+priv const LEDGER: str = r##"body createdAt updatedAt repository { nameWithOwner } userContentEdits(last: 30) { nodes { editedAt diff } }"##
+
+priv const ROOT_QUERY: str = r##"query($owner: String!, $name: String!, $number: Int!) {
+  viewer { login }
+  repository(owner: $owner, name: $name) {
+    issue(number: $number) { title url @ledger@ subIssues(first: 100) { pageInfo { hasNextPage } nodes { ...fields } } }
+  }
+}"##
+
+priv const EPIC_QUERY: str = r##"query($id: ID!) {
+  node(id: $id) { ... on Issue { @ledger@ subIssues(first: 100) { pageInfo { hasNextPage } nodes { ...fields } } } }
+}"##

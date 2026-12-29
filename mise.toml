@@ -1,0 +1,27 @@
+[tools]
+"github:anomalyco/blood" = "v0.0.26"
+
+[settings]
+lockfile = true
+
+[tasks.verify]
+run = """
+set -eu
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+export FFSS_BIN="$build"
+for dir in skills/council/scripts skills/ship/scripts/bodycheck skills/swarm/scripts/board test; do
+  (
+    cd "$dir"
+    blood pkg fetch
+    blood check
+    blood lint
+    blood test
+    case "$dir" in
+      test) ;;
+      skills/council/scripts) blood build -o "$build/scope" ;;
+      *) blood build -o "$build/$(basename "$dir")" ;;
+    esac
+  )
+done
+"""

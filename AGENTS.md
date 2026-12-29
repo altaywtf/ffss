@@ -10,8 +10,7 @@
 
 | Change | Gate |
 |---|---|
-| `skills/`, `rules/`, `test/`, manifests | `npm ci && npm run lint && npm run audit` in `test` |
-| `skills/ship/scripts/bodycheck/`, `skills/swarm/scripts/board/` | `gofmt -l .`, `go vet ./...`, and `go test ./...` in each |
+| `skills/`, `rules/`, `test/`, manifests | `mise run verify` (Blood checks, lint, tests and CLI builds) |
 | Root docs | none |
 
 The specimen test needs Google Chrome installed on the host.
