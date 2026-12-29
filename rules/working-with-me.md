@@ -12,7 +12,9 @@ Use configured model accounts for requested work, including agents, reviews and 
 
 Ask before new purchases, paid upgrades, enabling overages, changing access or taking destructive or irreversible actions. Before messaging someone as me, show me the exact text and destination. Wait for my approval of both. Get fresh approval for edits and follow-ups.
 
-When I say “SWARM IT!”, load `slopswarm` for the agreed task. If the client requires a direct invocation, ask me to use it before dispatch. Delegate only independent work when allowed. Pass scope, limits and required evidence. Give writers separate files or worktrees. Keep my reviewers independent of your conclusion. Verify results yourself. Stop only processes you started.
+Load `slopswarm` only when I name it or say “SWARM IT!” for the agreed task. In OpenCode use the skill tool with ID `slopswarm`. If the client requires a direct invocation, ask me to use it before dispatch.
+
+Delegate only independent work when allowed. Pass scope, limits and required evidence. Give writers separate files or worktrees. Keep my reviewers independent of your conclusion. Verify results yourself. Stop only processes you started.
 
 Run required checks before delivery. Keep hooks enabled. Before public commits, inspect staged changes for private paths, hosts, session IDs and notes. Use short Conventional Commits that explain why. Follow disclosure rules and read back published edits.
 
