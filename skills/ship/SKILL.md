@@ -1,6 +1,6 @@
 ---
 name: ship
-description: "Everything about a pull request (PR, MR): open it, write or tighten its title or description, answer review or CI feedback, merge it, and watch runs after a merge, push or dispatch. Load before the first step, even for \"just merge it\" or when you only write the commands."
+description: "Handle pull requests (PRs, MRs) and follow CI. Use when drafting, opening, editing, reviewing, watching or merging a PR, handling feedback or following runs after a merge, push or dispatch. Load before the first step, including commands-only requests. Skip general Git questions and local code reviews unrelated to a PR."
 ---
 
 # Ship
@@ -9,7 +9,7 @@ description: "Everything about a pull request (PR, MR): open it, write or tighte
 
 | Request | What to do |
 | --- | --- |
-| Draft a description | Follow [Open](playbooks/open.md) steps 3–6 and return the draft. |
+| Draft a description | Follow [Open](playbooks/open.md) steps 3–6 and return the draft without editing or watching the PR. |
 | Review | Report findings and stop. |
 | Write commands | Return the commands unexecuted. |
 | Edit metadata | [Edit](#edit) the requested fields, verify and stop. |
@@ -46,6 +46,7 @@ Use the host in the PR link, falling back to `git remote get-url origin`.
 - Preserve narrower limits on build, fix and ship requests.
 - For open, update or watch requests alone, stop at `ready`.
 - Use existing merge or queue approval without asking again.
+- Without merge authority, stop at `ready`.
 
 ### Verify the final revision
 

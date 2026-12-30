@@ -44,7 +44,9 @@ overrides:
   Use `preferred_harness` to try a route first, or `harness` to require it.
   When the named harness is the [current app](#native-subagents), use its native subagents, never its CLI.
   Otherwise use its CLI.
-  If that route is unavailable, report the seat as missing.
+  If a required `harness` is unavailable, report the seat as missing.
+  If only the preferred harness is unavailable, try the default routes for the same model, provider and effort.
+  A provider refusal stops rerouting.
   A seat with `harness` and no `model` uses that harness's default model.
   A direct user instruction overrides saved routing for this run.
   Preserve unrelated settings on save.

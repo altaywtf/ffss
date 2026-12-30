@@ -71,6 +71,7 @@ Distinguish proposals from actual launches.
 - Assign one editor per shared file.
 - Isolate ports, caches, devices and data before serializing scarce resources.
 - Reserve external writes and publication for the authorized owner.
+  Parallel candidates must not publish competing results.
 
 ### Launch and verify
 

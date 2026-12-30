@@ -14,7 +14,10 @@
 
 - [Engineering](../../build/SKILL.md): implementation, architecture, systems, operational behavior, verification.
 - [Design](../../design/SKILL.md): whether a feature earns its place, how the flow works and how it looks.
-- [Writing](../../write/references/writing.md): anything a person must read, including copy, errors and technical explanations.
+- [Writing](../../write/SKILL.md#choose-a-guide): choose the guide for the text under review.
+  For instructions, check [agent files](../../write/references/agent-files.md).
+  For guides and runbooks, also check [documentation](../../write/references/docs.md).
+  For a skill, check [skill quality](skills.md) within the requested scope.
 
 - If a sibling is unavailable, name the missing coverage.
 - Follow one real task across the available guides.

@@ -45,8 +45,8 @@ Otherwise proceed as soon as the run is authorized and every seat resolves.
 - Check usage or ask about prices, allowances, budgets or reset windows only on request.
 - Catalog prices alone leave a seat eligible.
 - If a provider refuses a seat, report the blocker without asking for quota or changing routes.
-- Before dispatch, hold the affected roster.
-- After dispatch, continue with the remaining reviewers.
+  If the refusal comes before dispatch, hold the affected roster.
+  If it comes after dispatch, continue with the remaining reviewers.
 
 ## Prepare one private brief
 

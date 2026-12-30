@@ -23,7 +23,8 @@
 - Video embeds as a bare URL on its own line.
   No `![]()`, no alt text.
 - `--attach` doesn't work with `--web` or `--dry-run`.
-  Retry a failed upload with `gh pr edit --attach`.
+  After an uncertain upload, read back the target before retrying.
+  Use `gh pr edit --attach` only for a confirmed missing PR attachment.
 - GitHub App installation tokens get a 404 from the upload endpoint ([cli/cli#14309](https://github.com/cli/cli/issues/14309)); fall through to [No upload route](#no-upload-route).
 
 ## GitLab
@@ -48,6 +49,7 @@ Paste the response's `markdown` field into the description or a comment.
 ## No upload route
 
 - Paste the decisive excerpt as fenced, sanitized text, or link an artifact the forge already hosts (CI artifact, check run).
-- If nothing works, deliver without the aid and say so.
+- If a required visual is still missing, report the blocker and stop before submission.
+- If an optional aid is unavailable, deliver without it and say so.
 
 Selection adapted from [HumanLayer's show-me skill](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md).

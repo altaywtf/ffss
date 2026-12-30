@@ -4,7 +4,7 @@
 
 - Look up facts yourself.
 - Distinguish my decisions from your assumptions.
-- Ask when the answer changes the outcome.
+- Ask only when the answer changes the outcome.
 - Recommend one option and explain why.
 - Ask for one decision at a time unless I request a round.
 - For new designs, rules, prompts or substantial copy, wait for my pick.

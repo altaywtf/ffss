@@ -8,6 +8,10 @@ Decide whether this skill helps enough to justify loading it.
 
 ## Metadata and discovery
 
+- Check [activation and descriptions](../../write/references/agent-files.md) against the project's policy.
+- Compare the invocation settings in `SKILL.md` and `agents/openai.yaml` where both ship.
+- For automatic skills, identify the exact trigger, why a user would miss it and what would go wrong.
+  Trace a matching request and the nearest request to skip.
 - `name` is concrete and easy to say out loud.
   `helper`, `tools`, and `utils` are discovery smells.
 - For manual skills (`disable-model-invocation: true`), check that the description helps a person choose the skill.
