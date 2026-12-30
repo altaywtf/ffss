@@ -1,6 +1,6 @@
 ---
 name: think
-description: "Explore an idea, challenge a premise, grill me on decisions, revisit a proposal or plan a project."
+description: "Explore an idea, refine a product, challenge a premise, grill me on decisions, revisit a proposal or plan a project."
 disable-model-invocation: true
 ---
 
@@ -22,6 +22,7 @@ Who has the problem, what happens today, and what would count as better?
 | Request | How to proceed |
 | --- | --- |
 | Explore | Identify competing interpretations. Find the terms practitioners use, including in adjacent fields. Show where a comparison breaks. |
+| Refine a product | Use the [craft playbook](playbooks/craft.md) when choosing a direction or when using the result exposes a weakness. |
 | Challenge | State the strongest reason for the idea, then try to disprove the premise it relies on. Consider doing nothing or removing the need. |
 | Revisit | Recover the original purpose. Separate today's evidence from assumptions about the original decision. Compare keeping, revising and retiring it. |
 | Grill me | Follow the [interview](playbooks/grilling.md). Stop at decisions. |
