@@ -47,9 +47,10 @@ blood run -- github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <snapshot.j
 
 Keep the ledger in the epic issue.
 Update each `## Lane <name>` checklist in place.
-Use one line per issue with evidence and stage: `landed`, `deployed`, `proven`, or `waived` when nothing deploys.
+Use one line per issue. Replace `running` with the delivery stage and evidence: `landed`, `deployed`, `proven`, or `waived` when nothing deploys.
 
 ```markdown
+- [ ] #11 running
 - [x] #12 proven: smoke 4411 passes in production
 - [ ] #14 landed: #20 merged, promote pending
 - [ ] #31 needs-user: conflict banner or silent merge?

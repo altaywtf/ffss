@@ -102,12 +102,17 @@ priv fn stages(body: str) -> Map<str, Delivery> fails { regex.Refused } {
     result
 }
 
-priv fn deliveries(page: Ledger, mut into: Map<str, Delivery>) fails { regex.Refused } {
+priv fn read_ledger(page: Ledger, mut group: Group) fails { regex.Refused } {
+    let running = regex.Matcher.compile(r"(?m)^[ \t]*[-*] \[ \] #(\d+) running(:[^\n]*)?[ \t]*\r?$", regex.CompileOptions {})?
+    for c in running.captures_all(page.body) {
+        let number = c.text(page.body, 1) ?? continue
+        let _ = group.running.insert("${page.repository.name}#$number")
+    }
     let current = stages(page.body)?
     let history = [stages(edit.diff)? for edit in page.user_content_edits.nodes]
     for number in current.keys_view() {
         let key = "${page.repository.name}#$number"
-        if into.contains(key) { continue }
+        if group.ledger.contains(key) { continue }
         let d = current.get(number) ?? continue
         d.since = page.created_at.clone()
         for i in 0..history.len() {
@@ -116,7 +121,7 @@ priv fn deliveries(page: Ledger, mut into: Map<str, Delivery>) fails { regex.Ref
             if old.stage != d.stage { break }
             d.since = page.user_content_edits.nodes[i].at.clone()
         }
-        into.insert(key, move d)
+        group.ledger.insert(key, move d)
     }
 }
 
@@ -151,13 +156,16 @@ priv fn asks(issue: Issue) -> bool {
     false
 }
 
-priv struct Group { epic: Epic, issues: Vec<Issue> = [], ledger: Map<str, Delivery> = Map.new() }
+priv struct Group {
+    epic: Epic, issues: Vec<Issue> = [],
+    running: Set<str> = Set.new(), ledger: Map<str, Delivery> = Map.new(),
+}
 
 priv fn descendants(parent: Issue, mut group: Group, mut seen: Set<str>) needs { GitHub } fails { Invalid, regex.Refused } {
     if !seen.insert(parent.id.clone()) { fail Invalid { reason: "repeated sub-issue ${parent.id}" } }
     let page = fetch(.Epic(parent.id.clone()))?.node ?? fail Invalid { reason: "missing issue ${parent.id}" }
     if page.sub_issues.page.more { fail Invalid { reason: "${parent.id} has more than 100 sub-issues" } }
-    deliveries(page, mut group.ledger)?
+    read_ledger(page, mut group)?
     for child in page.sub_issues.nodes {
         group.issues.push(child.clone())
         if child.sub_issues.count > 0 { descendants(child, mut group, mut seen)? }
@@ -179,7 +187,7 @@ priv fn groups(top: Ledger, id: str) -> Vec<Group> needs { GitHub } fails { Inva
     }
     let result: Vec<Group> = []
     if !root.issues.is_empty() || nested.is_empty() {
-        deliveries(top, mut root.ledger)?
+        read_ledger(top, mut root)?
         result.push(move root)
     }
     for g in nested { result.push(g.clone()) }
@@ -224,7 +232,8 @@ priv fn issue_node(s: Issue, group: Group, blocked: bool) -> Node fails { regex.
         n.state = "needs-you"
         n.need = .Some(move need)
     } else if blocked { n.state = "blocked" }
-    else if s.closed_by_pull_requests_references.count == 0 && s.assignees.count == 0 && s.linked_branches.count == 0 { n.state = "queued" }
+    else if !group.running.contains(id) && s.closed_by_pull_requests_references.count == 0
+        && s.assignees.count == 0 && s.linked_branches.count == 0 { n.state = "queued" }
     if group.ledger.lookup(id) is .Some(d) {
         n.delivery = .Some(d.clone())
         if finished(d.stage) { n.state = "done"; n.need = .None }

@@ -98,6 +98,39 @@ test "GitHub keeps nested issues, viewer reviews, ledger history and cross-epic 
     }
 }
 
+test "an unchecked running entry keeps an unassigned issue in flight without claiming delivery" {
+    provide { std.sys.Host, Recorded } {
+        let .Some(page) = fetch(.Epic("T"))?.node else { assert false; return }
+        let issue = page.sub_issues.nodes[2].clone()
+        assert issue.number == 16 && issue.assignees.count == 0 && issue.linked_branches.count == 0
+        assert issue.closed_by_pull_requests_references.count == 0
+        page.sub_issues.nodes = [issue.clone()]
+        page.repository = issue.repository.clone()
+        page.body = "- [ ] #16 running"
+        let group = groups(page, "acme/app#1")?[0].clone()
+        let n = issue_node(issue, group, false)?
+        assert n.state == "running" && n.delivery == .None
+        let b = Board { title: "Test", epics: [group.epic.clone()], nodes: [n] }
+        assert status(b, stamp("2026-11-21T12:00:00Z")).flow == "WIP 1"
+        assert issue_node(issue, group, true)?.state == "blocked"
+        issue.state = "CLOSED"
+        assert issue_node(issue, group, false)?.state == "done"
+        issue.state = "OPEN"
+        for body in ["- [x] #16 running", "- [ ] #16 running-late", "- [ ] #160 running", "#16 running"] {
+            page.body = body.clone()
+            assert issue_node(issue, groups(page, "acme/app#1")?[0], false)?.state == "queued"
+        }
+        page.body = "- [ ] #16 running: local work"
+        let active = groups(page, "acme/app#1")?[0].clone()
+        assert issue_node(issue, active, false)?.state == "running"
+        issue.labels.nodes.push(Label { name: "needs-user" })
+        assert issue_node(issue, active, false)?.state == "needs-you"
+        issue.labels.nodes = []
+        page.repository.name = "other/app"
+        assert issue_node(issue, groups(page, "other/app#1")?[0], false)?.state == "queued"
+    }
+}
+
 test "card labels distinguish siblings without splitting UTF-8" {
     let members: Vec<Node> = []
     for (id, title, repo) in [("a", "Played state: setting", "acme/web"), ("b", "Played state: setting", "acme/tv"),

@@ -19,6 +19,7 @@ A sub-issue with children becomes an epic; the rest group under the root.
 - The last question in the comments supplies the question and the following list items supply its options.
   Mark the preferred option with `(recommended)`.
 - A review request for the signed-in user also requires their attention.
+- `- [ ] #12 running` shows work on an open issue before it has an assignee, linked branch or PR. Blockers and requests for a decision still take priority.
 - An epic's checklist line `#12 proven: <evidence>` sets that issue's delivery from the edit that recorded the stage.
 - The latest issue, pull request or stage change sets the epic's activity time.
 
