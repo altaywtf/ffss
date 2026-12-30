@@ -45,9 +45,8 @@ blood run -- github [-cap <N>] [-stall 2h] <owner/repo> <root issue> <snapshot.j
 
 ## Ledger
 
-Keep the ledger in the epic issue.
-Update each `## Lane <name>` checklist in place.
-Use one line per issue. Replace `running` with the delivery stage and evidence: `landed`, `deployed`, `proven`, or `waived` when nothing deploys.
+With write authority, the lead updates each `## Lane <name>` checklist in the epic as workers report progress.
+Mark an issue `running` when work starts. On the same line, replace `running` with the delivery stage and evidence: `landed`, `deployed`, `proven`, or `waived` when nothing deploys.
 
 ```markdown
 - [ ] #11 running
