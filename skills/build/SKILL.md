@@ -1,6 +1,6 @@
 ---
 name: build
-description: "Choose an engineering approach, diagnose failures, implement or migrate behavior, and build test labs or benchmarks."
+description: "Choose an engineering approach, diagnose failures, implement or migrate behavior, design CI, and build test labs or benchmarks."
 disable-model-invocation: true
 ---
 
@@ -22,6 +22,7 @@ Keep fixes separate from the main change.
 | Compare approaches | Use [empirical research](playbooks/research.md) for consequential choices. |
 | Migrate | Follow [migration and upkeep](references/gardening.md). Give the old path a retirement condition. |
 | Optimize | Check equivalent results, measure the bottleneck and rerun the same [benchmark](references/bench.md). |
+| Set up or speed up checks | Follow [engineering feedback and CI](playbooks/ci.md) from an everyday edit through release. |
 | Bootstrap | [Choose stack tools](references/stack/catalog.md) from the code in use. Only [install](references/stack/installation.md) when requested. Preserve existing local choices. |
 
 ## Model the domain first
@@ -97,7 +98,7 @@ Keep fixes separate from the main change.
 | Test a product you can't yet break on purpose | [The lab](references/lab.md) |
 | Add a benchmark, claim a speedup or change a hot path | [The bench](references/bench.md) |
 | Prepare a repository for agents: guide, lifecycle, gates | [Agent readiness](https://altay.wtf/agent-readiness) |
-| Set rulesets, CI, releases or deploys | [GitHub setup](https://altay.wtf/github-setup) |
+| Set rulesets, CI, releases or deploys | [Engineering feedback and CI](playbooks/ci.md) and [GitHub setup](https://altay.wtf/github-setup) |
 | Give a task a credential | [Agent secrets](https://altay.wtf/agent-secrets) |
 
 - When creating a repository, give it a recognizable project icon.

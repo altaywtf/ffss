@@ -9,7 +9,10 @@
 - Start with the decision most likely to change the plan.
   Show a rough cut early.
 - Pick the form that fits the question.
-  Prototype when trying it would settle the choice.
+- For a visual comparison, put the current result and alternatives side by side with the same content.
+- Show a recording when timing matters.
+  Offer a working prototype when the user needs to control the interaction.
+- For a developer workflow, show the caller's code or a terminal session through failure and recovery.
 - Follow the project's design guidance.
 - Put evidence beside each choice.
   Separate observations from estimates, and open choices from settled ones.

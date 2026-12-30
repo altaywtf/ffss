@@ -61,6 +61,8 @@ Distinguish proposals from actual launches.
 - Keep short research in the conversation if that suffices.
 - Get approval before creating tracker structure.
 - Give each worker the intended outcome, prior decisions and exact target.
+- When extending an approved example, point to the version to match and name the behavior to preserve.
+- Ask workers to flag evidence that puts the chosen approach in doubt.
 - Define ownership, exclusions, authority, dependencies, environment, checks and where to stop.
 - Include guidance the worker won’t inherit.
 - Share private context and review arrangements only through approved routes.
@@ -85,6 +87,11 @@ Distinguish proposals from actual launches.
 ## Steering
 
 - After returns or compaction, recover agreed outcomes and corrections from the tracker or conversation.
+  Keep recommendations separate from the user's decisions.
+- If a premise fails, use the agreed fallback or hold dependent work for a decision.
+  Where the choice is open, compare alternatives on the same task within existing authority.
+- Before extending a new approach to other lanes, try it on one complete journey.
+  Check what works, what remains unfinished and where the user has to guess or repeat work.
 - Before waiting, advance every ready lane.
 - Name gaps, owners and blockers.
 - Show the working result early: a screenshot, recording or reproducible example.
