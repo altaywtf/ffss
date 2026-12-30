@@ -34,7 +34,11 @@ The request determines where to stop. Asking for a review never authorizes a mer
 Replace `ship` with `pr` in saved prompts and permissions.
 For older installs, drop `slop` from each skill name, with two exceptions:
 `slopbrain` becomes `think` and `slopcourier` becomes `pr`.
-Existing worker and council settings still work. See [project routing](skills/council/references/scopes.md).
+
+`swarm` no longer reads `swarm.yaml`, `slopswarm.yaml` or `slopflow.yaml`.
+Before your next run, move any worker choices, concurrency limits and review
+requirements you rely on into the request or your harness settings.
+Existing [council settings](skills/council/references/scopes.md) still work.
 
 Use `@pr` in OpenCode, `/ffss:pr` in Claude Code and `$ffss:pr` in Codex.
 For example, `@pr watch` is read-only. `@pr address feedback` follows fixes
@@ -59,10 +63,11 @@ Use `@swarm` in OpenCode, `/ffss:swarm` in Claude Code or
 ```
 
 One lead session coordinates the project and tests the combined result.
-Set [swarm workers](skills/swarm/references/setup.md#workers) and
-[council reviewers](skills/council/references/harnesses.md#config)
-[per project](skills/council/references/scopes.md). Ask either skill
-to `show routing` to preview the selection.
+Without a model request, [swarm](skills/swarm/references/setup.md#workers)
+uses your harness’s default worker.
+You can save a [council roster](skills/council/references/harnesses.md#config)
+and [override it per project](skills/council/references/scopes.md).
+Ask either skill to `show routing` to preview the selection.
 
 ## Install
 
