@@ -116,7 +116,7 @@ For tracker-backed implementation, add these details to the worker brief:
    - Include regression checks and required review on the exact revision.
    - Fix in-scope findings and report missing checks.
    - Keep reviewer identity, selection and host details in private briefs.
-5. **Delivery:** `ship` for every change request.
+5. **Delivery:** `pr` for every change request.
    Before merge, fix each AI review bot finding on the final head or reject it with evidence on its thread.
 6. **Ledger:**
    - When authorized, assign each issue to yourself and keep the epic's lane checklist current.

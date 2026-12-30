@@ -34,6 +34,6 @@ body:
     attributes:
       label: Affected skill and commit
       description: Name the skill and the commit you installed.
-      placeholder: ship skill at commit abc1234
+      placeholder: pr skill at commit abc1234
     validations:
       required: true

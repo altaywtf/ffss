@@ -12,7 +12,7 @@
 
 ## Skills
 
-Only `ship` loads automatically. Call the others by name.
+Only `pr` loads automatically. Call the others by name.
 The request determines where to stop. Asking for a review never authorizes a merge.
 
 | Skill | When to use it |
@@ -27,16 +27,19 @@ The request determines where to stop. Asking for a review never authorizes a mer
 | [verify](skills/verify/SKILL.md) | Check that a change works end to end. |
 | [swarm](skills/swarm/SKILL.md) | Split research or implementation across agents. |
 | [council](skills/council/SKILL.md) | Get independent takes on the same question or change. |
-| [ship](skills/ship/SKILL.md) | Handle pull requests, reviews, merges and CI. |
+| [pr](skills/pr/SKILL.md) | Open a PR or MR, follow review rounds and CI, or merge when authorized. |
 
 ## Upgrading
 
-Drop `slop` from each skill name, with two exceptions: `slopbrain` becomes
-`think` and `slopcourier` becomes `ship`. Update saved prompts and permissions.
+Replace `ship` with `pr` in saved prompts and permissions.
+For older installs, drop `slop` from each skill name, with two exceptions:
+`slopbrain` becomes `think` and `slopcourier` becomes `pr`.
 Existing worker and council settings still work. See [project routing](skills/council/references/scopes.md).
 
-Use `@ship` in OpenCode, `/ffss:ship` in Claude Code and `$ffss:ship` in Codex.
-Claude Code has its own `/ship`, `/design` and `/verify`.
+Use `@pr` in OpenCode, `/ffss:pr` in Claude Code and `$ffss:pr` in Codex.
+For example, `@pr watch` is read-only. `@pr address feedback` follows fixes
+through review and CI and stops when the PR is ready.
+Claude Code has its own `/design` and `/verify`.
 In clients that select by name alone, check the source before using `swarm`
 or `council` alongside other skill packs with those names.
 

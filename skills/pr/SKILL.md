@@ -1,11 +1,13 @@
 ---
-name: ship
+name: pr
 description: "Handle pull requests (PRs, MRs) and follow CI. Use when drafting, opening, editing, reviewing, watching or merging a PR, handling feedback or following runs after a merge, push or dispatch. Load before the first step, including commands-only requests. Skip general Git questions and local code reviews unrelated to a PR."
 ---
 
-# Ship
+# Pull requests
 
 ## Choose the procedure
+
+Follow the user's request. Loading this skill grants no merge authority.
 
 | Request | What to do |
 | --- | --- |
@@ -13,8 +15,10 @@ description: "Handle pull requests (PRs, MRs) and follow CI. Use when drafting, 
 | Review | Report findings and stop. |
 | Write commands | Return the commands unexecuted. |
 | Edit metadata | [Edit](#edit) the requested fields, verify and stop. |
-| Open, update or ship | [Open](playbooks/open.md) and [watch](playbooks/babysit.md) until `ready`. [Merge](#merge) when authorized. |
-| Watch or address feedback | Follow [Babysit](playbooks/babysit.md). Keep watch-only work read-only. |
+| Open or update | [Open](playbooks/open.md) and [watch](playbooks/babysit.md) through review and CI. Stop at `ready`. |
+| Watch | [Watch](playbooks/babysit.md#watch) read-only. Report blockers or the ready revision. |
+| Address feedback | [Check existing reviews](playbooks/babysit.md), validate findings, push authorized fixes and follow each review round and CI on the new head. Stop at `ready`. |
+| Ship | [Open](playbooks/open.md) and [watch](playbooks/babysit.md) until `ready`. [Merge](#merge) only when authorized. |
 | Merge | Check [readiness](playbooks/babysit.md#ready), then [merge](#merge) and follow the resulting runs. |
 | Follow a merge, push or workflow dispatch | Start at [After merge](#after-merge). |
 
@@ -44,7 +48,7 @@ Use the host in the PR link, falling back to `git remote get-url origin`.
 
 - Check the request, project policy and standing permissions.
 - Preserve narrower limits on build, fix and ship requests.
-- For open, update or watch requests alone, stop at `ready`.
+- For open, update, watch or feedback requests alone, stop at `ready`.
 - Use existing merge or queue approval without asking again.
 - Without merge authority, stop at `ready`.
 
