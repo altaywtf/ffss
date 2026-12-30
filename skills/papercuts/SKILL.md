@@ -74,9 +74,9 @@ Never fall back to another tracker.
 Continue the main task unless the failure blocks a required check or safe progress.
 For a background fix, require `background: true`, an existing report and separate authority to fix and delegate.
 
-1. Check for an existing owner.
-2. If no independent worker is available, leave the report open.
-3. Otherwise hand off the redacted reproduction in a separate worktree.
+1. If the fix already has an owner, leave it with them and stop the handoff.
+2. If no independent worker is available, leave the report open and stop the handoff.
+3. Hand off the unassigned fix and redacted reproduction to one independent worker in a separate worktree.
    Give the worker the affected files, limits and evidence needed.
    Avoid overlap with active edits.
 
