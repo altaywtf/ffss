@@ -70,16 +70,25 @@ For other trackers, verify equivalent access and visibility.
 If verification, search or filing fails, say what remains unrecorded and continue.
 Never fall back to another tracker.
 
-1. Remove credentials, private paths, hostnames, prompts, file contents and personal data before searching or sharing anything.
-   Skip reporting if the result still identifies another context.
-2. Search open reports by component and symptom.
-   Reuse a known workaround.
-3. Add one occurrence to a match, or open `Papercut: component — symptom`.
-   Include the version, expected result, observed failure, workaround and proposed check.
-4. Read back the report.
-   After an uncertain write, search before retrying.
-5. Share the private link only in its original context.
-   Keep it out of public PRs.
+Keep credentials, private paths, prompts, file contents and personal data out of searches and reports.
+Include identifiers only where the owner allows them. Skip reporting if it would expose another context.
+
+Search open reports by component and symptom. Reuse a known workaround.
+Add one occurrence to a match, or open `Papercut: component — symptom`.
+
+### Trace each occurrence
+
+Use the original run’s evidence, even when someone reports it later from another checkout.
+
+- **Source:** Give the UTC time, harness, model, session ID or link, and the message or tool call that triggered the problem. For a worker, include its parent session too.
+- **Machine:** Identify the host or CI runner that ran the command, its OS and relevant tool versions. Use an approved alias for a sensitive hostname.
+- **Work:** State the task, affected repository, branch, commit and relevant uncommitted changes. Link the PR or job when available.
+- **Evidence:** Give the smallest safe reproduction, expected and observed results, workaround and proposed check. For an agent decision, point to the instruction it followed. Record what happened after a retry or interruption.
+
+Mark missing or withheld details explicitly. Verify a reader can locate the event from the references.
+If no usable reference remains, tell the user what’s missing.
+Read back the saved occurrence. After an uncertain write, search before retrying.
+Share the private link only in its original context. Keep it out of public PRs.
 
 ## Fix
 
