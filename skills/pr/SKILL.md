@@ -26,8 +26,8 @@ Follow the user's request. Loading this skill grants no merge authority.
 
 Use the host in the PR link, falling back to `git remote get-url origin`.
 
-- GitHub, including Enterprise: use `gh` and check `gh auth status --hostname <host>`.
-- GitLab: use `glab` and check `glab auth status --hostname <host>`.
+- GitHub, including Enterprise: use `gh`.
+- GitLab: use `glab`.
 - Other hosts: report the unsupported host and stop with the branch untouched.
 - Keep commands specific to the supported host and CLI.
 

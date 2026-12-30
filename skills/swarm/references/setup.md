@@ -119,7 +119,7 @@ For tracker-backed implementation, add these details to the worker brief:
 5. **Delivery:** `pr` for every change request.
    Before merge, fix each AI review bot finding on the final head or reject it with evidence on its thread.
 6. **Ledger:**
-   - When authorized, assign each issue to yourself and keep the epic's lane checklist current.
+   - When authorized, keep the epic's lane checklist current.
    - The board shows an open issue with no assignee, branch, or change request as queued.
 7. **Report:** show the lead the first usable result, what changed and how to try it.
    Flag blockers early.
