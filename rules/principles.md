@@ -31,7 +31,7 @@
 ## Make changes reproducible
 
 - Turn recurring mistakes into checks near the code.
-- For tool errors, stale guidance or flaky checks, follow the [papercuts procedure](../skills/papercuts/SKILL.md#record) when configured and authorized.
+- For tool errors, stale guidance or flaky checks, follow [Record](https://github.com/altaywtf/ffss/blob/main/skills/papercuts/SKILL.md#record) in the installed `papercuts` skill when configured and authorized.
 - Keep independent work moving.
 - Edit the source and regenerate outputs.
 - Keep setup reproducible from a clean checkout.
