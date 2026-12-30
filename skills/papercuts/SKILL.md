@@ -41,7 +41,7 @@ Use exact absolute or `~/` project roots and the [scope helper](../council/scrip
 (cd /path/to/skills/council/scripts && blood run -- "$target" "$root1" "$root2")
 ```
 
-Use Blood 0.0.26, an absolute target and a separate literal argument for each root.
+Use Blood 0.0.27, an absolute target and a separate literal argument for each root.
 Use only the returned key.
 An absent file or no match leaves reporting off.
 If the user asked to record a problem, say why it remains unrecorded.

@@ -1,6 +1,6 @@
 # Swarm board
 
-Run `blood pkg fetch` in this directory with Blood 0.0.26 first.
+Run `blood pkg fetch` in this directory with Blood 0.0.27 first.
 Use `render` for an HTML page with the flow line, nodes that need the user and the issue graph grouped by epic.
 Use `decide` for a page of open questions the user can answer in one reply.
 
