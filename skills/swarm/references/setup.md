@@ -23,9 +23,9 @@
 - Link the agreed design from affected epics and briefs.
 
 - The lead owns tracker structure.
-- With write authority, keep the agreed journey, corrections and proof in the existing epic.
-- Workers update assigned issues and propose dependency changes.
-- Otherwise keep the handoff in chat.
+- With write authority, only the lead edits the epic. Keep the agreed journey, corrections and proof there.
+- Workers update their own issues and propose dependency changes.
+- Without write authority, keep the handoff in chat.
 
 - If using `/goal`, give it a measurable finish and check the stored objective.
 - Flag stale or paused goals.
@@ -118,12 +118,10 @@ For tracker-backed implementation, add these details to the worker brief:
    - Keep reviewer identity, selection and host details in private briefs.
 5. **Delivery:** `pr` for every change request.
    Before merge, fix each AI review bot finding on the final head or reject it with evidence on its thread.
-6. **Ledger:**
-   - When authorized, assign each issue to yourself and keep the epic's lane checklist current.
-   - The board shows an open issue with no assignee, branch, or change request as queued.
-7. **Report:** show the lead the first usable result, what changed and how to try it.
+6. **Report:** tell the lead when you start each issue and when its [stage](formats.md#ledger) changes.
+   Show the first usable result, what changed and how to try it.
    Flag blockers early.
-8. **Decisions:**
+7. **Decisions:**
    - Send the lead one [question](formats.md#interview) for any unsettled design choice, then take the next independent issue.
    - Use `needs-user` only where the tracker allows it.
 
