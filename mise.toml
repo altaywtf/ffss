@@ -10,7 +10,7 @@ set -eu
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 export FFSS_BIN="$build"
-for dir in skills/council/scripts skills/ship/scripts/bodycheck skills/swarm/scripts/board test; do
+for dir in skills/council/scripts skills/pr/scripts/bodycheck skills/swarm/scripts/board test; do
   (
     cd "$dir"
     blood pkg fetch
