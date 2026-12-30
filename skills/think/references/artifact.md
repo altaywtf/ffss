@@ -1,18 +1,24 @@
 # Planning with artifacts
 
-Use the project's or user's existing home and format for specs, plans and
-design work. Resume what's already there. Without one, keep a short plan
-in the conversation. Use a disposable visual when it helps settle a choice.
+- Resume the existing spec, plan or design in the project’s or user’s preferred location and format.
+- If there’s no established home, keep a short plan in the conversation.
+- Use a disposable visual when it helps settle a choice.
 
-- Start with the decision most likely to change the plan. Show a rough cut
-  early.
-- Pick the form that fits the question. Prototype when trying it would
-  settle the choice.
+## Choose a format
+
+- Start with the decision most likely to change the plan.
+  Show a rough cut early.
+- Pick the form that fits the question.
+  Prototype when trying it would settle the choice.
 - Follow the project's design guidance.
-- Put evidence beside each choice. Separate observations from estimates, and
-  open choices from settled ones.
-- Revise in place. Keep the reasons and drop obsolete proposals.
-- Leave enough for a fresh reader to continue without the chat. Keep secrets
-  out.
+- Put evidence beside each choice.
+  Separate observations from estimates, and open choices from settled ones.
+
+## Keep it current
+
+- Revise in place.
+  Keep the reasons and drop obsolete proposals.
+- Leave enough for a fresh reader to continue without the chat.
+  Keep secrets out.
 - Link filed work; its state lives in the tracker.
 - Publish, commit or deploy only when asked.

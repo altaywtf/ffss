@@ -6,16 +6,19 @@ disable-model-invocation: true
 
 # Verify
 
-What exactly should work, on which revision and in which environment?
-Start with the project's existing checks and `verify-<area>` procedure.
-Trace the promise independently so a missing check doesn't narrow the claim.
-Verification alone changes neither product code nor standing requirements.
+## Define the claim
+
+- What exactly should work, on which revision and in which environment?
+- Start with the project's existing checks and `verify-<area>` procedure.
+- Compare the promised behavior with what those checks actually cover.
+- Keep product code and standing requirements unchanged during verification.
 
 ## Verify
 
-Use a safe fixture and isolated resources. Stop the affected check when
-authority, identity, isolation or a required dependency is missing. Never
-inject faults into production. Use only authorized accounts and environments.
+- Use a safe fixture and isolated resources.
+- Stop the affected check when authority, identity, isolation or a required dependency is missing.
+- Never inject faults into production.
+- Use only authorized accounts and environments.
 
 | Claim | Exercise | Check independently |
 | --- | --- | --- |
@@ -26,25 +29,31 @@ inject faults into production. Use only authorized accounts and environments.
 | Event order | Control time, reorder competing events and replay the failing order against real code. | Check the invariant after each transition and recovery. Use [model checks](playbooks/write.md#model-kind-adds) where direct testing can't cover the design. |
 | Performance | Compare equivalent results and guarantees on the [same workload](../build/references/bench.md). | Check repeatability, work actually done, noise and the smallest detectable change. |
 
-Derive the expectation from a contract, known input or independent observation.
-Use the base procedure to judge a change. Run a safe negative control: a broken
-variant must fail for the expected reason, then the restored case must pass.
-A broken fixture proves nothing. Without that control report an observation.
+## Test the check
 
-For a go/no-go decision, answer for the requested operation first. Separate
-what can be inspected safely from what can proceed. Identify unresolved
-effects, the evidence needed to settle them and who can authorize recovery.
+- Derive the expectation from a contract, known input or independent observation.
+- Use the base procedure to judge a change.
+- Run a safe negative control: a broken variant must fail for the expected reason, then the restored case must pass.
+- Check that the failure comes from the behavior under test.
+- If the control is missing or the fixture breaks, report an observation.
 
-Report the revision, environment, command or action, outcome and evidence.
-Separate local, deployed and authenticated results. Distinguish a demonstrated
-failure from a blocked, skipped or inconclusive check; name substitutions,
-bounds and remaining gaps. Stop only what you started and keep the evidence.
-Stop at findings unless fixes were requested.
+## Report what can proceed
+
+- For a go/no-go decision, answer for the requested operation first.
+- Separate what can be inspected safely from what can proceed.
+- Identify unresolved effects, the evidence needed to settle them and who can authorize recovery.
+
+### Record the result
+
+- Report the revision, environment, command or action, outcome and evidence.
+- Separate local, deployed and authenticated results.
+- Distinguish a demonstrated failure from a blocked, skipped or inconclusive check; name substitutions, bounds and remaining gaps.
+- Stop only what you started and keep the evidence.
+- Stop at findings unless fixes were requested.
 
 ## Guides
 
-Only on an explicit authoring request: [create](playbooks/write.md) or
-[update](playbooks/update.md) a procedure. Put setup, assertions, replay
-and cleanup in existing executable tasks. Add a skill only for judgment,
-environment constraints or recovery a command cannot express. A working
-command may be enough.
+- When explicitly asked, [create](playbooks/write.md) or [update](playbooks/update.md) a procedure.
+- Put setup, assertions, replay and cleanup in existing executable tasks.
+- Add a skill only for judgment, environment constraints or recovery a command cannot express.
+- A working command may be enough.
