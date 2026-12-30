@@ -46,8 +46,8 @@ or `council` alongside other skill packs with those names.
 ## Papercuts
 
 Use `@papercuts`, `/ffss:papercuts` or `$ffss:papercuts` to
-[configure private reporting](skills/papercuts/SKILL.md#configure). Reporting is opt-in.
-Keep each project's tracker private. Continue unrelated work.
+[configure private reporting](skills/papercuts/SKILL.md#configure).
+Choose one private tracker for all checkouts or opt in project by project.
 
 ## Using multiple agents
 
