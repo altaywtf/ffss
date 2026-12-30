@@ -35,36 +35,21 @@
 ## Workers
 
 The current session leads.
-Resolve each assignment in this order:
+Resolve workers before creating worktrees.
 
-1. The user's request.
-   “Opus workers” and “DeepSeek workers” select models for this run.
-   If the user names both, distribute independent work across both unless they specified a split.
-   Resolve names against the live model catalog.
-   Prefer an exact alias, then the harness's standard current model for that family.
-   Honor explicit provider, version and effort.
-2. A matching [project override](../../council/references/scopes.md) in `$XDG_CONFIG_HOME/ffss/swarm.yaml` (default `~/.config/ffss/swarm.yaml`).
-   Resolve it before creating worktrees.
-   See [Upgrading](#upgrading) for older installs.
-3. The harness’s default worker, including for tasks outside a project or without configuration.
-
-### Configure a worker
-
-- Use `overrides` as the only top-level key.
-- Each entry has a `worker` with a provider-qualified `model` and optional `effort` and `harness`.
-- An optional positive `concurrency` limits workers on that entry only.
-
-```yaml
-overrides:
-  ~/projects/example:
-    worker: { model: ollama-cloud/deepseek-v4.1-flash:1214, effort: high }
-```
+- Use the harness's default worker unless the request names a model for this run.
+- Resolve named models against the live catalog.
+  Prefer an exact alias, then the harness's standard current model for that family.
+  Honor the requested provider, version and effort.
+- If the request names several models, distribute independent assignments among them unless it specifies a split.
+- For “show routing”, report the selected models, effort, concurrency limits and blockers.
+  Mark unknowns and stop before dispatch.
 
 ### Dispatch limits
 
 - Use fresh native workers.
 - Verify capability and access before launch and the actual route afterward.
-- For ambiguous requests, unknown fields, invalid limits or unavailable routes, hold only affected assignments.
+- For ambiguous requests, invalid limits or unavailable routes, hold only affected assignments.
 - Explain the blocker and continue independent work.
 - Get approval for model substitutions.
 
@@ -80,23 +65,6 @@ overrides:
 - Verify findings and fixes.
 - Require all mandatory reviews on the final head before release.
 - Hold if required review is unavailable or exceeds the agreed rounds.
-
-### Upgrading
-
-- Prefer `swarm.yaml`.
-- If absent, use `slopswarm.yaml` in the same directory.
-- An invalid file requires a correction before dispatch.
-- If only `slopflow.yaml` exists in the same directory, pause routing and offer to rename it to `swarm.yaml`.
-- Rename only on request.
-- Preserve worker routes and explicit limits.
-- If both exist, use the new file and leave the old one untouched.
-- Never overwrite or merge them.
-
-- A legacy `reviewer` key needs a decision before dispatch.
-- Explain which review it required.
-- Ask whether to keep that review for this run or rely on project policy.
-- Hold affected work until resolved.
-- Edit only on request.
 
 ## Backlog dispatch
 

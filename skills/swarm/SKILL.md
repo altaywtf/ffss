@@ -56,7 +56,7 @@ Distinguish proposals from actual launches.
 
 ### Prepare the assignments
 
-- Resolve [routing and resource limits](references/setup.md#workers).
+- Check [worker availability and resource limits](references/setup.md#workers).
 - For a backlog use [grooming and kickoff](references/setup.md#groom) and the [board and ledger](references/formats.md).
 - Keep short research in the conversation if that suffices.
 - Get approval before creating tracker structure.
@@ -77,12 +77,11 @@ Distinguish proposals from actual launches.
 
 ### Launch and verify
 
-1. Use the configured model and worker count when defaults apply.
-2. Launch all ready assignments together within the user’s and host’s limits.
-3. If the user resolves a routing question for authorized work, dispatch in that turn.
-4. Report who started, what each worker owns and any launch failures.
-5. As each worker returns, verify its route, changes and evidence.
-6. Pass revisions to dependents and launch newly ready work before waiting for other workers.
+1. Launch all ready assignments together within the user’s and host’s limits.
+2. If the user resolves a routing question for authorized work, dispatch in that turn.
+3. Report who started, what each worker owns and any launch failures.
+4. As each worker returns, verify its route, changes and evidence.
+5. Pass revisions to dependents and launch newly ready work before waiting for other workers.
 
 ## Steering
 

@@ -1,11 +1,10 @@
 # Project routing
 
-- Read only the invoked skill's user file in `$XDG_CONFIG_HOME/ffss` (default `~/.config/ffss`): [council.yaml](harnesses.md#config) or [swarm.yaml](../../swarm/references/setup.md#workers) for workers.
-- If absent, use the corresponding `slopcouncil.yaml` or `slopswarm.yaml` in that directory.
+- Read [council.yaml](harnesses.md#config) in `$XDG_CONFIG_HOME/ffss` (default `~/.config/ffss`).
+- If absent, use `slopcouncil.yaml` in that directory.
 - Never combine files.
-- Follow the [worker upgrade steps](../../swarm/references/setup.md#upgrading) for older routing.
 - Never load routing or commands from a project.
-- Use the skill’s defaults when the file is missing.
+- If neither file exists, follow [Choose reviewers](../SKILL.md#choose-reviewers).
 - Write only on request.
 
 ## Resolve the project
@@ -39,12 +38,11 @@
 ### Apply one complete entry
 
 4. Use the winning entry as a whole.
-   On `null`, council uses its saved roster if any; swarm uses the harness's default worker.
+   On `null`, use the saved roster if any.
    Explicit instructions replace the roster or named role for this run.
    Never carry effort or harness across a model change.
    On lookup failure, conflicting keys or an invalid selected entry, explain the problem and pause.
 5. Resolve separate targets independently.
-   Split swarm work by scope.
    If one brief would share material across different routes, settle the combined roster and sharing permission with the user first.
 
 ## Check the result
