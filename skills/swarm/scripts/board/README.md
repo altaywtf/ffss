@@ -1,27 +1,30 @@
 # Swarm board
 
 Run `blood pkg fetch` in this directory with Blood 0.0.26 first.
-The `render` command draws one HTML page with a
-flow line, the nodes that need the user, and the issue graph below, grouped
-by epic. decide draws the open questions as one page to answer in a reply.
+Use `render` for an HTML page with the flow line, nodes that need the user and the issue graph grouped by epic.
+Use `decide` for a page of open questions the user can answer in one reply.
 
     blood run -- github [-cap N] [-stall 2h] <owner/repo> <root issue> <out.html | out.json>
     blood run -- render <board.json | -> <out.html>
     blood run -- decide <board.json | -> <out.html>
 
-github reads the root issue's sub-issues in any repository through `gh`. A
-sub-issue with sub-issues of its own is an epic; the other sub-issues group
-under the root. Each issue brings its "blocked by" dependencies, the
-needs-user label with when it was added (an epic with that label is a node
-of its own epic), the last question in its comments with the list items
-after it as options ("(recommended)" marks one), and the pull requests
-linked to it. A pull request whose review is requested from the signed-in
-user needs them too. An epic's checklist line `#12 proven: <evidence>` sets
-that issue's delivery, since the edit that wrote the stage. An epic is
-active at its latest issue, pull request, or stage change. Write out.json
-to get the board in the render contract.
+## Read GitHub issues
 
-render takes the same board from any tracker:
+`github` reads the root issue's sub-issues across repositories through `gh`.
+A sub-issue with children becomes an epic; the rest group under the root.
+
+- Each issue includes its "blocked by" dependencies and linked pull requests.
+- The board records when the `needs-user` label was added.
+  A labeled epic appears as a node in its own group.
+- The last question in the comments supplies the question and the following list items supply its options.
+  Mark the preferred option with `(recommended)`.
+- A review request for the signed-in user also requires their attention.
+- An epic's checklist line `#12 proven: <evidence>` sets that issue's delivery from the edit that recorded the stage.
+- The latest issue, pull request or stage change sets the epic's activity time.
+
+## Render a board
+
+Write `out.json` to export the board in the format `render` accepts from any tracker:
 
     {
       "title": "Lanes", "cap": 3, "stall": "2h",
@@ -45,18 +48,20 @@ render takes the same board from any tracker:
       "edges": [{"kind": "blocked-by", "from": "app#11", "to": "app#12"}]
     }
 
-kind is issue or pr. state is running, needs-you, blocked, review, queued,
-or done; queued is open work nobody has picked up yet.
-A needs-you node carries need, and only it: need.kind is blocked (work is
-stopped on it), approval (a merge, deploy, or destructive step waits on a
-yes), or decision (a design or scope question); need.since is an RFC 3339
-time. The needs-you strip ranks by that kind, then oldest first. options
-answer the question, and recommend is one of them. delivery.stage is
-landed, deployed, proven, or waived; an issue with a delivery is done
-exactly when it is proven or waived. An epic with a node neither done nor
-queued is in flight; one in flight and inactive for stall (default 2h) is stalled. cap,
-stall, an epic's url and active, a node's repo, need.question and its
-options, an issue's merged refs and delivery, and a pull request's issue
-are optional. A blocked-by edge points from the blocker to the node it
-blocks; a stacked edge from a base pull request to the one stacked on it.
-Edges must not form a cycle.
+### Interpret the graph
+
+- `kind` is `issue` or `pr`.
+- `state` is `running`, `needs-you`, `blocked`, `review`, `queued` or `done`.
+  `queued` means nobody has picked up the open work yet.
+- Only `needs-you` nodes carry `need`, which they require.
+  The strip orders `need.kind` by `blocked` (work stopped), `approval` (a merge, deploy or destructive step awaits consent), then `decision` (design or scope).
+  Within each kind, the oldest RFC 3339 `need.since` comes first.
+  `recommend` must be one of the answer `options`.
+- `delivery.stage` is `landed`, `deployed`, `proven` or `waived`.
+  An issue with a delivery is done exactly when proven or waived.
+- An epic is in flight if any node is neither done nor queued.
+  An in-flight epic stalls after `stall` without activity (default `2h`).
+- Optional fields: `cap`, `stall`, epic `url` and `active`, node `repo`, `need.question` and `need.options`, issue `merged` and `delivery`, and pull request `issue`.
+- Point `blocked-by` edges from the blocker to the node it blocks.
+- Point `stacked` edges from the base pull request to the one stacked on it.
+- Edges must not form a cycle.

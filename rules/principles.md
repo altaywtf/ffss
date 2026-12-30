@@ -35,7 +35,7 @@
 - Keep independent work moving.
 - Edit the source and regenerate outputs.
 - Keep setup reproducible from a clean checkout.
-- Comment on constraints the code can’t show.
+- Comment only on constraints the code can’t show.
 - Preserve directives, safety notes, API docs and required notices.
 
 ## Prove the behavior

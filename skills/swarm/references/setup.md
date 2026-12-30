@@ -133,8 +133,8 @@ For tracker-backed implementation, add these details to the worker brief:
 - Reduce parallel work when resources are constrained.
 - Changing a standing limit requires approval.
 
-- A load ceiling per build host; check load before each heavy run.
-- A device or emulator count per lane per host.
-- One lock for what only one lane can use at a time, such as sign-ins on a shared test account: a lane takes it, acts and releases it.
+- Check load against the host's ceiling before each heavy run.
+- Keep each lane within its device or emulator allocation on each host.
+- For an exclusive resource such as sign-in on a shared test account, take its lock, act and release it.
   Build load needs no lock, only the ceiling.
 - Worktrees, branches, simulators, emulators, and scratch carry the lane prefix; a lane touches only its own.

@@ -17,7 +17,7 @@ disable-model-invocation: true
 | --- | --- |
 | Chat reply, explanation or progress update | [Conversation](#answer-the-question) |
 | Message, interface copy, announcement or article | [Writing for the audience](references/writing.md) |
-| Tighten existing prose | [Editing](references/prose.md) and the relevant audience guidance above |
+| Tighten existing prose | [Editing](references/prose.md) and the matching guide in this table |
 | README, guide, runbook or architecture | [Documentation](references/docs.md) |
 | Rule, skill, prompt or agent guide | [Agent files](references/agent-files.md), plus [documentation](references/docs.md) for a guide |
 

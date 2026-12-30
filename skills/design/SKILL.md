@@ -75,14 +75,17 @@ If nobody can answer, leave a recommendation and stop before implementation.
 
 ## 5. Check
 
-- For a specific edit, compare before and after in place.
-- Check affected states and sizes, such as wrapping and the accessible name for a label.
-- Report any unintended difference or missing check and stop.
+- For a specific edit:
+  1. Compare before and after in place.
+  2. Check affected states and sizes, such as wrapping and the accessible name for a label.
+  3. Report any unintended difference or missing check and stop.
+
+### Check the full design
 
 - Try a refresh while selecting a row, a repeated action before acknowledgement, and an interruption during motion where relevant.
 - Preserve focus, selection by identity and a way back.
 - Use a recording to judge timing.
-- A screenshot can establish layout alone.
+- Use screenshots for layout checks only.
 
 - Compare the build with the picked design at the same size, content and theme.
 - Run [the critique guide](references/critique.md) on it.
