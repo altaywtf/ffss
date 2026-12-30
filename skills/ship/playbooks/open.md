@@ -42,7 +42,7 @@
 6. **Bodycheck.**
    - Cuts keep every fact: the bug, its cause, and each risk.
    - Apply the [prose checks](../../write/references/prose.md) to `body.md`.
-   - Build [bodycheck](../scripts/bodycheck/main.blood) with Blood 0.0.26 in the private scratch directory.
+   - Build [bodycheck](../scripts/bodycheck/main.blood) with Blood 0.0.27 in the private scratch directory.
    - Run it from the target repo so it finds that repo's template:
 
      ```sh

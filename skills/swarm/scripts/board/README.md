@@ -1,6 +1,6 @@
 # Swarm board
 
-Run `blood pkg fetch` in this directory with Blood 0.0.26 first.
+Run `blood pkg fetch` in this directory with Blood 0.0.27 first.
 The `render` command draws one HTML page with a
 flow line, the nodes that need the user, and the issue graph below, grouped
 by epic. decide draws the open questions as one page to answer in a reply.
