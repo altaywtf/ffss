@@ -10,7 +10,7 @@ Show a cap only if the user set one:
 
 Link the board from the [artifact](../../think/references/artifact.md).
 Keep status in one place.
-To export a GitHub snapshot with Blood 0.0.26, use absolute output paths:
+To export a GitHub snapshot with Blood 0.0.27, use absolute output paths:
 
 ```bash
 cd "$skill_dir/scripts/board"
