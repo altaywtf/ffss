@@ -52,6 +52,14 @@ Then apply the repository guide, project guidance, private rules and these defau
 - Verify results yourself.
 - Stop only processes you started.
 
+## Worktrees and temporary files
+
+- Use the harness’s native worktree tool and default location.
+- If unavailable, ask first.
+- Keep disposable briefs and artifacts in the harness’s temp directory.
+- When done, remove your own temporary files and clean, merged worktrees.
+- Preserve unfinished work and required evidence.
+
 ## Model accounts
 
 - Use configured accounts for requested work, including agents, reviews and evals.

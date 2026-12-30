@@ -81,6 +81,10 @@ For a failed premise, use the agreed fallback or hold dependent work for a decis
 - Keep blocked work with a named next step and preserve failed attempts as branches or patches.
 - With tracker authority, update the epic and link follow-ups.
 - Stop assignment watches.
-- Check for unpublished changes before cleaning only resources this run owns and is authorized to remove.
-- Report leftovers.
+- Have workers account for their worktrees and temporary files.
+- Before closing, compare their paths with the harness and `git worktree list`.
+- Check for active use, unpublished commits, local changes and ignored evidence.
+- Remove only authorized, run-owned temporary files and clean, merged worktrees.
+- Use the harness to remove its worktrees, then verify the paths and registrations are gone.
+- Report what remains and why.
 - Archive workers only when authorized and the handoff is complete.
