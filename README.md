@@ -17,21 +17,23 @@ The request determines where to stop. Asking for a review never authorizes a mer
 
 | Skill | When to use it |
 | --- | --- |
+| **Disciplines** | |
 | [think](skills/think/SKILL.md) | Challenge an idea or plan a project. |
 | [build](skills/build/SKILL.md) | [Compare approaches](skills/build/playbooks/research.md), build a feature or fix a bug. |
 | [design](skills/design/SKILL.md) | Design or critique a screen, flow or diagram. |
 | [write](skills/write/SKILL.md) | Write or edit copy, docs and prompts. |
 | [clean](skills/clean/SKILL.md) | Simplify code, tests, configuration and agent instructions. |
+| **Workflows** | |
 | [audit](skills/audit/SKILL.md) | Review work or investigate recurring failures. |
-| [papercuts](skills/papercuts/SKILL.md) | Record tool failures, stale guides or flaky checks privately. |
 | [verify](skills/verify/SKILL.md) | Check that a change works end to end. |
 | [swarm](skills/swarm/SKILL.md) | Split research or implementation across agents. |
 | [council](skills/council/SKILL.md) | Get independent takes on the same question or change. |
 | [pr](skills/pr/SKILL.md) | Open a PR or MR, follow review rounds and CI, or merge when authorized. |
+| [papercut](skills/papercut/SKILL.md) | Record tool failures, stale guides or flaky checks privately. |
 
 ## Upgrading
 
-Replace `ship` with `pr` in saved prompts and permissions.
+Replace `ship` with `pr` and `papercuts` with `papercut` in saved prompts and permissions.
 For older installs, drop `slop` from each skill name, with two exceptions:
 `slopbrain` becomes `think` and `slopcourier` becomes `pr`.
 
@@ -50,8 +52,8 @@ or `council` alongside other skill packs with those names.
 
 ## Papercuts
 
-Use `@papercuts`, `/ffss:papercuts` or `$ffss:papercuts` to
-[configure private reporting](skills/papercuts/SKILL.md#configure).
+Use `@papercut`, `/ffss:papercut` or `$ffss:papercut` to
+[configure private reporting](skills/papercut/SKILL.md#configure).
 Choose one private tracker for all checkouts or opt in project by project.
 
 ## Using multiple agents
