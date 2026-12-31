@@ -38,7 +38,8 @@ For older installs, drop `slop` from each skill name, with two exceptions:
 `swarm` no longer reads `swarm.yaml`, `slopswarm.yaml` or `slopflow.yaml`.
 Before your next run, move any worker choices, concurrency limits and review
 requirements you rely on into the request or your harness settings.
-Existing [council settings](skills/council/references/scopes.md) still work.
+Council settings now use `council.yaml`; existing
+[`slopcouncil.yaml` settings](skills/council/references/scopes.md) still work.
 
 Use `@pr` in OpenCode, `/ffss:pr` in Claude Code and `$ffss:pr` in Codex.
 For example, `@pr watch` is read-only. `@pr address feedback` follows fixes

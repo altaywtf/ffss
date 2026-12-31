@@ -2,8 +2,10 @@
 
 ## Config
 
-Optional user defaults and custom harness commands live in `$XDG_CONFIG_HOME/ffss/council.yaml` (else `~/.config/ffss/council.yaml`):
-If absent, use `slopcouncil.yaml` in the same directory. Keep the two files separate.
+Optional user defaults and custom harness commands live in `$XDG_CONFIG_HOME/ffss/council.yaml` (else `~/.config/ffss/council.yaml`).
+If absent, use the older `slopcouncil.yaml` in the same directory.
+If both exist, stop and ask which one to use. Never combine files.
+When saving with `slopcouncil.yaml` present, confirm before replacing it with `council.yaml`.
 
 ```yaml
 harnesses:
