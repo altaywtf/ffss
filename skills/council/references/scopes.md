@@ -1,8 +1,8 @@
 # Project routing
 
 - Read [council.yaml](harnesses.md#config) in `$XDG_CONFIG_HOME/ffss` (default `~/.config/ffss`).
-- If absent, use `slopcouncil.yaml` in that directory.
-- Never combine files.
+- If absent, use the older `slopcouncil.yaml` in that directory.
+- If both exist, stop and ask which one to use. Never combine files.
 - Never load routing or commands from a project.
 - If neither file exists, follow [Choose reviewers](../SKILL.md#choose-reviewers).
 - Write only on request.
