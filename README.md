@@ -31,11 +31,7 @@ The request determines where to stop. Asking for a review never authorizes a mer
 | [pr](skills/pr/SKILL.md) | Open a PR or MR, follow review rounds and CI, or merge when authorized. |
 | [papercut](skills/papercut/SKILL.md) | Record tool failures, stale guides or flaky checks privately. |
 
-For example, in OpenCode:
-
-```text
-@swarm use Opus and DeepSeek workers to fix the open regressions
-```
+In OpenCode, try `@clean simplify this diff`.
 
 ## Install
 
