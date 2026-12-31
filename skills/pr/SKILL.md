@@ -64,6 +64,5 @@ Use the host in the PR link, falling back to `git remote get-url origin`.
 
 ## After merge
 
-- Follow [the resulting runs](playbooks/follow-through.md) through the requested outcome.
+- Follow [the resulting runs](playbooks/follow-through.md) through the requested outcome, including releases and deployments the authorized merge triggers automatically.
 - Check delivery at its destination when promised.
-- Deployment, publication and rollback need their own authority.
