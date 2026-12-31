@@ -31,7 +31,7 @@ Then apply the repository guide, project guidance, private rules and these defau
 | Open, update or watch a PR | Leave the merge to me. |
 
 - Merge where authorized after required checks and reviews pass on the final revision.
-- Deploy or release only with an explicit request or standing authorization.
+- An authorized merge includes the releases and deployments it triggers automatically.
 
 ## Actions that need my approval
 
