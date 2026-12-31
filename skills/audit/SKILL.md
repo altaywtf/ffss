@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Audit
 
-For recurring friction, [review papercuts](../papercuts/SKILL.md#review).
+For recurring friction, [review papercuts](../papercut/SKILL.md#review).
 Stay read-only during the audit.
 
 ## Choose the review

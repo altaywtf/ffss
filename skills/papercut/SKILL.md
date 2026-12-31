@@ -1,5 +1,5 @@
 ---
-name: papercuts
+name: papercut
 description: "Configure private reporting, record a tool failure, stale guide or flaky check, or review repeated friction. Keep unrelated work moving. Reporting never grants permission to fix or delegate."
 disable-model-invocation: true
 ---
