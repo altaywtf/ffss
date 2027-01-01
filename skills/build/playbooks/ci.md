@@ -21,6 +21,7 @@ A platform-specific keychain change needs proof on that platform even if every p
 Aim for a PR answer in under two minutes, from push to the last check, queueing included.
 
 - Keep lint, types, quick tests and any flow the owner marked critical on the PR. Move the rest.
+- Run a PR's quick checks side by side in one `verify` job. Add a job only for another operating system, or when measured runs show one machine is too slow.
 - Run each slow check once, as late as is safe:
   - **Ships on demand:** just before the release, on the commit being released.
   - **Ships on merge:** before the deploy. Merges that land meanwhile share the next run: in GitHub Actions, use one concurrency group with `cancel-in-progress: false`.
