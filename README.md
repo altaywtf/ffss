@@ -5,26 +5,25 @@
 <h1 align="center">ffss</h1>
 
 <p align="center">
-  The flipflopslopstack. Eleven skills for coding agents.
+  The flipflopslopstack. Ten skills for coding agents.
   <br />
   <a href="#skills"><b>Skills</b></a> · <a href="#install">Install</a>
 </p>
 
 ## Skills
 
-`build`, `clean`, `design`, `write`, `audit`, `verify` and `pull-request` load when they fit the task. Call the others by name.
+`build`, `clean`, `design`, `write`, `audit` and `pull-request` load when they fit the task. Call the others by name.
 
 | Skill | When to use it |
 | --- | --- |
 | **Disciplines** | |
 | [think](skills/think/SKILL.md) | Challenge an idea or plan a project. |
-| [build](skills/build/SKILL.md) | Build a feature, fix a bug or compare options. |
+| [build](skills/build/SKILL.md) | Build a feature, fix a bug, compare options or prove that something works. |
 | [design](skills/design/SKILL.md) | Design or critique a screen, flow or diagram. |
-| [write](skills/write/SKILL.md) | Write or edit copy, docs and prompts. |
-| [clean](skills/clean/SKILL.md) | Simplify code, tests, configuration and agent instructions. |
+| [write](skills/write/SKILL.md) | Write or edit copy, docs, prompts and agent instructions. |
+| [clean](skills/clean/SKILL.md) | Simplify code, tests and configuration. |
 | **Workflows** | |
-| [audit](skills/audit/SKILL.md) | Review work or investigate recurring failures. |
-| [verify](skills/verify/SKILL.md) | Check that a change works end to end. |
+| [audit](skills/audit/SKILL.md) | Audit work or investigate recurring failures. |
 | [swarm](skills/swarm/SKILL.md) | Split research or implementation across agents. |
 | [council](skills/council/SKILL.md) | Get independent takes on the same question or change. |
 | [pull-request](skills/pull-request/SKILL.md) | Open, watch and merge pull requests on GitHub or merge requests on GitLab. |

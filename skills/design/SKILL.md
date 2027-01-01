@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Design, improve or critique screens, sites, flows and diagrams. Use for layout, style, motion and ease of use, and when comparing a build with its design. Skip fixes and text edits that don't change the experience."
+description: "Design, improve or critique screens, sites, user flows and diagrams. Use for layout, style, motion and ease of use, and when comparing a build with its design. Skip system and API design, and fixes that don't change the experience."
 ---
 
 # Design

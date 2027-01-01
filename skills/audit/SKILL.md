@@ -1,6 +1,6 @@
 ---
 name: audit
-description: "Review a design, text or diff in depth, or find out how agents, skills, a repo, CI, releases or incidents are really doing. Use for critiques, recurring problems and questions about what happened or why. Reports only. Skip ordinary pull request reviews and fixes."
+description: "Find out how a project, its CI, releases, incidents, agents or skills are really doing, or audit a design, text or diff in depth. Use for recurring problems and when asked for an audit. Reports only. Skip fixes, pull request reviews and ordinary feedback."
 ---
 
 # Audit

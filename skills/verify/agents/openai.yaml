@@ -1,7 +1,0 @@
-interface:
-  display_name: "verify"
-  short_description: "Prove that something really works"
-  default_prompt: "Use $verify to prove that this works."
-
-policy:
-  allow_implicit_invocation: true

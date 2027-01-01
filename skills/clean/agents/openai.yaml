@@ -1,6 +1,6 @@
 interface:
   display_name: "clean"
-  short_description: "Simplify code, tests, config or agent instructions"
+  short_description: "Simplify code, tests and config"
   default_prompt: "Use $clean to simplify this without changing what it does."
 
 policy:

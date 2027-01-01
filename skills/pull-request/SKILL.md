@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: "Open, edit, review, watch and merge pull requests on GitHub or merge requests on GitLab, answer reviews and wait for CI. Use before pushing a branch, touching a pull or merge request, or waiting for any check or pipeline, even as one step of other work. Skip other Git questions and reviews of local code."
+description: "Open, edit, review, watch and merge pull requests on GitHub or merge requests on GitLab, and wait for CI. Use before pushing a branch, touching a pull or merge request, or waiting for a check or pipeline that runs remotely, even as one step of other work. Skip other Git questions, local tests and reviews of local code."
 ---
 
 # Pull request

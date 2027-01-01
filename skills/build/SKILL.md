@@ -1,6 +1,6 @@
 ---
 name: build
-description: "Build features, fix bugs, compare technical options, run migrations, set up CI and releases, or create test labs and benchmarks. Use before starting any of these. Skip questions and small edits."
+description: "Build features, find and fix bugs, compare technical options, migrate, benchmark, set up CI and releases, or prove that something really works. Use before starting any of these. Skip questions, small edits and cleanups."
 ---
 
 # Build
@@ -14,11 +14,13 @@ Find the code that owns the behavior and change it there.
 | Choose between options | Check whether the need can go away or an existing tool covers it. Try the real candidates on the same input with the same guarantees, including a failure. Recommend one and say what would change your mind. |
 | Migrate | Use the new way for new work, move callers, then delete the old way. Decide up front when the old way goes, and give outside users a way to move first. |
 | Make it faster, or build a lab or benchmark | Measure first. See [labs and benchmarks](references/lab.md). |
+| Prove that something works | See [prove it works](references/verify.md). Do it before calling risky or user-facing work done. |
 | Set up CI or ship | See [CI and releases](references/ci.md). |
 | Write Blood or Effect, or pick tools for a stack | See [stack](references/stack.md). |
 
 ## Design
 
+- If a value should change when its inputs change, compute it. Store it only as a record of what happened.
 - Make invalid states impossible to write. Model idle, loading, failed and ready as separate states.
 - Check outside data once, where it enters, and derive types from that schema.
 - Hide real complexity behind a small interface. If deleting a module makes the complexity disappear, inline it.

@@ -1,6 +1,6 @@
 ---
 name: write
-description: "Write, edit or review messages, product copy, announcements, articles, docs, prompts or agent instructions. Use before drafting or changing any of these. Skip ordinary chat answers, test data, commit messages and code comments."
+description: "Write, edit, shorten or critique messages, product copy, articles, docs, prompts and agent instructions. Use before drafting or changing any of these. Skip chat answers, pull request text, commit messages, code comments and test data."
 ---
 
 # Write
