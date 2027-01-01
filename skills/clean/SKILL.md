@@ -1,6 +1,6 @@
 ---
 name: clean
-description: "Simplify code, tests, dependencies, configuration or agent instructions without changing what they do. Use when asked to clean up, simplify, shorten or find what can go."
+description: "Simplify code, tests, dependencies or configuration without changing what they do. Use when asked to clean up, simplify or find what can go. Skip docs, prompts and agent instructions."
 ---
 
 # Clean
@@ -15,6 +15,9 @@ If asked what can go, list it and stop.
 - Comments that repeat the code.
 - Dependencies that cost more than the code they save.
 
+For something big, ask first how half of it could do the same job.
+Count ideas, states and layers, not lines. Moving a mess to another file isn't cleaning.
+
 Keep public names, options and accepted inputs, even if nothing here uses them.
 
 ## Tests
@@ -23,13 +26,6 @@ Keep public names, options and accepted inputs, even if nothing here uses them.
 - Before merging or deleting tests, break each case they protect, one at a time. A remaining test must fail for that reason.
 - Replace fixed sleeps with a wait for the thing itself.
 - Expected values come from the spec or real data, never from the code's own output.
-
-## Agent instructions
-
-- Keep a line only if an agent would do something different without it.
-- Say each thing once, where it applies.
-- Cut advice any good engineer already follows.
-- List approvals and safety limits that could go. Don't cut them yourself.
 
 ## Finish
 

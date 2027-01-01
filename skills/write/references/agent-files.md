@@ -7,6 +7,7 @@
 - Rules every task needs go in the file that always loads. The rest goes in a skill or a linked file.
 - Say when to open a link: "Before a migration, read `docs/db.md`."
 - Look for other loaded files that say the same thing or disagree.
+- List approvals and safety limits that could go. Don't cut them yourself.
 
 ## Skills
 

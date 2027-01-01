@@ -22,4 +22,4 @@ Look for:
 
 To learn why a worker failed, compare what it was really given with a similar one that worked.
 
-To test if a rule or skill helps, run the same real tasks with and without it, at least three times each. Decide first what result would remove it. Let another model grade the results without knowing which is which. This costs model time, so ask first.
+To test if a rule or skill helps, run the same real tasks with and without it, at least three times each. Decide first what result would remove it. Let another model grade the results without knowing which is which. First give it one clearly good and one clearly bad result, to see that it can tell them apart. This costs model time, so ask first.

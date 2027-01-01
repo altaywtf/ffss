@@ -73,10 +73,10 @@ test "the interview ships with Matt Pocock's MIT notice" {
 
 test "the plugin includes every skill and only the chosen ones load by themselves" {
     provide { std.sys.Host } {
-        let automatic: Vec<str> = ["audit", "build", "clean", "design", "pull-request", "verify", "write"]
+        let automatic: Vec<str> = ["audit", "build", "clean", "design", "pull-request", "write"]
         let skills = [entry.name.clone() for entry in std.sys.Fs.list("../skills")?]
         skills.sort()
-        assert skills == ["audit", "build", "clean", "council", "design", "papercut", "pull-request", "swarm", "think", "verify", "write"]
+        assert skills == ["audit", "build", "clean", "council", "design", "papercut", "pull-request", "swarm", "think", "write"]
         for skill in skills {
             let dir = "../skills/$skill"
             let loads = automatic.contains(skill)

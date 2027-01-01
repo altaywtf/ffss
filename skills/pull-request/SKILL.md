@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: "Open, edit, review, watch and merge pull requests on GitHub or merge requests on GitLab, answer reviews and wait for CI. Use before pushing a branch, touching a pull or merge request, or waiting for any check or pipeline, even as one step of other work. Skip other Git questions and reviews of local code."
+description: "Open, edit, review, watch and merge pull requests on GitHub or merge requests on GitLab, and wait for CI. Use before pushing a branch, touching a pull or merge request, or waiting for a check or pipeline that runs remotely, even as one step of other work. Skip other Git questions, local tests and reviews of local code."
 ---
 
 # Pull request
@@ -26,6 +26,7 @@ Use `gh` on GitHub and `glab` on GitLab. The rest is the same on both:
 - Run the repo's checks first. Open it ready for review, unless asked for a draft.
 - **Title:** what people can do now, or what stopped failing. Not how.
 - **Text:** start with the problem, the way the user told it. Then what is different now, and any risk. Stay under about 75 words, not counting tables and code. Use the repo's template and keep its headings.
+- Check that every commit belongs to this change.
 - Leave out file lists, test counts, commit hashes and the story of how you got there.
 - Write `Fixes #12` only if merging really finishes that issue. Otherwise write `Related: #12`.
 - For a visible change, show before and after side by side. Use a short video for motion, and a diagram for a flow: Mermaid, or plain text in a code block.

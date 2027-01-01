@@ -1,6 +1,6 @@
 ---
 name: audit
-description: "Review a design, text or diff in depth, or find out how agents, skills, a repo, CI, releases or incidents are really doing. Use for critiques, recurring problems and questions about what happened or why. Reports only. Skip ordinary pull request reviews and fixes."
+description: "Find out how a project, its CI, releases, incidents, agents or skills are really doing, or audit a design, text or diff in depth. Use for recurring problems and when asked for an audit. Reports only. Skip fixes, pull request reviews and ordinary feedback."
 ---
 
 # Audit
@@ -9,7 +9,7 @@ Change nothing. Report what you find and stop.
 
 - Say what you looked at, from when, and what was missing. For history, use the last 30 days unless told otherwise.
 - Back every claim with a file and line, a link, or a count and how you counted it.
-- Check each finding against the current version before you report it.
+- Check each finding against the current version, and try to prove it wrong, before you report it.
 - Look for a similar case that went fine. If both had the supposed cause, it can't explain the difference alone.
 - Keep what you saw, what you conclude and what you'd prefer apart.
 - Keep each owner's private work in its own section. Remove secrets from quotes.
