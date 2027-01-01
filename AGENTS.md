@@ -1,16 +1,12 @@
 # Agent Guide
 
-`altaywtf/ffss` ships the ffss agent skills and the shared agent rules.
-
-## Boundaries
-
-- `rules/` holds one plain Markdown file per topic. Skills must work without the rules.
+`altaywtf/ffss` ships the ffss agent skills.
 
 ## Gates
 
 | Change | Gate |
 |---|---|
-| `skills/`, `rules/`, `test/`, manifests | `mise run verify` (Blood checks, lint, tests and CLI builds) |
+| `skills/`, `test/`, manifests | `mise run verify` (Blood checks, lint, tests and CLI builds) |
 | Root docs | none |
 
 The specimen test needs Google Chrome installed on the host.

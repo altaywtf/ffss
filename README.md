@@ -5,9 +5,9 @@
 <h1 align="center">ffss</h1>
 
 <p align="center">
-  The flipflopslopstack. Eleven skills and optional rules for coding agents.
+  The flipflopslopstack. Eleven skills for coding agents.
   <br />
-  <a href="rules/"><b>Rules</b></a> · <a href="#skills">Skills</a> · <a href="#install">Install</a>
+  <a href="#skills"><b>Skills</b></a> · <a href="#install">Install</a>
 </p>
 
 ## Skills
@@ -46,16 +46,6 @@ including `~/.claude/skills`, but skips Claude Code’s plugin cache.
 
 ```sh
 git clone https://github.com/altaywtf/ffss.git ~/.config/opencode/skills/ffss
-```
-
-Optional: load the rules in every project by adding this entry to `instructions`
-in `~/.config/opencode/opencode.jsonc`. Keep any entries you already have.
-
-```jsonc
-{
-  "$schema": "https://opencode.ai/config.json",
-  "instructions": ["~/.config/opencode/skills/ffss/rules/*.md"]
-}
 ```
 
 </details>
