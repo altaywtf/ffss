@@ -26,7 +26,7 @@ For personal projects, quick checks can replace the full suite below.
 | Small package | On demand; on merge if everything runs in under two minutes | Full suite, install the packed package | Publish a fix, deprecate the bad version |
 | Big package or monorepo | On demand, changes batched | Every supported version, a prerelease tried in a real project | Same, for every affected package |
 | CLI | On demand | Install and run the built binary on each platform | Point installers to the last good version, then fix |
-| Plugin installed from main | On merge; the merge is the release | Quick suite on the PR, a clean install in the host app | Revert or fix main |
+| Plugin installed from main | On merge; the merge is the release | Full suite on the PR, kept under two minutes; a clean install in the host app | Revert or fix main |
 | Store plugin or extension | On demand | Test the packaged build in the host app | Stop the rollout if possible, submit a fix |
 | Web app or API | On merge | Full suite, staging and smoke test; old code must work with the new database | Redeploy the last good version |
 | Mobile or desktop app | On demand | Full suite, signed build, upgrade from the previous version | Stop the rollout, ship a new build |
