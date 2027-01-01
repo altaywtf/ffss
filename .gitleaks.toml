@@ -1,8 +1,0 @@
-[extend]
-useDefault = true
-
-[[allowlists]]
-description = "autoreview config test placeholder environment assignment"
-condition = "AND"
-paths = ['''autoreview/internal/config/config_test\.go$''']
-regexes = ['''^ANTHROPIC_API_KEY=claude-secret$''']
