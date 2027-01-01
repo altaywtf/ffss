@@ -71,12 +71,8 @@ test "grilling ships with Matt Pocock's MIT notice" {
     }
 }
 
-test "the plugin includes every rule and only pr loads implicitly" {
+test "the plugin includes every skill and only pr loads implicitly" {
     provide { std.sys.Host } {
-        let rules = [entry.name.clone() for entry in std.sys.Fs.list("../rules")?]
-        rules.sort()
-        assert rules == ["principles.md", "working-with-me.md"]
-        for rule in rules { links(std.sys.Fs.read_text("../rules/$rule")?, "../rules")? }
         let skills = [entry.name.clone() for entry in std.sys.Fs.list("../skills")?]
         skills.sort()
         assert skills == ["audit", "build", "clean", "council", "design", "papercut", "pr", "swarm", "think", "verify", "write"]

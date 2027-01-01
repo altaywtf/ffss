@@ -30,7 +30,6 @@ jobs:
             skills:
               - 'skills/**'
               - 'README.md'
-              - 'rules/**'
               - '.claude-plugin/**'
               - 'plugin.json'
               - 'test/**'
