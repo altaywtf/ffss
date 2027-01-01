@@ -52,7 +52,7 @@ Use exact absolute or `~/` project roots:
 (cd /path/to/skills/council/scripts && blood run -- "$target" "$root1" "$root2")
 ```
 
-Use Blood 0.0.27, an absolute target and a separate literal argument for each root.
+Use an absolute target and a separate literal argument for each root.
 
 - Each project requires a boolean `report`. A match replaces the default: `false` opts out and `true` requires a project tracker. Omit `background` to keep fixes off.
 - Use `default_tracker` only when there are no project entries or the helper succeeds with `null`. Without a default, unmatched checkouts stay off.

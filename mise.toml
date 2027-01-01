@@ -1,8 +1,5 @@
 [tools]
-"github:anomalyco/blood" = "v0.0.27"
-
-[settings]
-lockfile = true
+"github:anomalyco/blood" = "v0.0.29"
 
 [tasks.verify]
 run = """

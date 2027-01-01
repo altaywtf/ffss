@@ -44,7 +44,7 @@
    - Apply the [prose checks](../../write/references/prose.md) to `body.md`.
    - Set `skill_dir` to the absolute path of this skill and `scratch` to the absolute path of the private directory containing `body.md`.
    - Set `title` to the proposed title.
-   - Build [bodycheck](../scripts/bodycheck/main.blood) with Blood 0.0.27 in the private scratch directory.
+   - Build [bodycheck](../scripts/bodycheck/main.blood) with Blood in the private scratch directory.
    - Run it from the target repo so it finds that repo's template:
 
      ```sh
