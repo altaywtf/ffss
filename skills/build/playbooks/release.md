@@ -44,5 +44,6 @@ For personal projects, quick checks can replace the full suite below.
 
 - Whoever merged last owns it.
 - Try one focused fix, then revert or bisect.
+- Get approval before reverting, as in [follow-through](../../pr/playbooks/follow-through.md).
 - If users are affected, restore service first.
 - A fix that removes, skips or loosens a test needs a second look.
