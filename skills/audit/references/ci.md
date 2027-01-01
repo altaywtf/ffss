@@ -5,6 +5,7 @@ Measure from push to the first useful failure, and from push to safe to merge. I
 1. Take 14 days or 100 merges, whichever is more, instead of the usual 30 days. Include requests that never merged.
 2. Split the runs: main, pull request commits replaced by a newer push, and last commits, merged or not. For main, note what already passed as a pull request.
 3. Check the other direction too: what did a filter skip that it should have run?
+4. For each repo that ships, find when the full checks last passed, and whether the release path has run since it last changed.
 
 Suggest the first that works:
 
