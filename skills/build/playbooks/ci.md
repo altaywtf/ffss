@@ -18,7 +18,7 @@ A platform-specific keychain change needs proof on that platform even if every p
 
 ### Fast and slow suites
 
-- If the full suite takes about five minutes or less, run it on every PR. Repeat it on main only if something there needs the result.
+- If the full suite takes about five minutes or less, run it on every PR. Run it on main too if commits land there without a PR, or a release reads the result.
 - If it's slower and the project ships on demand, run quick and affected checks on the PR, plus any the owner marked critical. Then run the full suite on main, one run at a time.
 - Let a run on main finish. Merges that land meanwhile share the next run: in GitHub Actions, use one concurrency group for main with `cancel-in-progress: false`.
 - Before removing a run on main, check whether a deploy or release reads its result.
