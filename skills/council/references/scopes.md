@@ -20,7 +20,7 @@
    Skip missing directories on this host.
    Report stale keys.
    Never evaluate shell expressions.
-3. When overrides exist, run the [path helper](../scripts/scope.blood) with Blood 0.0.27.
+3. When overrides exist, run the [path helper](../scripts/scope.blood).
    Pass the absolute target and each literal key as separate arguments.
    Never interpolate YAML into shell code.
 

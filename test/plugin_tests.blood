@@ -100,3 +100,34 @@ test "the plugin includes both rules and only pr loads implicitly" {
         }
     }
 }
+
+priv fn names_exact_version(line: str) -> bool {
+    let start: u64 = 0
+    for i in 0..line.len() + 1 {
+        if i < line.len() && (line.byte(i) == '.' || (line.byte(i) >= '0' && line.byte(i) <= '9')) { continue }
+        if i > start {
+            let parts = [part.clone() for part in line[start..i].clone().split(".") if !part.is_empty()]
+            if parts.len() == 3 { return true }
+        }
+        start = i + 1
+    }
+    false
+}
+
+test "prose leaves exact tool versions to the files that enforce them" {
+    assert names_exact_version("Use Blood 0.0.1.") && names_exact_version("`v1.2.3`")
+    assert !names_exact_version("gh 2.99+ on 2026-12-24 at 127.0.0.1")
+    provide { std.sys.Host } {
+        let cmd = std.sys.command("git")
+        cmd.args = ["-C", "..", "ls-files", "*.md"]
+        let found: Vec<str> = []
+        for path in std.sys.Process.run(cmd)?.stdout.lines() {
+            // Changelogs and licenses record history.
+            if path.contains("CHANGELOG") || path.contains("LICENSE") { continue }
+            for line in std.sys.Fs.read_text("../$path")?.lines() {
+                if names_exact_version(line) { found.push("$path: $line") }
+            }
+        }
+        assert found == []
+    }
+}
