@@ -1,74 +1,21 @@
 # Docs
 
-- Check every claim against its owning source.
-- Keep what changes a reader's decisions.
+Keep what people can't see in the code: why, limits, traps, and steps a person must do, including recovery.
 
-## What stays
+- Link to the file that owns a fact instead of copying it.
+- Point out rules a machine could check.
+- Draw flows and states instead of describing them, as Mermaid or as plain text in a code block.
+- Leave out history, directory tours and what CI or bots already do.
+- Keep private hosts, accounts and links out of public repos.
+- Try the commands that are safe to run.
 
-- **Keep:** owners, non-obvious prerequisites, boundaries, repo conventions, verification scope, and recovery that a person must do and that needs explaining.
-- **Cut:** generic advice, directory tours, and duplicates.
+| File | Holds |
+| --- | --- |
+| `README.md` | What it is, install, first use, links |
+| `CONTRIBUTING.md` | How to land a change |
+| `AGENTS.md` | Hazards, where code goes, exact commands, which check covers which change |
+| `CLAUDE.md` | Only `@AGENTS.md`, if the repo has one |
+| `docs/architecture.md` | One sentence, then diagrams |
+| `docs/releasing.md` | Only release steps a person must do |
 
-### Link to the source
-
-- Check code, CI and configuration for existing descriptions of releases, deploys, workflows, tools, keys, tasks and job scope.
-- Replace duplicates with a link to the verified file and key.
-- Retain the user promise, examples and judgment that readers can’t recover from that source.
-- Keep exact install, setup, run and verify commands in README and `AGENTS.md`.
-- Preserve executable runbooks in project skills and the manual steps in `docs/releasing.md`.
-
-### Checks and diagrams
-
-- **Enforceable rules:**
-  - Prose in `AGENTS.md`, skills, or docs that states a checkable code, config, or architecture constraint belongs in a type, linter, schema, or test.
-  - Convert only when authorized.
-  - Demonstrate enforcement before cutting prose.
-  - Keep a warning when it prevents a costly mistake.
-  - Otherwise keep the rule and report it as a follow-up.
-  - When phasing in a check, list existing violations one by one and fail on new ones.
-- **Diagrams over walls of text:**
-  - Focus on module boundaries, main flows, lifecycles and state machines.
-  - Draw each as Mermaid (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`) in place of the prose it covers, from the code.
-  - Name only modules, states, and events the code has.
-  - Screen and per-change detail stays in code, tests, and design boards.
-  - Keep diagrams in source form so reviewers can compare revisions.
-
-### Automation and ownership
-
-- **Automated work:**
-  - Cut from agent guides and repo skills what CI/CD, hooks, Renovate, or bots do on their own: deploy and release steps, upgrade runbooks, what a hook or job runs, recovery for automated deploys.
-  - Keep manual steps, gates an agent runs, actions needing a user decision and safeguards that protect automation.
-  - Release rules follow "Releases" below.
-- **Decisions:**
-  - What mistake could a competent maintainer make without this explanation?
-  - Preserve constraints, trade-offs, recovery knowledge and the reasons for enduring choices in their existing home.
-  - Link the decision where a future change could break it.
-  - Leave implementation history in Git.
-- **Repo-owned only:**
-  - Private workspaces, local helpers, accounts, hosts, internal URLs, and one-off observations stay out unless the owner adopts them.
-  - Describe what you left out by category, without the values, and note that promoting it needs the maintainer.
-  - Public repositories stay self-contained: never move their docs to a private wiki or link one, unless the repo states that exception.
-- **After shipping:** retire obsolete instructions within scope.
-  Check what still owns a contract, baseline or rationale before removing anything.
-- **One mode per doc:**
-  - Tutorial, how-to, reference, or explanation ([Diátaxis](https://diataxis.fr/)).
-  - Move reference tables out of a tutorial, background out of a how-to, and argument out of reference into the doc that owns that mode, and link it.
-
-## Where it goes
-
-- **`AGENTS.md`:**
-  - Purpose, shared hazards, where code goes, exact lifecycle commands, which check proves which kind of change, and actions that need a user decision.
-  - Link deeper docs, saying when to open each.
-  - No mandatory reading lists, test-after-every-edit reminders, review checkpoints, or commit caps.
-- **`CONTRIBUTING.md`:** what someone needs to land a change: setup, checks, commit and pull request rules.
-- **Releases:**
-  - Automate them and make reruns safe.
-  - When one fails, the error says what to do next.
-  - Add `docs/releasing.md` only for steps a person must do or recovery that needs explaining.
-  - Keep all of this out of `CONTRIBUTING.md` and `AGENTS.md`.
-- **Hidden constraints:** if an edit can break something the file doesn't show, such as npm publishing tied to a file name or a job that must never run repository code, say so in one short comment there.
-- **`CLAUDE.md`:** when the repo uses `AGENTS.md`, a regular file containing only `@AGENTS.md`.
-- **`docs/architecture.md`,** or a README section in a small repo: one sentence on what the system does, then its diagrams.
-  It changes only when a boundary, flow, or state changes.
-- **README:** purpose, install and start, first use, links.
-  Contributor setup goes in CONTRIBUTING, private reporting in SECURITY.
-  Don't invent contacts or promises.
+If an edit can break something the file doesn't show, say so in a comment right there.

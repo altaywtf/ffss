@@ -1,7 +1,7 @@
 interface:
   display_name: "design"
-  short_description: "Apply personal product and interface preferences"
-  default_prompt: "Use $design to evaluate the task, interaction and visual hierarchy."
+  short_description: "Design or critique screens, flows and diagrams"
+  default_prompt: "Use $design to improve this screen."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

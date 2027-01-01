@@ -1,7 +1,7 @@
 interface:
   display_name: "audit"
-  short_description: "Review an artifact, agent setup, repository or CI"
-  default_prompt: "Use $audit to review the requested artifact or system. Rank findings with evidence and stop before edits."
+  short_description: "Review work, or find out what really happened"
+  default_prompt: "Use $audit to review this. Change nothing."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

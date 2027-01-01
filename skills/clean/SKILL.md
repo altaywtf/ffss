@@ -1,56 +1,38 @@
 ---
 name: clean
-description: "Simplify code, dependencies, configuration or agent instructions. Retire obsolete code or consolidate tests while preserving coverage."
-disable-model-invocation: true
+description: "Simplify code, tests, dependencies, configuration or agent instructions without changing what they do. Use when asked to clean up, simplify, shorten or find what can go."
 ---
 
 # Clean
 
-## Set the scope
+If asked what can go, list it and stop.
 
-- “What can go?” stops at findings.
-- Edit only the diff or the named scope.
-- Preserve behavior and public contracts.
-- Ask before redesigns, uncertain removals or requirement changes.
+## Look for
 
-- Trace one caller and one likely future change.
-- Check whether the existing owner can handle both.
-- Keep abstractions that hide complexity or protect a boundary.
+- Code, options and files nothing uses. Check dynamic loading and saved data first.
+- The same fact in two places. Keep it with its owner and derive the rest.
+- Wrappers that only pass a call along. Keep the ones that hide complexity or protect a boundary.
+- Comments that repeat the code.
+- Dependencies that cost more than the code they save.
 
-## Choose the checks
+Keep public names, options and accepted inputs, even if nothing here uses them.
 
-| Target | Before cutting |
-| --- | --- |
-| Implementation | Apply [code checks](references/code.md). Preserve failure, cancellation and release semantics. |
-| Dependencies | Trace build and runtime consumers, compare upkeep, regenerate outputs and test a clean install. |
-| Configuration | Derive repeated data from its owner. Keep independent policy separate. Check consumers. |
-| Agent instructions | Trace the rule from its source to the tasks it affects. Check [scope](#instruction-scope) before changing it. |
-| Retired paths | Check dynamic loading, external clients, saved data, platform builds, migration and rollback. |
-| Tests | Apply [test integrity and pruning](references/tests.md). Without execution, consolidate setup and keep every input and assertion independently runnable. Mixed diffs need both code and test checks. |
+## Tests
 
-## Verify the result
+- Merge tests that repeat each other, but keep every distinct input and expected result.
+- Before merging or deleting tests, break each case they protect, one at a time. A remaining test must fail for that reason.
+- Replace fixed sleeps with a wait for the thing itself.
+- Expected values come from the spec or real data, never from the code's own output.
 
-- Run repository gates.
-- State what you verified, what you skipped and which maintenance work disappeared.
-- Identify anything you kept because removal was uncertain.
-- Flag defects separately.
+## Agent instructions
 
-## Instruction scope
+- Keep a line only if an agent would do something different without it.
+- Say each thing once, where it applies.
+- Cut advice any good engineer already follows.
+- List approvals and safety limits that could go. Don't cut them yourself.
 
-- For rules, skills and guides in scope, identify what each requirement protects and who owns it.
-- Look for one-off workarounds, examples read as commands and checks repeated across layers.
-- Compare two similar tasks, one inside the rule’s scope and one outside it.
+## Finish
 
-### Put each instruction with its owner
-
-- Keep shared guidance general.
-- Put project checks in the owning command or contributor guide and reporting prompts in the PR template.
-- Link to the owner and update stale references.
-- Preserve permissions, safety limits, required checks and reviews.
-- Ask before changing guide scope or policy.
-
-### Check both tasks
-
-- Recheck both cases using the instructions people actually load.
-- Confirm the relevant task still gets its check and the unrelated task can proceed.
-- Distinguish traced examples from executed tests.
+- On a repeat pass, read the current files, not just the last diff.
+- Finding nothing to change is a good result.
+- Run the repo's checks. Say what went away, and what you kept because you weren't sure.

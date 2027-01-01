@@ -1,101 +1,62 @@
 ---
 name: swarm
-description: "Split authorized research or implementation across agents, compare attempts, coordinate a backlog, pause, resume or take over work."
+description: "Split big work across several agents, run attempts side by side, work through a backlog, or pause and take over work."
 disable-model-invocation: true
 ---
 
 # Swarm
 
-## Match the request
+You lead: you split the work, check it and put it together. Workers don't start workers. Keep small tasks to yourself.
 
-- Keep one lead session per project.
-- For a preview, plan or handoff, return the requested material and stop before dispatch.
-- For “show routing”, resolve [workers](references/setup.md#workers) and stop.
-- For status, check existing evidence and ownership without waking workers.
-- Lead with what the user can try now and any decision that needs their input.
+| Way | Use it when |
+| --- | --- |
+| Split | The parts don't depend on each other |
+| Race | The first answer that passes the check wins |
+| Compare | You want the best of several attempts, judged without knowing whose is whose |
+| Lanes | Each worker brings one useful result all the way to done |
 
-## Choose a strategy
+For several opinions on one question, use [council](../council/SKILL.md).
 
-- Split the work into independently verifiable assignments.
-- Honor requested models and counts.
-- Keep small tasks local unless asked to delegate.
+## Kickoff
 
-| Strategy | Brief | Finish |
-| --- | --- | --- |
-| Partition | Split independent work. Share definitions. | Verify coverage and name gaps. |
-| Race | Give independent attempts one objective and acceptance check. | Verify the first valid result yourself. Account for and preserve other attempts. |
-| Arena | Set common criteria, inputs and constraints. Separate outputs. | Compare anonymously where practical. Verify the selected or combined result. |
-| Coordinate | Assign each lane a usable outcome across layers. Map dependencies. | Exercise the combined journey yourself. |
+For big work, show this first. If the user already said go, start in the same turn.
 
-For independent judgments on one question, use the [council method](../council/SKILL.md) within review authority.
-The lead handles all delegation.
+- **`## Milestone: <result>`**: numbered goals, and what must keep working.
+- **`## Wave 1: <result>`**: a table with **Lane | Work | Done when**. Keep lane numbers the same to the end.
+- More waves the same way. Start a lane as soon as it can start, not when the wave does.
+- **`## Last wave: put together and prove`**: yours.
+- **`## Rules`**: who works where, what needs a yes, and what really started.
 
-## Project kickoff
+For a backlog, read [backlog](references/backlog.md) first.
 
-For a large project, open the kickoff in **bold** with the lead, implementers, verified models, effort and concurrency.
-Distinguish proposals from actual launches.
+## Brief
 
-- **`## Milestone: <outcome>`** — number the objectives and name what must keep working.
-- **`## Wave 1 — <result>`** — use a Markdown table with **Lane | Assignment | Acceptance criteria**.
-  Number lanes **01**, **02** and onward across waves.
-  Link issues, give observable checks and explain shared ownership below.
-  Show a delivery lifecycle and failure paths in Mermaid when relevant.
-- Give each later wave its own heading and table.
-  For investigation use **Lane | Question** and state what needs approval.
-  Start work as soon as dependencies clear, even while earlier waves run.
-- **`## Wave N — Integration and proof`** — the lead owns combined verification.
-  Use **Measure | Baseline | Desired outcome** when measurements exist.
-- **`## Orchestration rules`** — bullets for placement, isolation, integration, tracker, approvals and safety.
-  End with actual launches, blockers and tracker changes.
-  For planning only, recommend the first wave and say what hasn't started.
+Give each worker:
 
-- When execution is authorized, dispatch in the same turn.
-- Keep lane numbers stable and report changes since kickoff in later updates.
+- the result people will notice, and what was already decided
+- the files it owns, and what to leave alone
+- the rules and skills it won't get by itself
+- how to prove it on real input, and where to stop
+- when to report: first usable result, blocked, done
 
-## Dispatch
+## Run
 
-### Prepare the assignments
+- Each writer gets its own worktree, ports and data. One editor per shared file.
+- One heavy build at a time on a shared machine.
+- Check which model each worker really got.
+- Read what comes back and try it yourself. "Done" from a worker isn't proof.
+- Try a new approach on one lane before the others copy it.
+- In a race or comparison, only you publish, and only the winner.
+- Show the user something that works early.
 
-- Check [worker availability and resource limits](references/setup.md#workers).
-- For a backlog use [grooming and kickoff](references/setup.md#groom) and the [board and ledger](references/formats.md).
-- Keep short research in the conversation if that suffices.
-- Get approval before creating tracker structure.
-- Give each worker the intended outcome, prior decisions and exact target.
-- When extending an approved example, point to the version to match and name the behavior to preserve.
-- Ask workers to flag evidence that puts the chosen approach in doubt.
-- Define ownership, exclusions, authority, dependencies, environment, checks and where to stop.
-- Include guidance the worker won’t inherit.
-- Share private context and review arrangements only through approved routes.
+## Pause or take over
 
-### Isolate the work
+- On a pause, workers stop their own processes and keep their branches and notes. Look for releases or jobs that are already on their way too. It lasts until the user lifts it.
+- Before taking over, make sure the old worker really stopped. An idle chat can still have something running.
+- If you don't know whether a push, release or message went out, look where it would have landed. Don't send it again until you know.
+- Check that the work is still needed and still fits what's on main now.
+- Give the new worker the original goal, every correction since and the next step.
 
-- Give writers separate worktrees and outputs.
-- Assign one editor per shared file.
-- Isolate ports, caches, devices and data before serializing scarce resources.
-- Reserve external writes and publication for the authorized owner.
-  Parallel candidates must not publish competing results.
+## Finish
 
-### Launch and verify
-
-1. Launch all ready assignments together within the user’s and host’s limits.
-2. If the user resolves a routing question for authorized work, dispatch in that turn.
-3. Report who started, what each worker owns and any launch failures.
-4. As each worker returns, verify its route, changes and evidence.
-5. Pass revisions to dependents and launch newly ready work before waiting for other workers.
-
-## Steering
-
-- After returns or compaction, recover agreed outcomes and corrections from the tracker or conversation.
-  Keep recommendations separate from the user's decisions.
-- If a premise fails, use the agreed fallback or hold dependent work for a decision.
-  Where the choice is open, compare alternatives on the same task within existing authority.
-- Before extending a new approach to other lanes, try it on one complete journey.
-  Check what works, what remains unfinished and where the user has to guess or repeat work.
-- Before waiting, advance every ready lane.
-- Name gaps, owners and blockers.
-- Show the working result early: a screenshot, recording or reproducible example.
-- For open choices recommend one option, ask what matters most and continue independent work.
-
-- For takeover, hold, interruption, a changed plan or final cleanup follow [recovery and closeout](playbooks/recovery.md).
-- Preserve work that someone else owns.
-- Reporting authority ends with the assignment.
+Try the whole thing together. Stop your watches, and remove your temporary files and your worktrees that are clean and merged. Say what is left and who has it.

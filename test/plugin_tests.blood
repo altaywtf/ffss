@@ -63,34 +63,36 @@ test "the plugin ships no symlinks" {
     }
 }
 
-test "grilling ships with Matt Pocock's MIT notice" {
+test "the interview ships with Matt Pocock's MIT notice" {
     provide { std.sys.Host } {
-        let license = std.sys.Fs.read_text("../skills/think/playbooks/grilling.LICENSE")?
+        let license = std.sys.Fs.read_text("../skills/think/interview.LICENSE")?
         assert license.contains("Copyright (c) 2026 Matt Pocock")
         assert license.contains("Permission is hereby granted")
     }
 }
 
-test "the plugin includes every skill and only pr loads implicitly" {
+test "the plugin includes every skill and only the chosen ones load by themselves" {
     provide { std.sys.Host } {
+        let automatic: Vec<str> = ["audit", "build", "clean", "design", "pull-request", "verify", "write"]
         let skills = [entry.name.clone() for entry in std.sys.Fs.list("../skills")?]
         skills.sort()
-        assert skills == ["audit", "build", "clean", "council", "design", "papercut", "pr", "swarm", "think", "verify", "write"]
+        assert skills == ["audit", "build", "clean", "council", "design", "papercut", "pull-request", "swarm", "think", "verify", "write"]
         for skill in skills {
             let dir = "../skills/$skill"
+            let loads = automatic.contains(skill)
             assert !std.sys.Fs.exists("$dir/evals")?
             let text = std.sys.Fs.read_text("$dir/SKILL.md")?
             assert text.starts_with("---\n") && text.contains("\n---\n")
             let header = text.split("\n---\n")[0].lines()
-            assert header.len() == (if skill == "pr" { 3 } else { 4 })
+            assert header.len() == (if loads { 3 } else { 4 })
             let descriptions = [line.clone() for line in header if line.starts_with("description:")]
             assert descriptions.len() == 1
             assert !descriptions[0][12..].clone().replace("\"", "").replace("'", "").trim().is_empty()
             assert header.contains("name: $skill")
-            assert header.contains("disable-model-invocation: true") == (skill != "pr")
+            assert header.contains("disable-model-invocation: true") != loads
             links(text, dir)?
             let agent = std.sys.Fs.read_text("$dir/agents/openai.yaml")?
-            assert agent.contains("allow_implicit_invocation: ${skill == "pr"}")
+            assert agent.contains("allow_implicit_invocation: $loads")
             assert agent.contains("$$$skill ")
             inspect(dir)?
         }

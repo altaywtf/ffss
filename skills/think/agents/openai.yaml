@@ -1,7 +1,7 @@
 interface:
   display_name: "think"
-  short_description: "Explore ideas, refine a product or plan a project"
-  default_prompt: "Use $think to recover the goal, challenge assumptions and recommend a direction. Stop at the requested decision or plan."
+  short_description: "Challenge an idea or make a plan"
+  default_prompt: "Use $think to challenge this and recommend one direction."
 
 policy:
   allow_implicit_invocation: false

@@ -1,46 +1,40 @@
 ---
 name: think
-description: "Explore an idea, refine a product, challenge a premise, grill me on decisions, revisit a proposal or plan a project."
+description: "Explore or challenge an idea, question a limit, improve a product, revisit a decision, get interviewed or make a plan."
 disable-model-invocation: true
 ---
 
 # Think
 
-Start with the decision that could change the most work.
-Who has the problem, what happens today, and what would count as better?
+Start with who has the problem, what they do today, and what better looks like.
+Look up facts yourself. Stop before building anything.
+Keep what the user decided apart from what you guessed or suggested.
 
-## Define success
-
-- Recover goals from the request, approved decisions and the project's own evidence.
-- Connect each technical measure to a user outcome.
-  For example, does saving compute actually shorten the wait?
-- Separate confirmed priorities from inferred preferences and proposed targets.
-- Name what must stay true.
-
-## Choose a method
-
-| Request | How to proceed |
+| Asked to | Do |
 | --- | --- |
-| Explore | Identify competing interpretations. Find the terms practitioners use, including in adjacent fields. Show where a comparison breaks. |
-| Refine a product | Use the [craft playbook](playbooks/craft.md) when choosing a direction or when using the result exposes a weakness. |
-| Challenge | State the strongest reason for the idea, then try to disprove the premise it relies on. Consider doing nothing or removing the need. |
-| Revisit | Recover the original purpose. Separate today's evidence from assumptions about the original decision. Compare keeping, revising and retiring it. |
-| Grill me | Follow the [interview](playbooks/grilling.md). Stop at decisions. |
-| Plan or hand off | Use the [planning playbook](playbooks/plan.md) and the project's [existing artifact](references/artifact.md). |
+| Explore | Show a few really different ways to see it. Find what people in the field call it. |
+| Challenge | Make the best case for it, then try to break what it depends on. Consider doing nothing. |
+| Get past a limit | Ask what really makes it impossible. Separate hard facts from habits and from what the tool happens to do today. |
+| Improve a product | Do a real task with it, past the point of success. Find where you waited, guessed or repeated yourself. Try removing that step. Use a developer tool from someone else's project, not its own repo. |
+| Revisit a decision | Find out why it was made. Say what has changed since. Keep it, change it or drop it. |
 
-## Test assumptions
+If a small local experiment would settle a question, run it instead of arguing.
+If you want to improve a number, check first that people would notice.
+End with one recommendation, the reason that decides it, and what would change your mind.
 
-- Look up facts within existing access.
-- Keep each owner’s private sources within their approved context.
-- To choose between technical approaches, use [empirical research](../build/playbooks/research.md).
-- When an observation would change the decision and the task permits it, run the smallest safe, disposable local experiment.
-- Persistent changes, live actions, installs, model trials and delegation require separate permission.
-- Respect read-only requests.
+## Interview
 
-## Make a recommendation
+- Ask the question that could remove the most other questions first.
+- One at a time, each with what it changes and your recommendation.
+- Don't reopen settled questions without new facts.
+- Stop when more answers wouldn't change anything. Then list what was decided and what is still open.
 
-- Give your recommendation and the deciding evidence.
-- For an uncertain premise, name the next comparison, what to measure and which result would change your mind.
-- Ask one consequential question if a preference remains.
-- Creating a repo needs a request and confirmed owner, name and visibility.
-- Filing, building and dispatch need their own authority.
+## Plan
+
+- Say what will work at the end, what must not break, and what is left out.
+- Test the riskiest guess first, and name what you'll do if it's wrong.
+- Start with one small piece that works from start to finish. Each step has a result someone can check.
+- Show how the plan copes with one failure and one later change.
+- Update the plan that's already there. If there is none, keep it in the chat.
+
+Interview adapted from Matt Pocock's ([license](interview.LICENSE)).

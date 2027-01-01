@@ -6,7 +6,7 @@
 
 | Change | Gate |
 |---|---|
-| `skills/`, `test/`, manifests | `mise run verify` (Blood checks, lint, tests and CLI builds) |
+| `skills/`, `test/`, manifests | `mise run verify` (Blood checks, lint and tests) |
 | Root docs | none |
 
 The specimen test needs Google Chrome installed on the host.

@@ -1,4 +1,0 @@
-Package {
-    name: "scope"
-    entry: "scope.main"
-}
