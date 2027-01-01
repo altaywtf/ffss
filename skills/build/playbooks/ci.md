@@ -9,20 +9,26 @@ Keep existing requirements in force. Get approval before changing gates or relea
 | When | What to prove |
 | --- | --- |
 | Editing | Give the author a repeatable command for the affected behavior. Reuse the build between edits. Keep a clean start working. |
-| Before merge | Run required checks and the fastest checks that catch the risks of this change. Keep failures that would be unsafe to discover later here. |
-| After merge | Check the integrated revision. Move slower checks here only if someone owns failed, missing and canceled runs and can recover a broken branch. |
-| Before publication | Require successful evidence for the exact build being promoted. A newer green run cannot clear an older artifact. |
+| Before merge | Answer in under two minutes. Run required checks, lint, types and quick tests for what changed. |
+| After merge | Run nothing by default. Add a check only if someone needs its answer before the next release. |
+| Before publication | Run the slow checks. Require successful evidence for the exact build being promoted. A newer green run cannot clear an older artifact. |
 
 For example, a shared parser edit needs feedback from its callers.
 A platform-specific keychain change needs proof on that platform even if every portable test passes.
 
 ### Fast and slow suites
 
-- If the full suite takes about five minutes or less, run it on every PR. Run it on main too if commits land there without a PR, or a release reads the result.
-- If it's slower and the project ships on demand, run quick and affected checks on the PR, plus any the owner marked critical. Then run the full suite on main, one run at a time.
-- Let a run on main finish. Merges that land meanwhile share the next run: in GitHub Actions, use one concurrency group for main with `cancel-in-progress: false`.
-- Before removing a run on main, check whether a deploy or release reads its result.
-- Add a schedule only when results can change without a commit, or when shared runs still cost too much.
+Aim for a PR answer in under two minutes, from push to the last check, queueing included.
+
+- Keep lint, types, quick tests and any flow the owner marked critical on the PR. Move the rest.
+- Run each slow check once, as late as is safe:
+  - **Ships on demand:** just before the release, on the commit being released.
+  - **Ships on merge:** before the deploy. Merges that land meanwhile share the next run: in GitHub Actions, use one concurrency group with `cancel-in-progress: false`.
+  - **Ships nothing:** by hand.
+- Make the release start the slow checks itself, or reuse a pass for the same commit. Never rely on someone remembering them.
+- A quick PR pass never counts as the full suite. Test everything since the last release, including merges that shared a run.
+- Before removing a run on main, check whether a deploy, release or cache needs it.
+- Add a schedule only when results can change without a commit.
 
 See [Release](release.md) for when each kind of project ships and what to do when main is red.
 
