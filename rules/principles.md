@@ -35,6 +35,8 @@
 - Keep independent work moving.
 - Edit the source and regenerate outputs.
 - Keep setup reproducible from a clean checkout.
+- Declare each tool, runtime and dependency version once, in a file its tool reads and enforces. Never repeat or assert that number in prose, skills, scripts, source or tests.
+- Write helper scripts to run on later versions. If one needs a minimum, enforce it in its manifest with a clear error.
 - Comment only on constraints the code can’t show.
 - Preserve directives, safety notes, API docs and required notices.
 
