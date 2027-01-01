@@ -15,6 +15,9 @@ If asked what can go, list it and stop.
 - Comments that repeat the code.
 - Dependencies that cost more than the code they save.
 
+For something big, ask first how half of it could do the same job.
+Count ideas, states and layers, not lines. Moving a mess to another file isn't cleaning.
+
 Keep public names, options and accepted inputs, even if nothing here uses them.
 
 ## Tests

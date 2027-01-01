@@ -23,6 +23,7 @@ Find the code that owns the behavior and change it there.
 - If a value should change when its inputs change, compute it. Store it only as a record of what happened.
 - Make invalid states impossible to write. Model idle, loading, failed and ready as separate states.
 - Check outside data once, where it enters, and derive types from that schema.
+- Keep decisions in plain functions, and read and write around them. Then you can test them without a database or a clock.
 - Hide real complexity behind a small interface. If deleting a module makes the complexity disappear, inline it.
 - Product rules stay with the caller. A shared engine shouldn't know who calls it.
 - Keep something local until a second, different caller needs it.
@@ -41,5 +42,5 @@ Find the code that owns the behavior and change it there.
 - The app reads plain environment variables. Nobody should need your secret manager to run it.
 - Use strict compiler and lint settings, and fail on warnings.
 - Prefer real databases, files and processes in tests. Fake only what you can't run.
-- Break the code on purpose once to see the new check fail.
+- Break the code on purpose once. The check must fail for that reason.
 - For new repos, see [agent readiness](https://altay.wtf/agent-readiness), [GitHub setup](https://altay.wtf/github-setup) and [agent secrets](https://altay.wtf/agent-secrets).
