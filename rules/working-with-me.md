@@ -87,6 +87,7 @@ Then apply the repository guide, project guidance, private rules and these defau
 ## How to report
 
 - Start with what it means for me.
+- Answer in the fewest short lines that carry the answer; expand when asked for detail.
 - Use plain words, short sentences and one idea per sentence.
 - Explain or leave out internal names, commit hashes and how you got there, unless I need them to act.
 - Link the evidence. Put long output in a file.
