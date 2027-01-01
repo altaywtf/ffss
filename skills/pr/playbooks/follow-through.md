@@ -4,7 +4,7 @@
 
 - Use the actual merge commit, pushed revision or dispatch ID.
 - Where supported, `git ship watch <url> --json` takes a merged PR URL or commit URL.
-- Otherwise use `gh run list --commit <full sha>` and `gh run watch <id> --exit-status`, or `glab ci list --sha <full sha>` on GitLab.
+- Otherwise use `gh run list --commit <full sha>`, or `glab ci list --sha <full sha>` on GitLab. Check once when the run should be done, then at most every two minutes.
 - Check for downstream runs again a minute later within the task deadline.
 
 ## Act on the result

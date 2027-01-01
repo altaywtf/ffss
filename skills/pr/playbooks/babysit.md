@@ -30,7 +30,11 @@ git ship watch <url> --json [--since <cursor>]
 
 ### Without git-ship
 
-Check with `gh` or `glab` about once a minute, in the background if you can, until something needs action.
+Wait in the background until something needs action:
+
+- **github.com:** wait with `gh event listen`. It sends nothing for a failed job in a running workflow or a commit status, so also check every five minutes.
+- **Anywhere else:** check every two minutes. `glab` has no events, and its `--wait` asks every few seconds.
+
 Each time, read:
 
 - **Head:** a new one restarts the wait.
