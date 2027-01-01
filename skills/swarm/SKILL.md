@@ -14,10 +14,13 @@ You lead: you split the work, check it and put it together. Workers don't start 
 | Race | The first answer that passes the check wins |
 | Compare | You want the best of several attempts, judged without knowing whose is whose |
 | Lanes | Each worker brings one useful result all the way to done |
+| Search | Many cheap workers can each look somewhere different: code, docs, papers, other projects |
 
 For several opinions on one question, use [council](../council/SKILL.md).
 
 ## Kickoff
+
+A search needs no plan. Give each worker a different place to look, then check the best finds yourself.
 
 For big work, show this first. If the user already said go, start in the same turn.
 
