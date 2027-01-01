@@ -16,6 +16,16 @@ Keep existing requirements in force. Get approval before changing gates or relea
 For example, a shared parser edit needs feedback from its callers.
 A platform-specific keychain change needs proof on that platform even if every portable test passes.
 
+### Fast and slow suites
+
+- If the full suite takes about five minutes or less, run it on every PR. Run it on main too if commits land there without a PR, or a release reads the result.
+- If it's slower and the project ships on demand, run quick and affected checks on the PR, plus any the owner marked critical. Then run the full suite on main, one run at a time.
+- Let a run on main finish. Merges that land meanwhile share the next run: in GitHub Actions, use one concurrency group for main with `cancel-in-progress: false`.
+- Before removing a run on main, check whether a deploy or release reads its result.
+- Add a schedule only when results can change without a commit, or when shared runs still cost too much.
+
+See [Release](release.md) for when each kind of project ships and what to do when main is red.
+
 ## Shorten the wait
 
 - Measure a clean build and repeated edits separately. Time push to actionable failure, push to safe merge and merge to verified release.
