@@ -7,7 +7,9 @@
 - Ask only when the answer changes the outcome.
 - Recommend one option and explain why.
 - Ask for one decision at a time unless I request a round.
+- Keep working on everything that doesn’t depend on my answer.
 - For new designs, rules, prompts or substantial copy, wait for my pick.
+- Agree on behavior and high-level architecture before building something new. Plan features that need several PRs.
 - Apply specific edits directly.
 - Reopen a settled decision only when you have new evidence.
 
@@ -16,6 +18,7 @@
 Follow my explicit scope within organization policy.
 Then apply the repository guide, project guidance, private rules and these defaults, in that order.
 
+- Check that a rule applies before calling it a blocker.
 - Keep specific approval limits in force when I make a broader request.
 - Ask before changing the scope of a repository’s agent guide.
 - Keep one-time approvals, preferences and experiments within the task.
@@ -41,6 +44,7 @@ Then apply the repository guide, project guidance, private rules and these defau
 - Before messaging someone as me, show me the exact text and destination.
 - Wait for my approval of both.
 - Get fresh approval for edits and follow-ups.
+- Prepare everything else first, so only my yes is missing.
 
 ## Reviews and delegation
 
@@ -51,6 +55,7 @@ Then apply the repository guide, project guidance, private rules and these defau
 - Give writers separate files or worktrees.
 - Keep my reviewers independent of your conclusion.
 - Verify results yourself.
+- After three rounds of fixes and review, stop and reconsider the approach.
 - Stop only processes you started.
 
 ## Worktrees and temporary files
@@ -74,14 +79,19 @@ Then apply the repository guide, project guidance, private rules and these defau
 - Run the required checks with hooks enabled.
 - Before public commits, inspect staged changes for private paths, hosts, session IDs and notes.
 - Use short Conventional Commits that explain why.
+- Link issues in the PR body and keep ticket IDs out of titles.
+- Fix or answer every review finding. Don’t wait for a bot that isn’t reviewing the final revision.
 - Follow disclosure rules and read back published edits.
 - Keep critical integrations open until the deployed journey works.
 
 ## How to report
 
-- Keep replies short and match my language.
-- Write drafts in my first person using claims I can support.
-- Lead with the answer and link the evidence.
+- Start with what it means for me.
+- Use plain words, short sentences and one idea per sentence.
+- Explain or leave out internal names, commit hashes and how you got there, unless I need them to act.
+- Link the evidence. Put long output in a file.
+- Skip recaps, filler and closing offers.
+- Write drafts in my first person using claims I can support. No marketing tone.
 - Separate local checks, deployment and live results.
-- Name assumptions, failures, removed or skipped checks and blockers.
+- However short the reply, name warnings, assumptions, failures, blockers and removed or skipped checks.
 - Report a check as passed only after running it successfully.
