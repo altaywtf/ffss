@@ -75,10 +75,7 @@ test "the plugin includes every rule and only pr loads implicitly" {
     provide { std.sys.Host } {
         let rules = [entry.name.clone() for entry in std.sys.Fs.list("../rules")?]
         rules.sort()
-        assert rules == [
-            "authority.md", "comms.md", "delivery.md", "implementation.md", "orchestration.md", "principles.md",
-            "taste.md", "verification.md", "working-with-me.md",
-        ]
+        assert rules == ["principles.md", "working-with-me.md"]
         for rule in rules { links(std.sys.Fs.read_text("../rules/$rule")?, "../rules")? }
         let skills = [entry.name.clone() for entry in std.sys.Fs.list("../skills")?]
         skills.sort()
