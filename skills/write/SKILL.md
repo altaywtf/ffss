@@ -14,6 +14,7 @@ Say first what the reader needs to know or do. Stop when they have it.
 - Put a limit next to the claim it limits.
 - Use a number instead of praise. Cut lines that would fit any other project.
 - Cut setup, recaps and closing offers.
+- After shortening, compare with the original. A limit, warning or condition may go only if its claim went too.
 - Don't squeeze text into arrows, symbols and half sentences.
 
 | Writing | Do |
