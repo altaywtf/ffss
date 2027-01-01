@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Handle pull requests (PRs, MRs) and follow CI. Use when drafting, opening, editing, reviewing, watching or merging a PR, handling feedback or following runs after a merge, push or dispatch. Load before the first step, including commands-only requests. Skip general Git questions and local code reviews unrelated to a PR."
+description: "Handle pull requests (PRs, MRs) and wait for CI. Load before you push a branch, open, edit, review, watch or merge a PR, handle feedback, or wait for any check or workflow run, even when that is one step of other work and the brief does not name this skill. Includes commands-only requests. Skip general Git questions and local code reviews unrelated to a PR."
 ---
 
 # Pull requests
@@ -21,6 +21,8 @@ Follow the user's request. Loading this skill grants no merge authority.
 | Ship | [Open](playbooks/open.md) and [watch](playbooks/babysit.md) until `ready`. [Merge](#merge) only when authorized. |
 | Merge | Check [readiness](playbooks/babysit.md#ready), then [merge](#merge) and follow the resulting runs. |
 | Follow a merge, push or workflow dispatch | Start at [After merge](#after-merge). |
+
+Wait for CI with one `git ship watch <PR or commit URL> --json`, never with your own loop or `gh run watch`. [Watch](playbooks/babysit.md#watch) explains its outcomes.
 
 ## Connect to the forge
 
