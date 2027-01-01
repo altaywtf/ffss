@@ -12,14 +12,13 @@
 
 ## Skills
 
-Only `pr` loads automatically. Call the others by name.
-The request determines where to stop. Asking for a review never authorizes a merge.
+`build`, `clean`, `design`, `write`, `audit`, `verify` and `pull-request` load when they fit the task. Call the others by name.
 
 | Skill | When to use it |
 | --- | --- |
 | **Disciplines** | |
 | [think](skills/think/SKILL.md) | Challenge an idea or plan a project. |
-| [build](skills/build/SKILL.md) | [Compare approaches](skills/build/playbooks/research.md), build a feature or fix a bug. |
+| [build](skills/build/SKILL.md) | Build a feature, fix a bug or compare options. |
 | [design](skills/design/SKILL.md) | Design or critique a screen, flow or diagram. |
 | [write](skills/write/SKILL.md) | Write or edit copy, docs and prompts. |
 | [clean](skills/clean/SKILL.md) | Simplify code, tests, configuration and agent instructions. |
@@ -28,10 +27,17 @@ The request determines where to stop. Asking for a review never authorizes a mer
 | [verify](skills/verify/SKILL.md) | Check that a change works end to end. |
 | [swarm](skills/swarm/SKILL.md) | Split research or implementation across agents. |
 | [council](skills/council/SKILL.md) | Get independent takes on the same question or change. |
-| [pr](skills/pr/SKILL.md) | Open a PR or MR, follow review rounds and CI, or merge when authorized. |
+| [pull-request](skills/pull-request/SKILL.md) | Open, watch and merge pull requests on GitHub or merge requests on GitLab. |
 | [papercut](skills/papercut/SKILL.md) | Record tool failures, stale guides or flaky checks privately. |
 
 In OpenCode, try `@clean simplify this diff`.
+
+## Works well with
+
+The skills work without these, but use them when they're installed:
+
+- [git-ship](https://github.com/uinaf/git-ship) waits for reviews and CI, and tells the agent when something needs attention.
+- [recall](https://github.com/uinaf/recall) finds earlier conversations with your coding agents.
 
 ## Install
 
@@ -83,5 +89,5 @@ grok plugin install altaywtf/ffss --trust
 
 MIT; see [LICENSE](LICENSE).
 
-[Grilling interview](skills/think/playbooks/grilling.md) © Matt Pocock
+[Interview](skills/think/SKILL.md#interview) based on work © Matt Pocock
 ([MIT](skills/think/playbooks/grilling.LICENSE)).

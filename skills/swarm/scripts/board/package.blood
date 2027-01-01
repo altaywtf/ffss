@@ -1,5 +1,0 @@
-Package {
-    name: "board"
-    entry: "board.main"
-    deps: [Dep { name: "regex", source: .Git { url: "https://github.com/anomalyco/blood.git", rev: "e81cbcb1b714fe58b5f7105029795fb684385674", path: "pkg/regex" }, caps: [] }]
-}

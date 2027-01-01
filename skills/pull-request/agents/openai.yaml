@@ -1,0 +1,7 @@
+interface:
+  display_name: "pull-request"
+  short_description: "Open, watch and merge pull or merge requests"
+  default_prompt: "Use $pull-request to open this change and get it ready to merge."
+
+policy:
+  allow_implicit_invocation: true

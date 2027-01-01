@@ -1,7 +1,7 @@
 interface:
   display_name: "clean"
-  short_description: "Simplify code, config, tests or agent instructions"
-  default_prompt: "Use $clean within the requested scope. Preserve behavior, public contracts and proof. Keep uncertain removals."
+  short_description: "Simplify code, tests, config or agent instructions"
+  default_prompt: "Use $clean to simplify this without changing what it does."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

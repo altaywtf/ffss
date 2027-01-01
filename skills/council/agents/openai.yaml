@@ -1,7 +1,7 @@
 interface:
   display_name: "council"
-  short_description: "Consult independent models via subagents or CLIs"
-  default_prompt: "Use $council to convene independent models on this topic, verify their claims, and synthesize consensus and disagreements."
+  short_description: "Ask several models the same question"
+  default_prompt: "Use $council to get independent answers on this and one recommendation."
 
 policy:
   allow_implicit_invocation: false

@@ -1,41 +1,27 @@
 ---
 name: write
-description: "Answer a question, draft a reply or edit messages, product copy, articles, documentation, prompts and agent instructions."
-disable-model-invocation: true
+description: "Write, edit or review messages, product copy, announcements, articles, docs, prompts or agent instructions. Use before drafting or changing any of these. Skip ordinary chat answers, test data, commit messages and code comments."
 ---
 
 # Write
 
-- Lead with what the reader needs to know or do.
-- Check the thread and sources.
-- Preserve voice, language and uncertainty.
-- Attribute opinions, commitments, experience and claims only when the source supports them.
+Say first what the reader needs to know or do. Stop when they have it.
 
-## Choose a guide
+- Keep the author's voice, language and doubts. Never invent an opinion, experience or promise for them.
+- Check facts, names and links against the source. If you can't, say so.
+- Use plain words and short sentences, one idea each.
+- Use the real name of a thing, and the same name every time.
+- Put a limit next to the claim it limits.
+- Use a number instead of praise. Cut lines that would fit any other project.
+- Cut setup, recaps and closing offers.
+- Don't squeeze text into arrows, symbols and half sentences.
 
-| Request | Read |
+| Writing | Do |
 | --- | --- |
-| Chat reply, explanation or progress update | [Conversation](#answer-the-question) |
-| Message, interface copy, announcement or article | [Writing for the audience](references/writing.md) |
-| Tighten existing prose | [Editing](references/prose.md) and the matching guide in this table |
-| README, guide, runbook or architecture | [Documentation](references/docs.md) |
-| Rule, skill, prompt or agent guide | [Agent files](references/agent-files.md), plus [documentation](references/docs.md) for a guide |
-
-## Answer the question
-
-- Answer in the reader’s language and match the tone of the thread.
-- For a quick status check, say what’s done and what’s still running or blocked.
-- Give the evidence or limitation that could change the reader’s next step.
-- Skip the recap, headings and offers of more work when the answer stands on its own.
-- For “how”, trace one example.
-- For “why”, recover the original decision and constraints.
-- For “catch me up”, show what changed and what needs a decision.
-- Use a diagram or comparison when it saves the reader work.
-
-## Before sharing
-
-- For a personal post or message on the user's behalf, write in first person.
-- Keep product documentation in its established voice.
-- Check facts, links, attribution and disclosures.
-- Return a draft unless asked to edit.
-- Sending, publishing and changing standing instructions require separate authorization.
+| A message | Read the thread first. Use "I" for the author and "we" for their team. Link the details. |
+| An announcement | Check that people can really get it now. Say who can, and how. |
+| A button or label | Name what happens: "Delete 3 drafts", not "Confirm". If it can't be undone, say first what will be lost. |
+| An error | Say what failed, what happened to their work and what to do next. No jokes. |
+| An article | Start with the problem. Follow one example through the choices, and say what didn't work. |
+| Docs or a README | See [docs](references/docs.md). |
+| Rules, skills or prompts | See [agent files](references/agent-files.md). For `AGENTS.md`, read [docs](references/docs.md) too. |

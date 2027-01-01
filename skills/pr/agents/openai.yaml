@@ -1,7 +1,0 @@
-interface:
-  display_name: "pr"
-  short_description: "Open, update, watch or merge a change request"
-  default_prompt: "Use $pr for the requested steps. Check the current revision and respect the stopping point. Merge only when authorized and ready."
-
-policy:
-  allow_implicit_invocation: true

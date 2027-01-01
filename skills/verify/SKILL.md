@@ -1,59 +1,32 @@
 ---
 name: verify
-description: "Verify a user journey, delivery, recovery, performance or state model. Create or update a project verification guide on request."
-disable-model-invocation: true
+description: "Prove that a user flow, integration, deployment, recovery, event order or speedup really works when existing checks leave gaps. Use before calling risky or user-facing work done, or when asked to verify, test end to end or write a verification guide."
 ---
 
 # Verify
 
-## Define the claim
+Say exactly what should work, on which version and where.
 
-- What exactly should work, on which revision and in which environment?
-- Start with the project's existing checks and `verify-<area>` procedure.
-- Compare the promised behavior with what those checks actually cover.
-- Keep product code and standing requirements unchanged during verification.
-
-## Verify
-
-- Use a safe fixture and isolated resources.
-- Stop the affected check when authority, identity, isolation or a required dependency is missing.
-- Never inject faults into production.
-- Use only authorized accounts and environments.
-
-| Claim | Exercise | Check independently |
+| Claim | Try | Then check |
 | --- | --- | --- |
-| User journey | Drive the real entry point to the next usable action. | Reopen the result. Compare with the original input or intended outcome. |
-| Integration | Trace configuration, identity, request, response and persistence. | Inspect what crossed the boundary and count durable effects. Label fakes and untested links. |
-| Delivery | Identify the exact package, revision and destination. | Read back the artifact or serving revision. For critical integrations, exercise an authorized authenticated journey there. |
-| Recovery | Interrupt before and after a durable write, lose the acknowledgement, restart and retry in isolation. | Check for lost or duplicate effects and remaining work. |
-| Event order | Control time, reorder competing events and replay the failing order against real code. | Check the invariant after each transition and recovery. Use [model checks](playbooks/write.md#model-kind-adds) where direct testing can't cover the design. |
-| Performance | Compare equivalent results and guarantees on the [same workload](../build/references/bench.md). | Check repeatability, work actually done, noise and the smallest detectable change. |
+| A user can do it | Drive the real app to the end | Reopen it and look at the saved result |
+| Two systems work together | Send a real request through | What crossed over, and how many times it took effect |
+| It's delivered | Get it from where users get it | The version that is really running. If it's critical, sign in and use it there |
+| It recovers | Stop it before and after a save, lose the reply, restart, try again | Nothing lost, nothing done twice |
+| Order doesn't matter | Control the clock and swap the events | The promise holds after every step |
+| It's faster | Same work, same guarantees, old against new | Use [benchmarks](../build/references/lab.md#benchmark) |
 
-## Test the check
+- Start with the repo's own checks and any `verify-*` skill. Look for what they miss.
+- Know the right answer before you run it, from the spec or the input. Don't take it from the code.
+- If a change edits its own tests, judge it with the tests from main.
+- Break it on purpose once. The check must fail for that reason, then pass again. If you can't do that safely, say so.
+- Break things only on data and services that are yours alone, never in production.
+- Don't fix the product while you verify it, unless asked.
 
-- Derive the expectation from a contract, known input or independent observation.
-- Use the base procedure to judge a change.
-- Run a safe negative control: a broken variant must fail for the expected reason, then the restored case must pass.
-- Check that the failure comes from the behavior under test.
-- If the control is missing or the fixture breaks, report an observation.
+## Report
 
-## Report what can proceed
+- Say what you ran, on which version and where, and link the proof.
+- Keep "works here", "is deployed" and "works live" apart.
+- "Couldn't run" isn't a pass or a failure. Say what was faked and what nobody tested.
 
-- For a go/no-go decision, answer for the requested operation first.
-- Separate what can be inspected safely from what can proceed.
-- Identify unresolved effects, the evidence needed to settle them and who can authorize recovery.
-
-### Record the result
-
-- Report the revision, environment, command or action, outcome and evidence.
-- Separate local, deployed and authenticated results.
-- Distinguish a demonstrated failure from a blocked, skipped or inconclusive check; name substitutions, bounds and remaining gaps.
-- Stop only what you started and keep the evidence.
-- Stop at findings unless fixes were requested.
-
-## Guides
-
-- When explicitly asked, [create](playbooks/write.md) or [update](playbooks/update.md) a procedure.
-- Put setup, assertions, replay and cleanup in existing executable tasks.
-- Add a skill only for judgment, environment constraints or recovery a command cannot express.
-- A working command may be enough.
+To write or update a project's own verification, see [guides](references/guides.md).

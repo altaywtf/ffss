@@ -1,78 +1,32 @@
 ---
 name: audit
-description: "Review an artifact or investigate agent behavior, skills, repositories, CI, delivery and operations. Stop at findings."
-disable-model-invocation: true
+description: "Review a design, text or diff in depth, or find out how agents, skills, a repo, CI, releases or incidents are really doing. Use for critiques, recurring problems and questions about what happened or why. Reports only. Skip ordinary pull request reviews and fixes."
 ---
 
 # Audit
 
-For recurring friction, [review papercuts](../papercut/SKILL.md#review).
-Stay read-only during the audit.
+Change nothing. Report what you find and stop.
 
-## Choose the review
+- Say what you looked at, from when, and what was missing. For history, use the last 30 days unless told otherwise.
+- Back every claim with a file and line, a link, or a count and how you counted it.
+- Check each finding against the current version before you report it.
+- Look for a similar case that went fine. If both had the supposed cause, it can't explain the difference alone.
+- Keep what you saw, what you conclude and what you'd prefer apart.
+- Keep each owner's private work in its own section. Remove secrets from quotes.
 
-- For a specific design, text, task or diff, follow [artifact review](references/artifact.md) and stop.
-- For a requested investigation, name the outcome, suspected cause and evidence that could disprove it.
-- Keep investigated systems unchanged.
-- Reproduce a finding in isolation when that could settle it and existing authorization permits it.
-- Workflow dispatch, model trials and production changes require separate permission.
-
-## Start
-
-1. **Pick areas.** Follow the scope the user named.
-   If the scope is open, ask which areas to audit using the harness’s question tool when available.
-
-   | Area | Answers | Reference |
-   |---|---|---|
-   | **Agents** | Where agents struggle and why | [Agent behavior](references/agent-behavior.md) |
-   | **Skills** | Discovery, boundaries, evidence and context cost | [Quality](references/skills.md); [ablation](references/ablation.md) only if requested |
-   | **Repos** | What shipped, what reviewers keep catching, and what a repo still carries | [repos.md](references/repos.md) |
-   | **CI** | What delays actionable feedback and safe merge, and what consumes runners | [CI](references/ci.md) |
-   | **Delivery and operations** | Which changes or incidents stalled and who still owns them | [Trace outcomes](playbooks/outcomes.md) |
-
-2. **Set scope.**
-   - Use the named owners, repositories, hosts and period (default 30 days unless the area says otherwise).
-   - Keep data within its approved context.
-   - Ask only for consequential gaps.
-3. **Collect evidence.**
-   - Open only relevant material.
-   - State the population, sampling method, baseline, exclusions and missing records.
-   - Compare similar workloads.
-   - Check selection bias, confounders and alternative explanations.
-   - Delegate only when authorized.
-   - Keep scratch outside repositories.
-
-## Validate
-
-- Cite a file and line, a count with its query, or a link for every claim.
-- Check each finding against the current source yourself.
-- Narrow each claim to the evidence or drop it.
-- Separate observations, inference and preference.
-- State how to check an intervention against the same outcome.
-- If nothing material surfaced, say so.
+| Audit | Look at |
+| --- | --- |
+| A design, text or diff | Judge it by the matching skill, without its building steps: [build](../build/SKILL.md), [design](../design/SKILL.md) or [write](../write/SKILL.md). Follow one real task through it, and one failure. |
+| Agents | Repeated requests, corrections, wrong turns and huge outputs. See [chats](references/chats.md). |
+| Skills and rules | Lines that change nothing, repeats, contradictions, and skills that never load or load too often. See [agent files](../write/references/agent-files.md). |
+| A repo | Reverts, repeated review comments, unused files, and names of things that are gone. |
+| CI | What people wait for, and what runs for nothing. See [CI](references/ci.md). |
+| Releases and incidents | One change from merge to users, or one incident from first sign to real recovery. Find where it got stuck. Check whether a later release already shipped it. |
 
 ## Report
 
-- Lead with a one- or two-sentence diagnosis, then ranked findings: evidence, smallest fix, owner.
-- Keep each owner's private repos in that owner's section.
-- If a decision is needed and the user wants one, name it.
-- For findings only, stop with the evidence and recommendation.
+Start with the answer in one or two sentences. Then list findings, worst first: what happens, who it hurts, the proof and the smallest fix.
 
-### Where the fix belongs
+Prefer fixes in this order: remove the cause, use a check that already exists, improve a guide, add a rule.
 
-Choose the first option that addresses the cause:
-
-1. Remove the opportunity or express the constraint in the interface.
-2. Use an existing check, tool or diagnostic that catches the actual mistake.
-3. Improve project guidance or the relevant specialist skill.
-4. Consider a global principle only for durable, cross-project judgment.
-
-Prefer removing redundant instructions and using existing checks.
-
-### Close the review
-
-- Delete raw log excerpts from scratch.
-- Save a report or file follow-ups only when the user explicitly requests it.
-
-- Treat implementation as a separate request subject to the owning repository’s checks.
-- Prove a new check fails on a real past mistake.
+Say what you couldn't check.
