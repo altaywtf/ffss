@@ -20,7 +20,7 @@ Keep what the user decided apart from what you guessed or suggested.
 
 If a small local experiment would settle a question, run it instead of arguing.
 If you want to improve a number, check first that people would notice.
-End with your pick, the reason that decides it, what would change your mind, and whether it can be undone later.
+End with what you would do, the reason that decides it, what would change your mind, and whether it can be undone later.
 
 ## Interview
 
