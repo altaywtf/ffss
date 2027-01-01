@@ -30,8 +30,8 @@ Then apply the repository guide, project guidance, private rules and these defau
 | Fix, build or ship | Run checks, commit, push, open the PR and follow review and CI through completion. |
 | Open, update or watch a PR | Leave the merge to me. |
 
-- A repository's own checks decide when a change is ready. When its required checks and review pass on the final revision, merge where authorized.
-- Don't start or request other workflows, platforms or rehearsals unless the repository's guide or I ask for them. Checks it runs after merge or at release aren't gaps.
+- A repository’s own checks decide when a change is ready. When its required checks and review pass on the final revision, merge where authorized.
+- Don’t start or request other workflows, platforms or rehearsals unless the repository’s guide or I ask for them. Checks it runs after merge or at release aren’t gaps.
 - An authorized merge includes the releases and deployments it triggers automatically.
 
 ## Actions that need my approval
