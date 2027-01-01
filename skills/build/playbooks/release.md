@@ -19,6 +19,8 @@ Don't add to that list or treat unlisted work as critical.
 - **On merge** if the full suite is quick or a bad release is easy to undo.
 - **On demand** if the suite is slow, a store reviews the release or users can't easily go back.
 
+For personal projects, quick checks can replace the full suite below.
+
 | Project | Usually ships | Before release | If it goes wrong |
 | --- | --- | --- | --- |
 | Small package | On merge | Full suite, install the packed package | Publish a fix, deprecate the bad version |
@@ -32,7 +34,7 @@ Don't add to that list or treat unlisted work as critical.
 
 ## How to release
 
-1. Pick a commit whose full suite passed.
+1. Pick a commit that passed the checks for its level.
 2. Build once. Test and ship that same build.
 3. Know the way back before you start.
 4. Release, then check the live version as a user would.
