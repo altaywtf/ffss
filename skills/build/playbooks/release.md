@@ -16,21 +16,21 @@ Don't add to that list or treat unlisted work as critical.
 
 ## When to ship
 
-- **On merge** if the full suite is quick or a bad release is easy to undo.
-- **On demand** if the suite is slow, a store reviews the release or users can't easily go back.
+- **On demand** for packages, CLIs, apps and anything with a slow suite. Batch the changes, so the slow checks run once per release.
+- **On merge** if the merge itself is the release, or for a site or service that should always match main.
 
 For personal projects, quick checks can replace the full suite below.
 
 | Project | Usually ships | Before release | If it goes wrong |
 | --- | --- | --- | --- |
-| Small package | On merge | Full suite, install the packed package | Publish a fix, deprecate the bad version |
+| Small package | On demand; on merge if everything runs in under two minutes | Full suite, install the packed package | Publish a fix, deprecate the bad version |
 | Big package or monorepo | On demand, changes batched | Every supported version, a prerelease tried in a real project | Same, for every affected package |
-| CLI | On merge if small, otherwise on demand | Install and run the built binary on each platform | Point installers to the last good version, then fix |
-| Plugin installed from main | On merge; the merge is the release | Full suite on the PR, a clean install in the host app | Revert or fix main |
+| CLI | On demand | Install and run the built binary on each platform | Point installers to the last good version, then fix |
+| Plugin installed from main | On merge; the merge is the release | Full suite on the PR, a clean install in the host app; if the suite is slow, install from a release instead | Revert or fix main |
 | Store plugin or extension | On demand | Test the packaged build in the host app | Stop the rollout if possible, submit a fix |
-| Web app or API | On merge | Staging and smoke test; old code must work with the new database | Redeploy the last good version |
+| Web app or API | On merge | Full suite, staging and smoke test; old code must work with the new database | Redeploy the last good version |
 | Mobile or desktop app | On demand | Full suite, signed build, upgrade from the previous version | Stop the rollout, ship a new build |
-| Infrastructure | On merge | Validate and review the plan | Stop, inspect the real state, repair |
+| Infrastructure | On merge | Full suite, validate and review the plan | Stop, inspect the real state, repair |
 
 ## How to release
 
