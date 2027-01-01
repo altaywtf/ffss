@@ -90,4 +90,4 @@ grok plugin install altaywtf/ffss --trust
 MIT; see [LICENSE](LICENSE).
 
 [Interview](skills/think/SKILL.md#interview) based on work © Matt Pocock
-([MIT](skills/think/playbooks/grilling.LICENSE)).
+([MIT](skills/think/interview.LICENSE)).
