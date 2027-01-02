@@ -14,7 +14,7 @@
 
 In OpenCode, try `@clean simplify this diff`.
 
-`build`, `clean`, `design`, `write`, `audit` and `pull-request` load when they fit the task. Call the others by name.
+Call `think`, `council` and `papercut` by name. The other skills can load automatically when they fit the task.
 
 | Skill | When to use it |
 | --- | --- |
