@@ -22,15 +22,8 @@ For several opinions on one question, use [council](../council/SKILL.md).
 
 A search needs no plan. Give each worker a different place to look, then check the best finds yourself.
 
-For big work, show this first. If the user already said go, start in the same turn.
-
-- **`## Milestone: <result>`**: numbered goals, and what must keep working.
-- **`## Wave 1: <result>`**: a table with **Lane | Work | Done when**. Keep lane numbers the same to the end.
-- More waves the same way. Start a lane as soon as it can start, not when the wave does.
-- **`## Last wave: put together and prove`**: yours.
-- **`## Rules`**: who works where, what needs a yes, and what really started.
-
 For a backlog, read [backlog](references/backlog.md) first.
+For big work, show the [kickoff](references/kickoff.md) before dispatch. If the user already said go, start in the same turn.
 
 ## Brief
 
@@ -54,11 +47,8 @@ Give each worker:
 
 ## Pause or take over
 
-- On a pause, workers stop their own processes and keep their branches and notes. Look for releases or jobs that are already on their way too. It lasts until the user lifts it.
-- Before taking over, make sure the old worker really stopped. An idle chat can still have something running.
-- If you don't know whether a push, release or message went out, look where it would have landed. Don't send it again until you know.
-- Check that the work is still needed and still fits what's on main now.
-- Give the new worker the original goal, every correction since and the next step.
+On pause, workers stop their own processes and keep branches and notes until the user lifts the pause.
+Follow [handover](references/handover.md) on pause or takeover. Verify the previous worker stopped and check delivery before retrying anything.
 
 ## Finish
 
