@@ -1,7 +1,6 @@
 ---
 name: swarm
-description: "Split big work across several agents, run attempts side by side, work through a backlog, or pause and take over work."
-disable-model-invocation: true
+description: "Use for substantial work with independent tasks, parallel attempts, backlog work, or taking over a swarm. Skip small or tightly coupled tasks."
 ---
 
 # Swarm
