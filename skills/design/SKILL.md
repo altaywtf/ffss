@@ -6,6 +6,7 @@ description: "Design, improve or critique screens, sites, user flows and diagram
 # Design
 
 Use the product's own components, colors and spacing. The values here are for what it leaves open.
+Before drawing a diagram, read [Diagrams](references/diagrams.md).
 
 ## Create or redesign
 
@@ -38,11 +39,3 @@ For a product without its own system, see [starting values](references/values.md
 ## Critique
 
 Do the task yourself and note where you waited, searched or guessed. Report what stops people first, with the place and the smallest fix. Say what should stay, and mark taste as taste.
-
-## Diagrams
-
-Start with the question it answers. A sentence or table may be enough.
-
-- Who may do what: a table. Show "unknown" apart from "no". Who connects to whom: a map. What happens when: a sequence. What can happen next: states.
-- Draw a shared destination once.
-- Use the system's real names. In Markdown, use Mermaid or plain text in a code block.

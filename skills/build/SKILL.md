@@ -1,11 +1,12 @@
 ---
 name: build
-description: "Build features, find and fix bugs, compare technical options, migrate, benchmark, set up CI and releases, or prove that something really works. Use before starting any of these. Skip questions, small edits and cleanups."
+description: "Build features, find and fix bugs, compare technical options, migrate, benchmark, set up CI and releases, or prove that something really works. Use for bugs of any size, even when asked only why something broke. Skip general questions, routine edits and cleanups."
 ---
 
 # Build
 
-Find the code that owns the behavior and change it there.
+Find the code that owns the behavior and make any requested fix there.
+For diagnosis only, explain the cause and stop before editing.
 
 | Task | Do |
 | --- | --- |

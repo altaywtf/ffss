@@ -22,6 +22,7 @@ Keep public names, options and accepted inputs, even if nothing here uses them.
 
 ## Tests
 
+- Keep failing assertions and report them as possible defects.
 - Merge tests that repeat each other, but keep every distinct input and expected result.
 - Before merging or deleting tests, break each case they protect, one at a time. A remaining test must fail for that reason.
 - Replace fixed sleeps with a wait for the thing itself.
