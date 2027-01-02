@@ -1,16 +1,18 @@
 <p align="center">
-  <img src="assets/banner.png" width="100%" alt="" />
+  <img src="assets/banner.webp" width="100%" alt="" />
 </p>
 
 <h1 align="center">ffss</h1>
 
 <p align="center">
-  The flipflopslopstack. Ten skills for coding agents.
+  The flipflopslopstack. Skills for coding agents.
   <br />
-  <a href="#skills"><b>Skills</b></a> · <a href="#install">Install</a>
+  <a href="#install"><b>Install</b></a> · <a href="#skills">Skills</a> · <a href="#works-well-with">Related tools</a>
 </p>
 
 ## Skills
+
+In OpenCode, try `@clean simplify this diff`.
 
 `build`, `clean`, `design`, `write`, `audit` and `pull-request` load when they fit the task. Call the others by name.
 
@@ -29,11 +31,9 @@
 | [pull-request](skills/pull-request/SKILL.md) | Open, watch and merge pull requests on GitHub or merge requests on GitLab. |
 | [papercut](skills/papercut/SKILL.md) | Record tool failures, stale guides or flaky checks privately. |
 
-In OpenCode, try `@clean simplify this diff`.
-
 ## Works well with
 
-The skills work without these, but use them when they're installed:
+These tools are optional:
 
 - [git-ship](https://github.com/uinaf/git-ship) waits for reviews and CI, and tells the agent when something needs attention.
 - [recall](https://github.com/uinaf/recall) finds earlier conversations with your coding agents.
